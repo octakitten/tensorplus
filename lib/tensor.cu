@@ -587,7 +587,8 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             result[index] = tmp[block_index];
         }
 
-        __global__ void lesser_tensor(unsigned int* size, short* src, short* other, short* result) {
+        __global__ 
+	void lesser_tensor(unsigned int* size, short* src, short* other, short* result) {
             extern __shared__ short tmp[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
@@ -602,7 +603,8 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             result[index] = tmp[block_index];
         }
 
-        __global__ void greater_tensor(unsigned int* size, short* src, short* other, short* result) {
+        __global__ 
+	void greater_tensor(unsigned int* size, short* src, short* other, short* result) {
             extern __shared__ short tmp[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
@@ -618,7 +620,8 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
         }
 
 
-        __global__ void lesser_equals_tensor(unsigned int* size, short* src, short* other, short* result) {
+        __global__ 
+	void lesser_equals_tensor(unsigned int* size, short* src, short* other, short* result) {
             extern __shared__ short tmp[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
@@ -633,7 +636,8 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             result[index] = tmp[block_index];
         }
 
-        __global__ void greater_equals_tensor(unsigned int* size, short* src, short* other, short* result) {
+        __global__ 
+	void greater_equals_tensor(unsigned int* size, short* src, short* other, short* result) {
             extern __shared__ short tmp[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
@@ -648,7 +652,8 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             result[index] = tmp[block_index];
         }
 
-         __global__ void equals_tensor(unsigned int* size, short* src, short* other, short* result) {
+        __global__ 
+	void equals_tensor(unsigned int* size, short* src, short* other, short* result) {
             extern __shared__ short tmp[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
