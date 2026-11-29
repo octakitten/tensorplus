@@ -6,14 +6,16 @@
 #include <errno.h>
 
 void randomize_short(short* value);
+/**
 void randomize_int(int* value);
 void randomize_uint(unsigned int* value);
 void randomize_float(float* value);
 void randomize_double(double* value);
 void randomize_long(long* value);
+**/
 
 void randomize_short(short*& value, unsigned int* size, short* lower_bound, short* upper_bound) {
-    char* seeds = malloc(sizeof(char) * 2 * size[0]);
+    char* seeds = (char*) malloc(sizeof(char) * 2 * size[0]);
     FILE* seedfile;
     try {
         seedfile = fopen("/dev/urandom", "r");
@@ -34,7 +36,7 @@ void randomize_short(short*& value, unsigned int* size, short* lower_bound, shor
     free(seeds);
     value = shortarray;
 }
-
+/**
 void randomize_int(int*& value, unsigned int* size) {
     char* seeds = malloc(sizeof(char) * 4 * size[0]);
     FILE* seedfile;
@@ -159,3 +161,4 @@ void randomize_long(long*& value, unsigned int* size) {
     free(seeds);
     value = longarray;
 }
+**/
