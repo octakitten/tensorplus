@@ -5,7 +5,7 @@
 #include <string.h>
 #include <errno.h>
 
-void randomize_short(short*& value, short* lower_bound, short* upper_bound);
+//void randomize_short(short*& value, short* lower_bound, short* upper_bound);
 /**
 void randomize_int(int* value);
 void randomize_uint(unsigned int* value);
