@@ -1089,7 +1089,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     short* device_value = NULL;
     short tmp_value = value[0];
     err = cudaMalloc((void**) device_value, sizeof(short));
-    err = cudaMemcpy(&device_value, &tmp_value, sizeof(short), cudaMemcpyHostToDevice);
+    err = cudaMemcpy(&&tmp_value, device_value, sizeof(short), cudaMemcpyHostToDevice);
     if (size / THREADS_PER_BLOCK == 0) {
         add_scalar_tensor<<<1, size>>>(tensor->size, tensor->data, device_value, result->data);
     } else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
