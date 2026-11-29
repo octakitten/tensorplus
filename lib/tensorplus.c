@@ -624,7 +624,7 @@ static PyObject * randomize(PyObject * self, PyObject * args) {
     Tensor* result = (Tensor*) PyCapsule_GetPointer(result_obj, "Tensor");
     if (tensor == NULL) return NULL;
     if (result == NULL) return NULL;
-    fill_tensor_wrapper(tensor, lower_bound, upper_bound, result);
+    randomize_tensor_wrapper(tensor, lower_bound, upper_bound, result);
     return Py_BuildValue("");
 }
 
