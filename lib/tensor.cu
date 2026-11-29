@@ -1089,6 +1089,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     //printf("step 5\n");
     //err = cudaDeviceSynchronize();
     //printf("%s\n", cudaGetErrorString(err));
+    printf("Checking the input scalar value before it goes onto gpu: %d\n", value[0]);
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     printf("%s\n", cudaGetErrorString(err));
