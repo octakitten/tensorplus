@@ -24,7 +24,7 @@ void randomize_short(short*& value, short* lower_bound, short* upper_bound) {
         //otherwise, we're unable to find randomness and so must return without 
         //doing anything more
     short* shortarray = (short*) malloc(sizeof(short));
-    srand(seeds[i]);
+    srand(seeds[0]);
     shortarray = ((rand() % (upper_bound - lower_bound + 1)) + lower_bound);
     free(seeds);
     value = shortarray;
