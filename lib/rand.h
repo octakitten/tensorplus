@@ -17,7 +17,7 @@ void randomize_long(long* value);
 void randomize_short(short*& value, unsigned int* size, short* lower_bound, short* upper_bound) {
     char* seeds = (char*) malloc(sizeof(char) * 2 * size[0]);
     FILE* seedfile = fopen("/dev/urandom", "r");
-    fread(&seeds, sizeof(char) * 2 * size[0], 1, seedfile);
+    fread(&seeds, sizeof(short) * size[0], 1, seedfile);
     fclose(seedfile);
         //try to use windows logic here, then mac after if that also doesnt work
 
@@ -26,7 +26,7 @@ void randomize_short(short*& value, unsigned int* size, short* lower_bound, shor
     short* shortarray = (short*) malloc(sizeof(short) * size[0]);
     for (int i = 0; i < size[0]; i++) {
         srand(seeds[i]);
-        shortarray[i] = (rand() % (upper_bound - lower_bound + 1)) + lower_bound;
+        shortarray[i] = &(rand() % (upper_bound - lower_bound + 1)) + lower_bound;
     }
     free(seeds);
     value = shortarray;
