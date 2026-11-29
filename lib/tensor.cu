@@ -495,11 +495,11 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             extern __shared__ short tmp[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
-            if (index < size[0]) {
-                tmp[index] = src[size[0] - index - 1];
+            if (block_index < size[0]) {
+                tmp[block_index] = src[size[0] - block_index - 1];
             }
             __syncthreads();
-            result[index] = tmp[index];
+            result[block_index] = tmp[block_index];
         }
 
         __global__
