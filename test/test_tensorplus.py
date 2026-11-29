@@ -474,7 +474,19 @@ def test_vector_gate():
     num2 = -1
     num3 = -1
     num4 = -1
+    tp.print(tensor)
+    tp.print(other)
+    tp.print(vectors)
+    tp.print(result)
     tp.vector_gate(tensor, other, vectors, result)
+    tp.print(tensor)
+    tp.print(other)
+    tp.print(vectors)
+    tp.print(result)
+    print(num)
+    print(num2)
+    print(num3)
+    print(num4)
     num = tp.get(result, 0)
     num2 = tp.get(result, 1)
     num3 = tp.get(result, 2)
