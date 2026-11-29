@@ -202,7 +202,7 @@ void randomize_tensor(unsigned int* size, short* src, short* lower_bound, short*
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-	tmp[block_index] = randomize_short(src[index], lower_bound, upper_bound);
+	tmp[block_index] = randomize_short(&src[index], lower_bound, upper_bound);
     }
     __syncthreads();
     result[index] = tmp[block_index];
