@@ -782,6 +782,7 @@ void randomize_tensor_wrapper(Tensor* tensor, short* lower_bound, short* upper_b
     printf("current value of tensor->size[0] is %d\n", tmpsize[0]);
     Tensor* temp = create_tensor(tmpsize[0]);
     printf("printing from within randomize_tensor_wrapper, line 2\n");
+    print_tensor_wrapper(temp);
     copy_device_to_cpu_tensor(tensor, temp);
     printf("printing from within randomize_tensor_wrapper, line 3\n");
     for (int i = 0; i < (temp->size)[0]; i++) {
