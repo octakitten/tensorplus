@@ -1069,11 +1069,27 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
 }
 
 /** extern "C" **/ void add_scalar_tensor_wrapper(Tensor* tensor, short* value, Tensor* result) {
-    unsigned int size;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    //unsigned int size;
+    //Tensor *tensor = (Tensor*) malloc(sizeof(Tensor*));
+    //printf("step 2\n");
+    //printf("%d\n", size);
+    //cudaError_t err = cudaMalloc((void **) &tensor->size, sizeof(unsigned int));
+    //printf("%s\n", cudaGetErrorString(err));
+    //printf("step 3\n");
+    //err = cudaMemcpy(tensor->size, &temp, sizeof(unsigned int), cudaMemcpyHostToDevice);
+    //printf("%s\n", cudaGetErrorString(err));
+    //printf("step 4\n");
+    //err = cudaMalloc((void **) &tensor->data, sizeof(short) * size);
+    //printf("%s\n", cudaGetErrorString(err));
+    //printf("step 5\n");
+    //err = cudaDeviceSynchronize();
+    //printf("%s\n", cudaGetErrorString(err));
+    //unsigned int size;
+    cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     short* device_value = NULL;
-    cudaMalloc((void**) device_value, sizeof(short));
-    cudaMemcpy(&device_value, value, sizeof(short), cudaMemcpyHostToDevice);
+    short tmp_value = value[0];
+    err = cudaMalloc((void**) device_value, sizeof(short));
+    err = cudaMemcpy(&device_value, &tmp_value, sizeof(short), cudaMemcpyHostToDevice);
     if (size / THREADS_PER_BLOCK == 0) {
         add_scalar_tensor<<<1, size>>>(tensor->size, tensor->data, device_value, result->data);
     } else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1081,7 +1097,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     } else {
         add_scalar_tensor<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data, device_value, result->data);
     }
-    cudaDeviceSynchronize();
+    err = cudaDeviceSynchronize();
 }
 
 /** extern "C" **/ void sub_scalar_tensor_wrapper(Tensor* tensor, short* value, Tensor* result) {
