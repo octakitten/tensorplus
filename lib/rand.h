@@ -43,6 +43,7 @@ void randomize_short(short* value, short* lower_bound, short* upper_bound) {
     //short* shortarray = (short*) malloc(sizeof(short));
     //srand(seed);
     ret_val = ((ret_val % (upper_bound[0] - lower_bound[0] + 1)) + lower_bound[0]);
+    printf("random short (in range) is: %d\n", ret_val);
     printf("line 5\n");
     value[0] = ret_val;
     printf("line 6\n");
