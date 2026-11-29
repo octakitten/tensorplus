@@ -1113,7 +1113,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     unsigned int size;
     cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     short* device_value = NULL;
-    cudaMalloc((void**) device_value, sizeof(short));
+    cudaMalloc((void**) &device_value, sizeof(short));
     cudaMemcpy(&device_value, value, sizeof(short), cudaMemcpyHostToDevice);
     if (size / THREADS_PER_BLOCK == 0) {
         sub_scalar_tensor<<<1, size>>>(tensor->size, tensor->data, device_value, result->data);
@@ -1129,7 +1129,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     unsigned int size;
     cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     short* device_value = NULL;
-    cudaMalloc((void**) device_value, sizeof(short));
+    cudaMalloc((void**) &device_value, sizeof(short));
     cudaMemcpy(&device_value, value, sizeof(short), cudaMemcpyHostToDevice);
     if (size / THREADS_PER_BLOCK == 0) {
         mul_scalar_tensor<<<1, size>>>(tensor->size, tensor->data, device_value, result->data);
@@ -1145,7 +1145,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     unsigned int size;
     cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     short* device_value = NULL;
-    cudaMalloc((void**) device_value, sizeof(short));
+    cudaMalloc((void**) &device_value, sizeof(short));
     cudaMemcpy(&device_value, scalar, sizeof(short), cudaMemcpyHostToDevice);
     if (size / THREADS_PER_BLOCK == 0) {
         div_scalar_tensor<<<1, size>>>(tensor->size, tensor->data, device_value, result->data);
@@ -1175,7 +1175,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     result[0] = 0;
     short* device_result = NULL;
-    cudaMalloc((void**) device_result, sizeof(short));
+    cudaMalloc((void**) &device_result, sizeof(short));
     cudaMemcpy(&device_result, result, sizeof(short), cudaMemcpyHostToDevice);
     if (size / THREADS_PER_BLOCK == 0) {
         sum_tensor<<<1, size>>>(tensor->size, tensor->data, device_result);
@@ -1192,7 +1192,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     result[0] = 0;
     short* device_result = NULL;
-    cudaMalloc((void**) device_result, sizeof(short));
+    cudaMalloc((void**) &device_result, sizeof(short));
     cudaMemcpy(&device_result, result, sizeof(short), cudaMemcpyHostToDevice);
     if (size / THREADS_PER_BLOCK == 0) {
         mean_tensor<<<1, size>>>(tensor->size, tensor->data, device_result);
@@ -1270,7 +1270,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     unsigned int size;
     cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     unsigned int* device_scale = NULL;
-    cudaMalloc((void**) device_scale, sizeof(unsigned int));
+    cudaMalloc((void**) &device_scale, sizeof(unsigned int));
     cudaMemcpy(device_scale, scale_factor, sizeof(unsigned int), cudaMemcpyHostToDevice);
     if (size / THREADS_PER_BLOCK == 0) {
         tensor_enlarge<<<1, size>>>(tensor->size, result->size, device_scale, tensor->data, result->data);
