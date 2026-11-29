@@ -23,9 +23,9 @@ def test_ones():
     tensor_size = 4
     tensor = tp.create(tensor_size)
     print("Testing ones()...")
-    tp.ones(other)
+    tp.ones(tensor)
     num = -1
-    num = tp.get(other, 0)
+    num = tp.get(tensor, 0)
     assert num == 1
     return
 
@@ -44,6 +44,8 @@ def test_add():
     tensor = tp.create(tensor_size)
     other = tp.create(tensor_size)
     result = tp.create(tensor_size)
+    tp.ones(tensor)
+    tp.fill(other, 2)
     print("Testing add()...")
     tp.add(tensor, other, result)
     num = -1
