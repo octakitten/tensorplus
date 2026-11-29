@@ -192,8 +192,17 @@ def test_transpose():
     tp.set(tensor, 3, 3)
     tp.transpose(tensor, result)
     num = -1
+    num2 = -1
+    num3 = -1
+    num4 = -1
+    num = tp.get(result, 0)
+    num = tp.get(result, 1)
     num = tp.get(result, 2)
-    assert num == 1
+    num = tp.get(result, 3)
+    assert num == 3
+    assert num2 == 2
+    assert num3 == 1
+    assert num4 == 0
     return
 
 def test_sum():
