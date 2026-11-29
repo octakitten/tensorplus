@@ -117,23 +117,24 @@ void copy_device_to_device_tensor(Tensor* tensor, Tensor* result) {
 }
 
 void copy_device_to_cpu_tensor(Tensor* tensor, Tensor* result) {
-    printf("printing from line 1 of copy_device_to_cpu_tensor");
+    //printf("printing from line 1 of copy_device_to_cpu_tensor");
     cudaMemcpy(result->size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
-    printf("printing from line 2 of copy_device_to_cpu_tensor");
+    //printf("printing from line 2 of copy_device_to_cpu_tensor");
     cudaMemcpy(result->data, tensor->data, (sizeof(short) * result->size[0]), cudaMemcpyDeviceToHost);
-    printf("printing from line 3 of copy_device_to_cpu_tensor");
+    //printf("printing from line 3 of copy_device_to_cpu_tensor");
     cudaDeviceSynchronize();
-    printf("printing from line 4 of copy_device_to_cpu_tensor");
+    //printf("printing from line 4 of copy_device_to_cpu_tensor");
 }
 
 void copy_cpu_to_device_tensor(Tensor* tensor, Tensor* result) {
-    cudaMemcpy(&result->size, &tensor->size, sizeof(unsigned int), cudaMemcpyHostToDevice);
-    cudaMemcpy(&result->data, &tensor->data, sizeof(short) * tensor->size[0], cudaMemcpyHostToDevice);
+    cudaMemcpy(result->size, tensor->size, sizeof(unsigned int), cudaMemcpyHostToDevice);
+    cudaMemcpy(result->data, tensor->data, sizeof(short) * tensor->size[0], cudaMemcpyHostToDevice);
+    cudaDeviceSynchronize();
 }
 
 void copy_cpu_to_cpu_tensor(Tensor* tensor, Tensor* result) {
-    memcpy(&result->size, &tensor->size, sizeof(unsigned int));
-    memcpy(&result->data, &tensor->data, sizeof(short) * tensor->size[0]);
+    memcpy(result->size, tensor->size, sizeof(unsigned int));
+    memcpy(result->data, tensor->data, sizeof(short) * tensor->size[0]);
 }
 
 /** extern "C" **/ void copy_tensor(Tensor* tensor, Tensor* result) {
