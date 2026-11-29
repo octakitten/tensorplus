@@ -497,9 +497,10 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
                 tmp[index] = src[size[0] - index - 1];
+		printf("Printing from thread %d\n", index);
             }
-            result[index] = tmp[index];
             __syncthreads();
+            result[index] = tmp[index];
         }
 
         __global__
