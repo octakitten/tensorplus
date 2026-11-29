@@ -556,7 +556,7 @@ def test_lesser():
     assert num == 0
     assert num2 == 1
     assert num3 == 0
-    assert num4 == 1
+    assert num4 == 0
     return
 
 def test_greater():
@@ -583,9 +583,9 @@ def test_greater():
     num3 = tp.get(result, 2)
     num4 = tp.get(result, 3)
     assert num == 1
-    assert num2 == 5
+    assert num2 == 0
     assert num3 == 1
-    assert num4 == 1
+    assert num4 == 0
     return
 
 def test_lesser_equals():
@@ -641,7 +641,7 @@ def test_greater_equals():
     num3 = tp.get(result, 2)
     num4 = tp.get(result, 3)
     assert num == 1
-    assert num2 == 5
+    assert num2 == 0
     assert num3 == 1
     assert num4 == 1
     return
