@@ -617,7 +617,7 @@ static PyObject * randomize(PyObject * self, PyObject * args) {
     PyObject * result_obj;
     short* lower_bound = (short*) malloc(sizeof(short));
     short* upper_bound = (short*) malloc(sizeof(short));
-    if (!PyArg_ParseTuple(args, "O0hh", &tensor_obj, &result_obj, lower_bound, upper_bound)) {
+    if (!PyArg_ParseTuple(args, "OhhO", &tensor_obj, lower_bound, upper_bound, &result_obj)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
