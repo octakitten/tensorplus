@@ -665,7 +665,7 @@ def test_randomize():
     tp.print(result)
     tp.print(result2)
     #tp.randomize(tensor, lower_bound, upper_bound, result)
-    #tp.randomize(tensor, lower_bound, upper_bound, result2)
+    tp.randomize(tensor, lower_bound, upper_bound, result2)
     num = tp.get(result, 0)
     num2 = tp.get(result, 1)
     num3 = tp.get(result, 2)
