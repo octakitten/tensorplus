@@ -65,7 +65,7 @@ int get_device_dim_remainder(unsigned int size);
 
 
 /** extern "C" **/ Tensor* create_tensor(unsigned int size) {
-    Tensor *tensor = (Tensor*) malloc(sizeof(Tensor*));
+    Tensor *tensor = (Tensor*) malloc(sizeof(Tensor));
     tensor->size = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->size[0] = size;
     tensor->data = (short*) malloc(size  * sizeof(short)); 
@@ -117,9 +117,9 @@ void copy_device_to_device_tensor(Tensor* tensor, Tensor* result) {
 
 void copy_device_to_cpu_tensor(Tensor* tensor, Tensor* result) {
     printf("printing from line 1 of copy_device_to_cpu_tensor");
-    cudaMemcpy(&result->size, &tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    cudaMemcpy(result->size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     printf("printing from line 2 of copy_device_to_cpu_tensor");
-    cudaMemcpy(&result->data, &tensor->data, sizeof(short) * tensor->size[0], cudaMemcpyDeviceToHost);
+    cudaMemcpy(result->data, tensor->data, sizeof(short) * tensor->size[0], cudaMemcpyDeviceToHost);
     printf("printing from line 3 of copy_device_to_cpu_tensor");
     cudaDeviceSynchronize();
     printf("printing from line 4 of copy_device_to_cpu_tensor");
