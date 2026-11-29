@@ -440,11 +440,17 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             tmp_value[0] = value[0];
+	    printf("printing from thread %d\n", index);
+	    printf("source value: %d\n", src[index]);
+	    printf("scalar value: %d\n", value[0]);
+	    printf("temp value: %d\n", tmp_value[0]);
             if (index < size[0]) {
                 tmp[block_index] = src[index] + tmp_value[0];
             }
+	    printf("temp output value: %d\n", tmp[block_index]);
             __syncthreads();
             result[index] = tmp[block_index];
+	    printf("actual output value: %d\n", result[index]);
         }
 
         __global__
