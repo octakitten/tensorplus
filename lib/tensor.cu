@@ -582,6 +582,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
                     tmp[block_index] = 0;
                 } else {
 		    tmp[block_index] = src[index];
+		}
             }
             __syncthreads();
             result[index] = tmp[block_index];
