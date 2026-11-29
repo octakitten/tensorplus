@@ -770,6 +770,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
 }
 
 void randomize_tensor_wrapper(Tensor* tensor, short* lower_bound, short* upper_bound, Tensor* result) {
+    printf("printing from within randomize_tensor_wrapper\n");
     Tensor* temp = create_tensor(tensor->size[0]);
     copy_device_to_cpu_tensor(tensor, temp);
     for (int i = 0; i < temp->size[0]; i++) {

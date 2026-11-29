@@ -15,6 +15,7 @@ void randomize_long(long* value);
 **/
 
 void randomize_short(short* value, short* lower_bound, short* upper_bound) {
+    printf("printing from within randomize_short\n");
     char* seeds = (char*) malloc(sizeof(short));
     FILE* seedfile = fopen("/dev/urandom", "r");
     fread(&seeds, sizeof(short), 1, seedfile);
