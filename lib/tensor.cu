@@ -20,7 +20,7 @@
 
 #define THREADS_PER_BLOCK 256
 #define BLOCKS_MAXIMUM  65536
-
+/**
 void set_cpu_to_device_tensor(Tensor* tensor);
 void set_device_to_cpu_tensor(Tensor* tensor);
 void get_tensor_size_wrapper(Tensor* tensor, unsigned int size);
@@ -28,6 +28,7 @@ void copy_device_to_device_tensor(Tensor* tensor, Tensor* result);
 void copy_device_to_cpu_tensor(Tensor* tensor, Tensor* result);
 void copy_cpu_to_device_tensor(Tensor* tensor, Tensor* result);
 void copy_cpu_to_cpu_tensor(Tensor* tensor, Tensor* result);
+**/
 //__global__ void randomize_tensor(unsigned int* size, short* src, short* result, short* lower_bound, short* upper_bound);
 __global__ void vector_sort_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
 __global__ void vector_add_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
@@ -65,10 +66,10 @@ int get_device_dim_remainder(unsigned int size);
 
 
 /** extern "C" **/ Tensor* create_tensor(unsigned int size) {
-    Tensor *tensor = (Tensor*) malloc(sizeof(Tensor));
-    tensor->size = (unsigned int*) malloc(sizeof(unsigned int));
-    tensor->size[0] = size;
-    tensor->data = (short*) malloc(size  * sizeof(short)); 
+    Tensor* tensor = (Tensor*) malloc(sizeof(Tensor*));
+    tensor->size = (unsigned int*) malloc(sizeof(unsigned int*));
+    //tensor->size[0] = size;
+    tensor->data = (short*) malloc(size  * sizeof(short*)); 
     return tensor;
 }
 
@@ -135,20 +136,6 @@ void copy_cpu_to_cpu_tensor(Tensor* tensor, Tensor* result) {
     memcpy(&result->data, &tensor->data, sizeof(short) * tensor->size[0]);
 }
 
-/** extern "C" **/ void clone_tensor(Tensor* tensor, Tensor* result) {
-  bool is_cuda1 = check_if_cuda_tensor(tensor);
-  bool is_cuda2 = check_if_cuda_tensor(result);
-  if (is_cuda1 && is_cuda2) {
-    copy_device_to_device_tensor(tensor, result);
-  } else if (!is_cuda1 && !is_cuda2) {
-    copy_cpu_to_cpu_tensor(tensor, result);
-  } else if (is_cuda1 && !is_cuda2) {
-    copy_device_to_cpu_tensor(tensor, result);
-  } else if (!is_cuda1 && is_cuda2) {
-    copy_cpu_to_device_tensor(tensor, result);
-  }
-}
-
 /** extern "C" **/ void copy_tensor(Tensor* tensor, Tensor* result) {
   result = tensor;
 }
@@ -186,6 +173,20 @@ bool check_if_cuda_tensor(Tensor* tensor) {
     return tensor;
 }
 
+/** extern "C" **/ void clone_tensor(Tensor* tensor, Tensor* result) {
+  bool is_cuda1 = check_if_cuda_tensor(tensor);
+  bool is_cuda2 = check_if_cuda_tensor(result);
+  if (is_cuda1 && is_cuda2) {
+    copy_device_to_device_tensor(tensor, result);
+  } else if (!is_cuda1 && !is_cuda2) {
+    copy_cpu_to_cpu_tensor(tensor, result);
+  } else if (is_cuda1 && !is_cuda2) {
+    copy_device_to_cpu_tensor(tensor, result);
+  } else if (!is_cuda1 && is_cuda2) {
+    copy_cpu_to_device_tensor(tensor, result);
+  }
+}
+
 /** extern "C" **/ void destroy_device_tensor(Tensor* tensor) {
     cudaFree(tensor->data);
     cudaFree(tensor->size);
@@ -194,8 +195,10 @@ bool check_if_cuda_tensor(Tensor* tensor) {
 }
 
 int init_cpu_tensor(Tensor* tensor, unsigned int size) {
-    tensor->size = &size;
+
+    tensor->size = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->data = (short*)malloc(size * sizeof(short));
+    tensor->size[0] = size;
     if (!tensor->data) {
         return -1;
     }
@@ -782,8 +785,9 @@ void randomize_tensor_wrapper(Tensor* tensor, short* lower_bound, short* upper_b
     printf("current value of tensor->size[0] is %d\n", tmpsize[0]);
     Tensor* temp = create_tensor(tmpsize[0]);
     printf("printing from within randomize_tensor_wrapper, line 1.5\n");
-    printf("created temp tensor, its size is %d and its value at index 0 is %d\n", temp->size[0], temp->data[0]);
-    //printf("printing from within randomize_tensor_wrapper, line 2\n");
+    int try = init_cpu_tensor(temp, tmpsize[0]);
+    printf("created temp tensor, its size is %d\n", temp->size[0]);
+    printf("printing from within randomize_tensor_wrapper, line 2\n");
     copy_device_to_cpu_tensor(tensor, temp);
     printf("printing from within randomize_tensor_wrapper, line 3\n");
     for (int i = 0; i < (temp->size)[0]; i++) {
