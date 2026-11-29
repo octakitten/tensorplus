@@ -6,7 +6,7 @@
 #include <math.h>
 #include <stdbool.h>
 #include "defines.h"
-#include "rand.h"
+//#include "rand.h"
 //#ifdef __cplusplus
 //extern "C" {
 //    #include "tensor.h"
