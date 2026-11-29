@@ -498,8 +498,8 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             if (index < size[0]) {
                 tmp[index] = src[size[0] - index - 1];
             }
-            __syncthreads();
             result[index] = tmp[index];
+            __syncthreads();
         }
 
         __global__
