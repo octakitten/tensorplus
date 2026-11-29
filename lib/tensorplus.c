@@ -612,6 +612,22 @@ static PyObject * equals(PyObject * self, PyObject * args) {
     return Py_BuildValue("");
 }
 
+static PyObject * randomize(PyObject * self, PyObject * args) {
+    PyObject * tensor_obj;
+    PyObject * result_obj;
+    short* lower_bound = (short*) malloc(sizeof(short));
+    short* upper_bound = (short*) malloc(sizeof(short));
+    if (!PyArg_ParseTuple(args, "Ohh0", &tensor_obj, lower_bound, upper_bound, &result_obj)) {
+        return NULL;
+    }
+    Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
+    Tensor* result = (Tensor*) PyCapsule_GetPointer(result_obj, "Tensor");
+    if (tensor == NULL) return NULL;
+    if (result == NULL) return NULL;
+    fill_tensor_wrapper(tensor, lower_bound, upper_bound, result);
+    return Py_BuildValue("");
+}
+
 static PyMethodDef tps_methods[] = {
     {"create", create, METH_VARARGS, "Creates a tensor"},
     {"destroy", destroy, METH_VARARGS, "Destroys a tensor"},
@@ -654,6 +670,7 @@ static PyMethodDef tps_methods[] = {
     {"lesser_equals", lesser_equals, METH_VARARGS, "Returns true if source is less than or equal to other"},
     {"greater_equals", greater_equals, METH_VARARGS, "Returns true if source is greater than or equal to other"},
     {"equals", equals, METH_VARARGS, "Returns true if source is equal to other"},
+    {"randomize", randomize, METH_VARARGS, "Randomizes the tensor's values between two bounds"},
     {NULL, NULL, 0, NULL}
 };
 

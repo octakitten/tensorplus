@@ -83,3 +83,4 @@ void equals_tensor_wrapper(Tensor* tensor, Tensor* other, Tensor* result);
 void copy_tensor(Tensor* tensor, Tensor* result);
 void clone_tensor(Tensor* tensor, Tensor* result);
 void negate_tensor_wrapper(Tensor* tensor, Tensor* result);
+void randomize_tensor_wrapper(Tensor* tensor, Tensor* result, short* lower_bound, short* upper_bound);
