@@ -190,11 +190,16 @@ def test_transpose():
     tp.set(tensor, 1, 1)
     tp.set(tensor, 2, 2)
     tp.set(tensor, 3, 3)
+    tp.print(tensor)
+    tp.print(result)
     tp.transpose(tensor, result)
+    tp.print(tensor)
+    tp.print(result)
     num = -1
     num2 = -1
     num3 = -1
     num4 = -1
+
     num = tp.get(result, 0)
     num = tp.get(result, 1)
     num = tp.get(result, 2)
