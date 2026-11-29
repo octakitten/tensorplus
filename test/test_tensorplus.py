@@ -649,8 +649,8 @@ def test_greater_equals():
 def test_randomize():
     print("Testing randomize...")
     tensor_size = 4
-    lower_bound = -50000
-    upper_bound = 50000
+    lower_bound = -5000
+    upper_bound = 5000
     tensor = tp.create(tensor_size)
     result = tp.create(tensor_size)
     result2 = tp.create(tensor_size)
