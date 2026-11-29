@@ -292,7 +292,7 @@ void vector_gate_tensor(unsigned int* size, short* src, short* booleans, short* 
             if (booleans[block_index] >= 1) {
                 tmp_result[block_index] = src[(vectors[index] % size[0])];
             } else {
-		tmp_result[block_index = 0;
+		tmp_result[block_index] = 0;
 	    }
 	}
         __syncthreads();
