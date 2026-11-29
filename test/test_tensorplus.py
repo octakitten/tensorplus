@@ -661,7 +661,7 @@ def test_randomize():
     num2 = -1
     num3 = -1
     num4 = -1
-    tp.randomize(tensor, lower_bound, upper_bound, result)
+    tp.randomize(tensor, lower_bound, upper_bound)
     tp.randomize(tensor, lower_bound, upper_bound, result2)
     num = tp.get(result, 0)
     num2 = tp.get(result, 1)
