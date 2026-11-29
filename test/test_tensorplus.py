@@ -646,6 +646,36 @@ def test_greater_equals():
     assert num4 == 1
     return
 
+def test_randomize():
+    print("Testing randomize...")
+    tensor_size = 4
+    tensor = tp.create(tensor_size)
+    result = tp.create(tensor_size)
+    result2 = tp.create(tensor_size)
+    tp.zeros(tensor)
+    tp.ones(result)
+    tp.ones(result2)
+    num = -1
+    num2 = -1
+    num3 = -1
+    num4 = -1
+    tp.randomize(tensor, result)
+    tp.randomize(tensor, result2)
+    num = tp.get(result, 0)
+    num2 = tp.get(result, 1)
+    num3 = tp.get(result, 2)
+    num4 = tp.get(result, 3)
+    num5 = tp.get(result2, 0)
+    num6 = tp.get(result2, 1)
+    num7 = tp.get(result2, 2)
+    num8 = tp.get(result2, 3)
+    assert num != num5
+    assert num2 != num6
+    assert num3 != num7
+    assert num4 != num8
+    return
+
+
 
 #tp.destroy(tensor)
 #tp.destroy(other)
