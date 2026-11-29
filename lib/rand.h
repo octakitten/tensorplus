@@ -27,7 +27,6 @@ void randomize_short(short* value, short* lower_bound, short* upper_bound) {
     short* shortarray = (short*) malloc(sizeof(short));
     srand(seeds[0]);
     shortarray = ((rand() % (upper_bound - lower_bound + 1)) + lower_bound);
-    free(seeds);
     value[0] = shortarray[0];
 }
 /**
