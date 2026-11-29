@@ -307,7 +307,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
         result[0] = src[index[0]];
     }
     __syncthreads;
-    printf("Value gotten from within the kernel: %d\n", src[index[0]]);
+    printf("Value gotten from within the kernel: %d\n", result[0]);
 }
 
         
@@ -439,9 +439,9 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             extern __shared__ short tmp_value;
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
+            tmp_value = value[0];
             if (index < size[0]) {
-                tmp_value = value[0];
-                tmp[block_index] = src[index] + value[0];
+                tmp[block_index] = src[index] + tmp_value;
             }
             __syncthreads();
             result[index] = tmp[block_index];
@@ -949,8 +949,10 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     //printf("Calling cuda synchronize...");
     cudaDeviceSynchronize();
     //printf("Freeing unused device memory...");
+    printf("Before freeing, set value is: %d\n", value[0];
     cudaFree(device_index);
     cudaFree(device_value);
+    printf("After freeing, set value is: %d\n", value[0];
 }
 
 /** extern "C" **/ void get_tensor_value_wrapper( Tensor* tensor, unsigned int* index, short* value) {
