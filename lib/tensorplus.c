@@ -613,29 +613,29 @@ static PyObject * equals(PyObject * self, PyObject * args) {
 }
 
 static PyObject * randomize(PyObject * self, PyObject * args) {
-    printf("printing from within tensorplus.c line 1\n");
+    //printf("printing from within tensorplus.c line 1\n");
     PyObject * tensor_obj;
-    printf("printing from within tensorplus.c line 2\n");
+    //printf("printing from within tensorplus.c line 2\n");
     PyObject * result_obj;
-    printf("printing from within tensorplus.c line 3\n");
+    //printf("printing from within tensorplus.c line 3\n");
     short* lower_bound = (short*) malloc(sizeof(short));
-    printf("printing from within tensorplus.c line 4\n");
+    //printf("printing from within tensorplus.c line 4\n");
     short* upper_bound = (short*) malloc(sizeof(short));
-    printf("printing from within tensorplus.c line 5\n");
+    //printf("printing from within tensorplus.c line 5\n");
     if (!PyArg_ParseTuple(args, "OhhO", &tensor_obj, lower_bound, upper_bound, &result_obj)) {
         return NULL;
     }
-    printf("printing from within tensorplus.c line 6\n");
+    //printf("printing from within tensorplus.c line 6\n");
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
-    printf("printing from within tensorplus.c line 7\n");
+    //printf("printing from within tensorplus.c line 7\n");
     Tensor* result = (Tensor*) PyCapsule_GetPointer(result_obj, "Tensor");
-    printf("printing from within tensorplus.c line 8\n");
+    //printf("printing from within tensorplus.c line 8\n");
     if (tensor == NULL) return NULL;
-    printf("printing from within tensorplus.c line 9\n");
+    //printf("printing from within tensorplus.c line 9\n");
     if (result == NULL) return NULL;
-    printf("printing from within tensorplus.c line 10\n");
+    //printf("printing from within tensorplus.c line 10\n");
     randomize_tensor_wrapper(tensor, lower_bound, upper_bound, result);
-    printf("printing from within tensorplus.c line 11\n");
+    //printf("printing from within tensorplus.c line 11\n");
     return Py_BuildValue("");
 }
 

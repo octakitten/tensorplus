@@ -776,27 +776,27 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
 }
 
 void randomize_tensor_wrapper(Tensor* tensor, short* lower_bound, short* upper_bound, Tensor* result) {
-    printf("printing from within randomize_tensor_wrapper, line 1\n");
+    //printf("printing from within randomize_tensor_wrapper, line 1\n");
     unsigned int* tmpsize = (unsigned int*) malloc(sizeof(unsigned int));
     cudaMemcpy(tmpsize, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
-    printf("current value of tensor->size[0] is %d\n", tmpsize[0]);
+    //printf("current value of tensor->size[0] is %d\n", tmpsize[0]);
     Tensor* temp = create_tensor(tmpsize[0]);
-    printf("printing from within randomize_tensor_wrapper, line 1.5\n");
+    //printf("printing from within randomize_tensor_wrapper, line 1.5\n");
     //init_cpu_tensor(temp, tmpsize[0]);
-    printf("created temp tensor, its size is %d\n", temp->size[0]);
-    printf("printing from within randomize_tensor_wrapper, line 2\n");
+    //printf("created temp tensor, its size is %d\n", temp->size[0]);
+    //printf("printing from within randomize_tensor_wrapper, line 2\n");
     copy_device_to_cpu_tensor(tensor, temp);
-    printf("printing from within randomize_tensor_wrapper, line 3\n");
+    //printf("printing from within randomize_tensor_wrapper, line 3\n");
     for (int i = 0; i < (temp->size)[0]; i++) {
-        printf("printing from within randomize_tensor_wrapper's loop %d, values are as follows:\n", i);
-	printf("&temp->data[i] is %d, lower_bound is %d, and upper_bound is %d", temp->data[i], lower_bound[0], upper_bound[0]);
+        //printf("printing from within randomize_tensor_wrapper's loop %d, values are as follows:\n", i);
+	//printf("&temp->data[i] is %d, lower_bound is %d, and upper_bound is %d", temp->data[i], lower_bound[0], upper_bound[0]);
         temp->data[i] = randomize_short(lower_bound, upper_bound);
     }
-    printf("printing from within randomize_tensor_wrapper, line 5\n");
+    //printf("printing from within randomize_tensor_wrapper, line 5\n");
     copy_cpu_to_device_tensor(temp, result);
-    printf("printing from within randomize_tensor_wrapper, line 6\n");
+    //printf("printing from within randomize_tensor_wrapper, line 6\n");
     cudaDeviceSynchronize();
-    printf("printing from within randomize_tensor_wrapper, line 7\n");
+    //printf("printing from within randomize_tensor_wrapper, line 7\n");
 
 /**
     unsigned int* size = (unsigned int*) malloc(sizeof(unsigned int));
@@ -1138,18 +1138,18 @@ void randomize_tensor_wrapper(Tensor* tensor, short* lower_bound, short* upper_b
     //printf("step 5\n");
     //err = cudaDeviceSynchronize();
     //printf("%s\n", cudaGetErrorString(err));
-    printf("Checking the input scalar value before it goes onto gpu: %d\n", value[0]);
+    //printf("Checking the input scalar value before it goes onto gpu: %d\n", value[0]);
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
-    printf("%s\n", cudaGetErrorString(err));
-    printf("step 1\n");
+    //printf("%s\n", cudaGetErrorString(err));
+    //printf("step 1\n");
     short* device_value = NULL;
     err = cudaMalloc((void**) &device_value, sizeof(short));
-    printf("%s\n", cudaGetErrorString(err));
-    printf("step 2\n");
+    //printf("%s\n", cudaGetErrorString(err));
+    //printf("step 2\n");
     err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
-    printf("%s\n", cudaGetErrorString(err));
-    printf("step 3\n");
+    //printf("%s\n", cudaGetErrorString(err));
+    //printf("step 3\n");
     if (size / THREADS_PER_BLOCK == 0) {
         add_scalar_tensor<<<1, size>>>(tensor->size, tensor->data, device_value, result->data);
     } else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1158,8 +1158,8 @@ void randomize_tensor_wrapper(Tensor* tensor, short* lower_bound, short* upper_b
         add_scalar_tensor<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data, device_value, result->data);
     }
     err = cudaDeviceSynchronize();
-    printf("%s\n", cudaGetErrorString(err));
-    printf("step 4\n");
+    //printf("%s\n", cudaGetErrorString(err));
+    //printf("step 4\n");
 }
 
 /** extern "C" **/ void sub_scalar_tensor_wrapper(Tensor* tensor, short* value, Tensor* result) {
