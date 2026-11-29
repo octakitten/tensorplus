@@ -3,10 +3,16 @@ from tensorplus import _tps as tp
 import pytest
 
 tensor_size = 4
+scalar = 1
 tensor = tp.create(tensor_size)
 other = tp.create(tensor_size)
 vectors = tp.create(tensor_size)
 result = tp.create(tensor_size)
+num = -1
+num1 = -1
+num2 = -1
+num3 = -1
+num4 = -1
 
 def test_zeros():
     print("Testing zeros()...")
@@ -517,7 +523,7 @@ def test_greater_equals():
     return
 
 
-#tp.destroy(tensor)
-#tp.destroy(other)
-#tp.destroy(vectors)
-#tp.destroy(result)
+tp.destroy(tensor)
+tp.destroy(other)
+tp.destroy(vectors)
+tp.destroy(result)
