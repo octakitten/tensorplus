@@ -136,7 +136,13 @@ def test_add_scalar():
     print("Testing add_scalar()...")
     tp.fill(tensor, 1)
     scalar = 2
+    tp.print(tensor)
+    print(scalar)
+    tp.print(result)
     tp.add_scalar(tensor, scalar, result)
+    tp.print(tensor)
+    print(scalar)
+    tp.print(result)
     num = -1
     num = tp.get(result, 0)
     assert num == 3
