@@ -16,18 +16,13 @@ void randomize_long(long* value);
 
 void randomize_short(short*& value, unsigned int* size, short* lower_bound, short* upper_bound) {
     char* seeds = (char*) malloc(sizeof(char) * 2 * size[0]);
-    FILE* seedfile;
-    try {
-        seedfile = fopen("/dev/urandom", "r");
-        fread(&seeds, sizeof(char) * 2 * size[0], 1, seedfile);
-        fclose(seedfile);
-    } catch {
+    FILE* seedfile = fopen("/dev/urandom", "r");
+    fread(&seeds, sizeof(char) * 2 * size[0], 1, seedfile);
+    fclose(seedfile);
         //try to use windows logic here, then mac after if that also doesnt work
 
         //otherwise, we're unable to find randomness and so must return without 
         //doing anything more
-        return;
-    }
     short* shortarray = malloc(sizeof(char) * size[0]);
     for (int i = 0; i < size[0]; i++) {
         srand(seeds[i])
