@@ -788,7 +788,7 @@ void randomize_tensor_wrapper(Tensor* tensor, short* lower_bound, short* upper_b
     printf("printing from within randomize_tensor_wrapper, line 3\n");
     for (int i = 0; i < (temp->size)[0]; i++) {
         printf("printing from within randomize_tensor_wrapper's loop %d, values are as follows:\n", i);
-	printf("&temp->data[i] is %d, lower_bound is %d, and upper_bound is %d", &temp->data[i], lower_bound, upper_bound);
+	printf("&temp->data[i] is %d, lower_bound is %d, and upper_bound is %d", temp->data[i], lower_bound[0], upper_bound[0]);
         randomize_short(&((temp->data)[i]), lower_bound, upper_bound);
     }
     printf("printing from within randomize_tensor_wrapper, line 5\n");
