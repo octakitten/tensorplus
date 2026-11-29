@@ -14,7 +14,7 @@ void randomize_double(double* value);
 void randomize_long(long* value);
 **/
 
-void randomize_short(short*& value, short* lower_bound, short* upper_bound) {
+void randomize_short(short* value, short* lower_bound, short* upper_bound) {
     char* seeds = (char*) malloc(sizeof(short));
     FILE* seedfile = fopen("/dev/urandom", "r");
     fread(&seeds, sizeof(short), 1, seedfile);
@@ -27,7 +27,7 @@ void randomize_short(short*& value, short* lower_bound, short* upper_bound) {
     srand(seeds[0]);
     shortarray = ((rand() % (upper_bound - lower_bound + 1)) + lower_bound);
     free(seeds);
-    value = shortarray;
+    value[0] = shortarray[0];
 }
 /**
 void randomize_int(int*& value, unsigned int* size) {
