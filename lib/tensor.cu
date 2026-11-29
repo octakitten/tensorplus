@@ -436,12 +436,12 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
         __global__
         void add_scalar_tensor(unsigned int* size, short* src, short* value,  short* result) {
             extern __shared__ short tmp[];
-            extern __shared__ short tmp_value;
+            extern __shared__ short tmp_value[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
-            tmp_value = value[0];
+            tmp_value[0] = value[0];
             if (index < size[0]) {
-                tmp[block_index] = src[index] + tmp_value;
+                tmp[block_index] = src[index] + tmp_value[0];
             }
             __syncthreads();
             result[index] = tmp[block_index];
