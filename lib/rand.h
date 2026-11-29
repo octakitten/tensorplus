@@ -22,14 +22,12 @@ void randomize_short(short* value, short* lower_bound, short* upper_bound) {
     int fileopener = open("/dev/urandom", O_RDONLY);
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
-        return 1;
     }
     printf("line 2\n");
     short ret_val;
     if (read(fileopener, &ret_val, sizeof(ret_val)) != sizeof(ret_val)) {
         printf("Failed to get random data properly\n");
         close(fileopener);
-        return 1;
     }
     //FILE* seedfile = fopen("/dev/urandom", "r");
     printf("line 3\n");
