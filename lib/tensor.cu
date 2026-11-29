@@ -13,6 +13,7 @@
 //}
 //#else
 #include "tensor.h"
+#include "rand.h"
 //#endif
 #ifdef __DEBUG__
 #endif

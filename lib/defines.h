@@ -22,4 +22,3 @@
 #define GPU 1
 #define CPU 0
 
-#include "rand.h"
