@@ -1,6 +1,6 @@
 [project]
 name = "tensorplus"
-version = "0.0.2"
+version = "0.1.0"
 authors = [
     { name = "octakitten", email = "raspberry2425@gmail.com" }
     ]
