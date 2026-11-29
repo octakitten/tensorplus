@@ -575,16 +575,13 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
         __global__
         void gate_tensor(unsigned int* size, short* src, short* bools, short* result) {
             extern __shared__ short tmp[];
-            extern __shared__ short tmp2[];
-            extern __shared__ short tmp3[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-              tmp[block_index] = src[index];
-              tmp2[block_index] = bools[index];
                 if (bools[index] == 0) {
                     tmp[block_index] = 0;
-                }
+                } else {
+		    tmp[block_index] = src[index];
             }
             __syncthreads();
             result[index] = tmp[block_index];
