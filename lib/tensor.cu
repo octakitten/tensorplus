@@ -202,7 +202,7 @@ void vector_sort_tensor(unsigned int* size, short* src, short* vectors, short* r
     if (index < size[0]) {
 	if (vectors[index] < size[0]) {
             tmp[block_index] = src[vectors[index]];
-	    printf("At index %d use vector %d to set to %d\n", index, vectors[index], src[vectors[index]]);
+	    //printf("At index %d use vector %d to set to %d\n", index, vectors[index], src[vectors[index]]);
 	} else {
 	    tmp[block_index] = src[(vectors[index] % size[0])];
 	}
@@ -313,7 +313,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
         result[0] = src[index[0]];
     }
     __syncthreads;
-    printf("Value gotten from within the kernel: %d\n", result[0]);
+    //printf("Value gotten from within the kernel: %d\n", result[0]);
 }
 
         
@@ -436,17 +436,17 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             tmp_value[0] = value[0];
-	    printf("printing from thread %d\n", index);
-	    printf("source value: %d\n", src[index]);
-	    printf("scalar value: %d\n", value[0]);
-	    printf("temp value: %d\n", tmp_value[0]);
+	    //printf("printing from thread %d\n", index);
+	    //printf("source value: %d\n", src[index]);
+	    //printf("scalar value: %d\n", value[0]);
+	    //printf("temp value: %d\n", tmp_value[0]);
             if (index < size[0]) {
                 tmp[block_index] = src[index] + tmp_value[0];
             }
-	    printf("temp output value: %d\n", tmp[block_index]);
+	    //printf("temp output value: %d\n", tmp[block_index]);
             __syncthreads();
             result[index] = tmp[block_index];
-	    printf("actual output value: %d\n", result[index]);
+	    //printf("actual output value: %d\n", result[index]);
         }
 
         __global__
@@ -937,10 +937,10 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     //printf("Calling cuda synchronize...");
     cudaDeviceSynchronize();
     //printf("Freeing unused device memory...");
-    printf("Before freeing, set value is: %d\n", value[0]);
+    //printf("Before freeing, set value is: %d\n", value[0]);
     cudaFree(device_index);
     cudaFree(device_value);
-    printf("After freeing, set value is: %d\n", value[0]);
+    //printf("After freeing, set value is: %d\n", value[0]);
 }
 
 /** extern "C" **/ void get_tensor_value_wrapper( Tensor* tensor, unsigned int* index, short* value) {
@@ -978,9 +978,9 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     //printf("Setting host value...\n");
     //short host_value = 0;
     cudaMemcpy(value, device_value, sizeof(short), cudaMemcpyDeviceToHost);
-    printf("Got value at index %d: %d\n", index[0], value[0]);
+    //printf("Got value at index %d: %d\n", index[0], value[0]);
     err = cudaGetLastError();
-    printf("Error: %s\n", cudaGetErrorString(err));
+    //printf("Error: %s\n", cudaGetErrorString(err));
     //printf("Freeing pointers...\n");
     cudaFree(device_value);
     cudaFree(device_index);
