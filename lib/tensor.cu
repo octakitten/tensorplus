@@ -605,7 +605,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-                if (src[index < other[index]) {
+                if (src[index] < other[index]) {
                     tmp[block_index] = 1;
                 } else {
                     tmp[block_index] = 0;
@@ -620,7 +620,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-                if (src[index > other[index]) {
+                if (src[index] > other[index]) {
                     tmp[block_index] = 1;
                 } else {
                     tmp[block_index] = 0;
@@ -636,7 +636,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-                if (src[index <= other[index]) {
+                if (src[index] <= other[index]) {
                     tmp[block_index] = 1;
                 } else {
                     tmp[block_index] = 0;
@@ -651,7 +651,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-                if (src[index >= other[index]) {
+                if (src[index] >= other[index]) {
                     tmp[block_index] = 1;
                 } else {
                     tmp[block_index] = 0;
@@ -666,7 +666,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-                if (src[index == other[index]) {
+                if (src[index] == other[index]) {
                     tmp[block_index] = 1;
                 } else {
                     tmp[block_index] = 0;
