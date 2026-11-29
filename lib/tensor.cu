@@ -66,11 +66,11 @@ int get_device_dim_remainder(unsigned int size);
 
 
 /** extern "C" **/ Tensor* create_tensor(unsigned int size) {
-    Tensor* tensor = (Tensor*) malloc(sizeof(Tensor*));
-    tensor->size = (unsigned int*) malloc(sizeof(unsigned int*));
+    static Tensor tensor;
+    tensor.size = (unsigned int*) malloc(sizeof(unsigned int*));
     //tensor->size[0] = size;
-    tensor->data = (short*) malloc(size  * sizeof(short*)); 
-    return tensor;
+    tensor.data = (short*) malloc(size  * sizeof(short*)); 
+    return &tensor;
 }
 
 /** extern "C" **/ void destroy_tensor(Tensor* tensor) {
@@ -781,7 +781,7 @@ void randomize_tensor_wrapper(Tensor* tensor, short* lower_bound, short* upper_b
     printf("current value of tensor->size[0] is %d\n", tmpsize[0]);
     Tensor* temp = create_tensor(tmpsize[0]);
     printf("printing from within randomize_tensor_wrapper, line 1.5\n");
-    init_cpu_tensor(temp, tmpsize[0]);
+    //init_cpu_tensor(temp, tmpsize[0]);
     printf("created temp tensor, its size is %d\n", temp->size[0]);
     printf("printing from within randomize_tensor_wrapper, line 2\n");
     copy_device_to_cpu_tensor(tensor, temp);
