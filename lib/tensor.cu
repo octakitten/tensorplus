@@ -440,7 +440,6 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-		tmp[block_index] = src[index];
                 tmp_value = value[0];
                 tmp[block_index] = tmp[block_index] + tmp_value;
             }
@@ -455,7 +454,6 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-		tmp[block_index] = src[index];
                 tmpval = value[0];
                 tmp[block_index] = tmp[block_index] - tmpval;
             }
@@ -470,7 +468,6 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-		tmp[block_index] = src[index];
                 tmpval = value[0];
                 tmp[block_index] = tmp[block_index] * tmpval;
             }
@@ -1087,8 +1084,6 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     printf("%s\n", cudaGetErrorString(err));
     printf("step 1\n");
     short* device_value = NULL;
-    short* tmp_value = (short*) malloc(sizeof(short));
-    tmp_value[0] = value[0];
     err = cudaMalloc((void**) &device_value, sizeof(short));
     printf("%s\n", cudaGetErrorString(err));
     printf("step 2\n");
