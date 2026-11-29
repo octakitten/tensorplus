@@ -20,7 +20,7 @@
 
 #define THREADS_PER_BLOCK 256
 #define BLOCKS_MAXIMUM  65536
-/**
+
 void set_cpu_to_device_tensor(Tensor* tensor);
 void set_device_to_cpu_tensor(Tensor* tensor);
 void get_tensor_size_wrapper(Tensor* tensor, unsigned int size);
@@ -28,7 +28,7 @@ void copy_device_to_device_tensor(Tensor* tensor, Tensor* result);
 void copy_device_to_cpu_tensor(Tensor* tensor, Tensor* result);
 void copy_cpu_to_device_tensor(Tensor* tensor, Tensor* result);
 void copy_cpu_to_cpu_tensor(Tensor* tensor, Tensor* result);
-**/
+
 //__global__ void randomize_tensor(unsigned int* size, short* src, short* result, short* lower_bound, short* upper_bound);
 __global__ void vector_sort_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
 __global__ void vector_add_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
@@ -112,8 +112,8 @@ void set_device_to_cpu_tensor(Tensor* tensor) {
 }
 
 void copy_device_to_device_tensor(Tensor* tensor, Tensor* result) {
-    cudaMemcpy(&result->size, &tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToDevice);
-    cudaMemcpy(&result->data, &tensor->data, sizeof(short) * tensor->size[0], cudaMemcpyDeviceToDevice);
+    cudaMemcpy(result->size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToDevice);
+    cudaMemcpy(result->data, tensor->data, sizeof(short) * tensor->size[0], cudaMemcpyDeviceToDevice);
 }
 
 void copy_device_to_cpu_tensor(Tensor* tensor, Tensor* result) {
