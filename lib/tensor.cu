@@ -378,13 +378,10 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
         __global__
         void add_tensor( unsigned int* size, short* data1, short* data2, short* data3) {
             extern __shared__ short tmp1[];
-            extern __shared__ short tmp2[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-		tmp1[block_index] = data1[index];
-		tmp2[block_index] = data2[index];
-                tmp1[block_index] = tmp1[block_index] + tmp2[block_index];
+                tmp1[block_index] = data1[index] + data2[index];
             }
             __syncthreads();
             data3[index] = tmp1[block_index];
@@ -393,13 +390,10 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
         __global__
         void sub_tensor( unsigned int* size, short* data1, short* data2, short* data3) {
             extern __shared__ short tmp1[];
-            extern __shared__ short tmp2[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-		tmp1[block_index] = data1[index];
-		tmp2[block_index] = data2[index];
-                tmp1[block_index] = tmp1[block_index] - tmp2[block_index];
+                tmp1[block_index] = data1[index] - data2[index];
             }
             __syncthreads();
             data3[index] = tmp1[block_index];
@@ -408,13 +402,10 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
         __global__
         void mul_tensor( unsigned int* size, short* data1, short* data2, short* data3) {
             extern __shared__ short tmp1[];
-            extern __shared__ short tmp2[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-		tmp1[block_index] = data1[index];
-		tmp2[block_index] = data2[index];
-                tmp1[block_index] = tmp1[block_index] * tmp2[block_index];
+                tmp1[block_index] = data1[index] * data2[index];
             }
             __syncthreads();
             data3[index] = tmp1[block_index];
@@ -423,7 +414,6 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
         __global__
         void div_tensor( unsigned int* size, short* data1, short* data2, short* data3) {
             extern __shared__ short tmp1[];
-            extern __shared__ short tmp2[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
