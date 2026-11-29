@@ -1,5 +1,5 @@
 make clean
 make
-rm src/tensorplus/tensorplus.so
-mv tensorplus.so src/tensorplus/tensorplus.so
+rm src/tensorplus/tps.so
+mv tps.so src/tensorplus/tps.so
 .venv/bin/python3 -m uv build --wheel

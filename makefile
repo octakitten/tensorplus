@@ -33,7 +33,7 @@ BUILDDIR = build/
 OBJDIR = objects/
 MAKEDIRS = mkdir -p 
 INSTALLDIR = src/tensorplus/
-INSTALL = tensorplus-0.0.2.so
+INSTALL = tps.so
 
 all: $(TARGET) #$(TARGETDIR)$(TARGETMAC) $(TARGETDIR)$(TARGETWIN)
 
