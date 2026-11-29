@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <errno.h>
+#include <iostream>
+#include <random>
 
 void randomize_short(short* value);
 /**void randomize_int(int* value);
