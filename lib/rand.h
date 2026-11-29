@@ -16,26 +16,36 @@ void randomize_long(long* value);
 
 void randomize_short(short* value, short* lower_bound, short* upper_bound) {
     printf("printing from within randomize_short\n");
-    char* seeds = (char*) malloc(sizeof(short));
+    //char* seeds = (char*) malloc(sizeof(short));
+    int fileopener = open("/dev/urandom", 0_RDONLY);
+    if (fileopener < 0) {
+        printf("Failed to open /dev/urandom\n");
+        return 1;
+    }
     printf("line 2\n");
-    FILE* seedfile = fopen("/dev/urandom", "r");
+    short ret_val;
+    if (read(fileopener, &ret_val, sizeof(ret_val)) != sizeof(ret_val)) {
+        printf("Failed to get random data properly\n");
+        close(fileopener);
+        return 1;
+    }
+    //FILE* seedfile = fopen("/dev/urandom", "r");
     printf("line 3\n");
-    fread(&seeds, sizeof(short), 1, seedfile);
+    //fread(&seeds, sizeof(short), 1, seedfile);
+    //printf("line 4\n");
+    close(fileopener);
+    printf("random short is: %d\n", ret_Val);
     printf("line 4\n");
-    fclose(seedfile);
-    printf("line 5\n");
         //try to use windows logic here, then mac after if that also doesnt work
 
         //otherwise, we're unable to find randomness and so must return without 
         //doing anything more
-    short* shortarray = (short*) malloc(sizeof(short));
+    //short* shortarray = (short*) malloc(sizeof(short));
+    //srand(seed);
+    ret_val = ((ret_val % (upper_bound - lower_bound + 1)) + lower_bound);
+    printf("line 5\n");
+    value[0] = &ret_val;
     printf("line 6\n");
-    srand(seeds[0]);
-    printf("line 7\n");
-    shortarray = ((rand() % (upper_bound - lower_bound + 1)) + lower_bound);
-    printf("line 8\n");
-    value[0] = shortarray[0];
-    printf("line 9\n");
 }
 /**
 void randomize_int(int*& value, unsigned int* size) {
