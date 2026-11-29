@@ -19,7 +19,7 @@ void randomize_long(long* value);
 void randomize_short(short* value, short* lower_bound, short* upper_bound) {
     printf("printing from within randomize_short\n");
     //char* seeds = (char*) malloc(sizeof(short));
-    int fileopener = open("/dev/urandom", 0_RDONLY);
+    int fileopener = open("/dev/urandom", O_RDONLY);
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
         return 1;
@@ -36,7 +36,7 @@ void randomize_short(short* value, short* lower_bound, short* upper_bound) {
     //fread(&seeds, sizeof(short), 1, seedfile);
     //printf("line 4\n");
     close(fileopener);
-    printf("random short is: %d\n", ret_Val);
+    printf("random short is: %d\n", ret_val);
     printf("line 4\n");
         //try to use windows logic here, then mac after if that also doesnt work
 
