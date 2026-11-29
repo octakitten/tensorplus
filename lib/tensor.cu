@@ -197,12 +197,12 @@ int init_cpu_tensor(Tensor* tensor, unsigned int size) {
 }
 
 __global__
-void randomize_tensor(unsigned int* size, short* src, short* result, short* lower_bound, short* upper_bound) {
+void randomize_tensor(unsigned int* size, short* src, short* lower_bound, short* upper_bound, short* result) {
     extern __shared__ short tmp[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-	tmp[block_index] = randomize_short(src, (unsigned int)1, lower_bound, upper_bound);
+	tmp[block_index] = randomize_short(src[index], lower_bound, upper_bound);
     }
     __syncthreads();
     result[index] = tmp[block_index];
