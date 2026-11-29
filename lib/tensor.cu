@@ -6,6 +6,7 @@
 #include <math.h>
 #include <stdbool.h>
 #include "defines.h"
+#include "rand.h"
 //#ifdef __cplusplus
 //extern "C" {
 //    #include "tensor.h"
@@ -26,6 +27,7 @@ void copy_device_to_device_tensor(Tensor* tensor, Tensor* result);
 void copy_device_to_cpu_tensor(Tensor* tensor, Tensor* result);
 void copy_cpu_to_device_tensor(Tensor* tensor, Tensor* result);
 void copy_cpu_to_cpu_tensor(Tensor* tensor, Tensor* result);
+__global__ void randomize_tensor(unsigned int* size, short* src, short* result, short* lower_bound, short* upper_bound);
 __global__ void vector_sort_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
 __global__ void vector_add_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
 __global__ void vector_sub_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
@@ -192,6 +194,18 @@ int init_cpu_tensor(Tensor* tensor, unsigned int size) {
         return -1;
     }
     return 0;
+}
+
+__global__
+void randomize_tensor(unsigned int* size, short* src, short* result, short* lower_bound, short* upper_bound) {
+    extern __shared__ short tmp[];
+    unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
+    unsigned int block_index = threadIdx.x;
+    if (index < size[0]) {
+	tmp[block_index] = randomize_short(src, 1, lower_bound, upper_bound);
+    }
+    __syncthreads();
+    result[index] = tmp[block_index];
 }
 
 __global__
@@ -751,6 +765,27 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
   }
   __syncthreads();
   result[index] = tmp[block_index];
+}
+
+void randomize_tensor_wrapper(Tensor* tensor, Tensor* result, short* lower_bound, short* upper_bound) {
+    unsigned int* size = (unsigned int*) malloc(sizeof(unsigned int));
+    cudaMemcpy(size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    short* device_lower_bound;
+    cudaMalloc((void**) &device_lower_bound, sizeof(short));
+    cudaMemcpy(device_lower_bound, lower_bound, sizeof(short), cudaMemcpyHostToDevice);
+    short* device_upper_bound;
+    cudaMalloc((void**) &device_upper_bound, sizeof(short));
+    cudaMemcpy(device_upper_bound, upper_bound, sizeof(short), cudaMemcpyHostToDevice);
+    cudaError_t err = cudaDeviceSynchronize();
+    if (size[0] < THREADS_PER_BLOCK) {
+        randomize_tensor<<<1, size[0], THREADS_PER_BLOCK * sizeof(short)>>>(tensor->size, tensor->data, result->data, device_lower_bound, device_upper_bound);
+    } else if (size[0] / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
+        randomize_tensor<<<get_device_dim(size[0]), THREADS_PER_BLOCK, THREADS_PER_BLOCK * sizeof(short)>>>(tensor->size, tensor->data, result->data, device_lower_bound, device_upper_bound);
+    } else {
+        randomize_tensor<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK, THREADS_PER_BLOCK * sizeof(short)>>>(tensor->size, tensor->data, result->data, device_lower_bound, device_upper_bound);
+    }
+    cudaDeviceSynchronize();
+    free(size);
 }
 
 /** extern "C" **/ void negate_tensor_wrapper(Tensor* tensor, Tensor* result) {
