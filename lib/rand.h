@@ -25,7 +25,7 @@ void randomize_short(short*& value, unsigned int* size, short* lower_bound, shor
         //doing anything more
     short* shortarray = (short*) malloc(sizeof(char) * size[0]);
     for (int i = 0; i < size[0]; i++) {
-        srand(seeds[i])
+        srand(seeds[i]);
         shortarray[i] = ((short)rand() % (upper_bound - lower_bound + 1)) + lower_bound;
     }
     free(seeds);
