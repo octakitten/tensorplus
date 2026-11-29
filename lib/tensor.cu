@@ -387,7 +387,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
                 tmp1[block_index] = tmp1[block_index] + tmp2[block_index];
             }
             __syncthreads();
-            data3[index] = tmp1[0];
+            data3[index] = tmp1[block_index];
         }
 
         __global__
@@ -402,7 +402,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
                 tmp1[block_index] = tmp1[block_index] - tmp2[block_index];
             }
             __syncthreads();
-            data3[index] = tmp1[0];
+            data3[index] = tmp1[block_index];
         }
 
         __global__
@@ -417,7 +417,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
                 tmp1[block_index] = tmp1[block_index] * tmp2[block_index];
             }
             __syncthreads();
-            data3[index] = tmp1[0];
+            data3[index] = tmp1[block_index];
         }
 
         __global__
@@ -430,7 +430,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
                 tmp1[block_index] = data1[index] / data2[index];
             }
             __syncthreads();
-            data3[index] = tmp1[0];
+            data3[index] = tmp1[block_index];
         }
 
         __global__
@@ -464,7 +464,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
                 tmp[block_index] = src[index] - tmpval;
             }
             __syncthreads();
-            result[index] = tmp[0];
+            result[index] = tmp[block_index];
         }
 
         __global__
@@ -478,7 +478,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
                 tmp[block_index] = src[index] * tmpval;
             }
             __syncthreads();
-            result[index] = tmp[0];
+            result[index] = tmp[block_index];
         }
 
         __global__
@@ -493,7 +493,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
                 tmp[block_index] = src[index] / tmpval;
             }
             __syncthreads();
-            result[index] = tmp[0];
+            result[index] = tmp[block_index];
         }
 
         __global__
@@ -503,7 +503,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
                 result[index] = src[size[0] - index - 1];
-		printf("Printing from thread %d with value %d\n", index, result[index]);
+		//printf("Printing from thread %d with value %d\n", index, result[index]);
             }
             __syncthreads();
             //result[index] = tmp[block_index];
@@ -579,7 +579,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
 		tmp[block_index] = src[0] - src[index];
 	    }
             __syncthreads();
-            result[index] = tmp[0];
+            result[index] = tmp[block_index];
         }
 
         __global__
@@ -592,103 +592,88 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             if (index < size[0]) {
               tmp[block_index] = src[index];
               tmp2[block_index] = bools[index];
-                if (tmp2[block_index] == 0) {
+                if (bools[index] == 0) {
                     tmp[block_index] = 0;
                 }
             }
             __syncthreads();
-            result[index] = tmp[0];
+            result[index] = tmp[block_index];
         }
 
         __global__ void lesser_tensor(unsigned int* size, short* src, short* other, short* result) {
-            extern __shared__ short tmp_src[];
-            extern __shared__ short tmp_other[];
+            extern __shared__ short tmp[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-              tmp_src[block_index] = src[index];
-              tmp_other[block_index] = other[index];
-                if (tmp_src[block_index] < tmp_other[block_index]) {
-                    tmp_src[block_index] = 1;
+                if (src[index < other[index]) {
+                    tmp[block_index] = 1;
                 } else {
-                    tmp_src[block_index] = 0;
+                    tmp[block_index] = 0;
                 }
             }
             __syncthreads();
-            result[index] = tmp_src[0];
+            result[index] = tmp[block_index];
         }
 
         __global__ void greater_tensor(unsigned int* size, short* src, short* other, short* result) {
-            extern __shared__ short tmp_src[];
-            extern __shared__ short tmp_other[];
+            extern __shared__ short tmp[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-              tmp_src[block_index] = src[index];
-              tmp_other[block_index] = other[index];
-                if (tmp_src[block_index] > tmp_other[block_index]) {
-                    tmp_src[block_index] = 1;
+                if (src[index > other[index]) {
+                    tmp[block_index] = 1;
                 } else {
-                    tmp_src[block_index] = 0;
+                    tmp[block_index] = 0;
                 }
             }
             __syncthreads();
-            result[index] = tmp_src[0];
+            result[index] = tmp[block_index];
         }
 
 
         __global__ void lesser_equals_tensor(unsigned int* size, short* src, short* other, short* result) {
-            extern __shared__ short tmp_src[];
-            extern __shared__ short tmp_other[];
+            extern __shared__ short tmp[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-              tmp_src[block_index] = src[index];
-              tmp_other[block_index] = other[index];
-                if (tmp_src[block_index] <= tmp_other[block_index]) {
-                    tmp_src[block_index] = 1;
+                if (src[index <= other[index]) {
+                    tmp[block_index] = 1;
                 } else {
-                    tmp_src[block_index] = 0;
+                    tmp[block_index] = 0;
                 }
             }
             __syncthreads();
-            result[index] = tmp_src[0];
+            result[index] = tmp[block_index];
         }
 
         __global__ void greater_equals_tensor(unsigned int* size, short* src, short* other, short* result) {
-            extern __shared__ short tmp_src[];
-            extern __shared__ short tmp_other[];
+            extern __shared__ short tmp[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-              tmp_src[block_index] = src[index];
-              tmp_other[block_index] = other[index];
-                if (tmp_src[block_index] >= tmp_other[block_index]) {
-                    tmp_src[block_index] = 1;
+                if (src[index >= other[index]) {
+                    tmp[block_index] = 1;
                 } else {
-                    tmp_src[block_index] = 0;
+                    tmp[block_index] = 0;
                 }
             }
             __syncthreads();
-            result[index] = tmp_src[0];
+            result[index] = tmp[block_index];
         }
 
          __global__ void equals_tensor(unsigned int* size, short* src, short* other, short* result) {
-            extern __shared__ short tmp_src[];
-            extern __shared__ short tmp_other[];
+            extern __shared__ short tmp[];
             unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
-              tmp_src[block_index] = src[index];
-              tmp_other[block_index] = other[index];
-                if (tmp_src[block_index] == tmp_other[block_index]) {
-                    tmp_src[block_index] = 1;
+                if (src[index == other[index]) {
+                    tmp[block_index] = 1;
                 } else {
-                    tmp_src[block_index] = 0;
+                    tmp[block_index] = 0;
                 }
             }
             __syncthreads();
-            result[index] = tmp_src[0];
+            result[index] = tmp[block_index];
         }
 
        bool check_size( Tensor* tensor,  Tensor* other) {
