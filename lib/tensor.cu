@@ -1084,7 +1084,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     //printf("step 5\n");
     //err = cudaDeviceSynchronize();
     //printf("%s\n", cudaGetErrorString(err));
-    //unsigned int size;
+    unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     short* device_value = NULL;
     short tmp_value = value[0];
