@@ -443,8 +443,8 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
 		tmp[block_index] = src[index];
-                tmp_value = value;
-                tmp[block_index] = tmp[block_index] + tmp_value[0];
+                tmp_value = value[0];
+                tmp[block_index] = tmp[block_index] + tmp_value;
             }
             __syncthreads();
             result[index] = tmp[0];
@@ -458,8 +458,8 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
 		tmp[block_index] = src[index];
-                tmpval = value;
-                tmp[block_index] = tmp[block_index] - tmpval[0];
+                tmpval = value[0];
+                tmp[block_index] = tmp[block_index] - tmpval;
             }
             __syncthreads();
             result[index] = tmp[0];
@@ -473,8 +473,8 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
 		tmp[block_index] = src[index];
-                tmpval = value;
-                tmp[block_index] = tmp[block_index] * tmpval[0];
+                tmpval = value[0];
+                tmp[block_index] = tmp[block_index] * tmpval;
             }
             __syncthreads();
             result[index] = tmp[0];
@@ -488,8 +488,8 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
             unsigned int block_index = threadIdx.x;
             if (index < size[0]) {
 		tmp[block_index] = src[index];
-                tmpval = value;
-                tmp[block_index] = tmp[block_index] / tmpval[0];
+                tmpval = value[0];
+                tmp[block_index] = tmp[block_index] / tmpval;
             }
             __syncthreads();
             result[index] = tmp[0];
