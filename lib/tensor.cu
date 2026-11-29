@@ -772,15 +772,15 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
 
 void randomize_tensor_wrapper(Tensor* tensor, short* lower_bound, short* upper_bound, Tensor* result) {
     printf("printing from within randomize_tensor_wrapper, line 1\n");
-    printf("current value of tensor.size[0] is %d\n", tensor.size[0]);
-    Tensor* temp = create_tensor(tensor.size[0]);
+    printf("current value of tensor->size[0] is %d\n", (tensor->size)[0]);
+    Tensor* temp = create_tensor((tensor->size)[0]);
     printf("printing from within randomize_tensor_wrapper, line 2\n");
     copy_device_to_cpu_tensor(tensor, temp);
     printf("printing from within randomize_tensor_wrapper, line 3\n");
-    for (int i = 0; i < temp->size[0]; i++) {
+    for (int i = 0; i < (temp->size)[0]; i++) {
         printf("printing from within randomize_tensor_wrapper's loop %d, values are as follows:\n", i);
 	printf("&temp->data[i] is %d, lower_bound is %d, and upper_bound is %d", &temp->data[i], lower_bound, upper_bound);
-        randomize_short(&temp->data[i], lower_bound, upper_bound);
+        randomize_short(&((temp->data)[i]), lower_bound, upper_bound);
     }
     printf("printing from within randomize_tensor_wrapper, line 5\n");
     copy_cpu_to_device_tensor(temp, result);
