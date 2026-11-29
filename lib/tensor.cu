@@ -1086,11 +1086,15 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     //printf("%s\n", cudaGetErrorString(err));
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    printf("%s\n", cudaGetErrorString(err));
+    printf("step 1\n");
     short* device_value = NULL;
     short* tmp_value = (short*) malloc(sizeof(short));
     tmp_value[0] = value[0];
     err = cudaMalloc((void**) device_value, sizeof(short));
     err = cudaMemcpy(&device_value, &tmp_value, sizeof(short), cudaMemcpyHostToDevice);
+    printf("%s\n", cudaGetErrorString(err));
+    printf("step 2\n");
     if (size / THREADS_PER_BLOCK == 0) {
         add_scalar_tensor<<<1, size>>>(tensor->size, tensor->data, device_value, result->data);
     } else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1099,6 +1103,8 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
         add_scalar_tensor<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data, device_value, result->data);
     }
     err = cudaDeviceSynchronize();
+    printf("%s\n", cudaGetErrorString(err));
+    printf("step 3\n");
 }
 
 /** extern "C" **/ void sub_scalar_tensor_wrapper(Tensor* tensor, short* value, Tensor* result) {
