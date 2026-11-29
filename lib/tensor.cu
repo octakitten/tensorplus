@@ -1098,7 +1098,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     err = cudaMalloc((void**) &device_value, sizeof(short));
     printf("%s\n", cudaGetErrorString(err));
     printf("step 2\n");
-    err = cudaMemcpy(&device_value, value, sizeof(short), cudaMemcpyHostToDevice);
+    err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
     printf("%s\n", cudaGetErrorString(err));
     printf("step 3\n");
     if (size / THREADS_PER_BLOCK == 0) {
