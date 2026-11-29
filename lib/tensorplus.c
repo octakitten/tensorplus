@@ -226,7 +226,7 @@ static PyObject * add_scalar(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
     short* scalar = (short*) malloc(sizeof(short));
     PyObject * result_obj;
-    if (!PyArg_ParseTuple(args, "OhO", &tensor_obj, scalar, &result_obj)) {
+    if (!PyArg_ParseTuple(args, "OhO", &tensor_obj, &scalar, &result_obj)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
@@ -241,7 +241,7 @@ static PyObject * sub_scalar(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
     short* scalar = (short*) malloc(sizeof(short));
     PyObject * result_obj;
-    if (!PyArg_ParseTuple(args, "OhO", &tensor_obj, scalar, &result_obj)) {
+    if (!PyArg_ParseTuple(args, "OhO", &tensor_obj, &scalar, &result_obj)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
@@ -256,7 +256,7 @@ static PyObject * mul_scalar(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
     short* scalar = (short*) malloc(sizeof(short));
     PyObject * result_obj;
-    if (!PyArg_ParseTuple(args, "OhO", &tensor_obj, scalar, &result_obj)) {
+    if (!PyArg_ParseTuple(args, "OhO", &tensor_obj, &scalar, &result_obj)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
@@ -271,7 +271,7 @@ static PyObject * div_scalar(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
     short* scalar = (short*) malloc(sizeof(short));
     PyObject * result_obj;
-    if (!PyArg_ParseTuple(args, "OhO", &tensor_obj, scalar, &result_obj)) {
+    if (!PyArg_ParseTuple(args, "OhO", &tensor_obj, &scalar, &result_obj)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
