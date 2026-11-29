@@ -27,7 +27,7 @@ void copy_device_to_device_tensor(Tensor* tensor, Tensor* result);
 void copy_device_to_cpu_tensor(Tensor* tensor, Tensor* result);
 void copy_cpu_to_device_tensor(Tensor* tensor, Tensor* result);
 void copy_cpu_to_cpu_tensor(Tensor* tensor, Tensor* result);
-__global__ void randomize_tensor(unsigned int* size, short* src, short* result, short* lower_bound, short* upper_bound);
+//__global__ void randomize_tensor(unsigned int* size, short* src, short* result, short* lower_bound, short* upper_bound);
 __global__ void vector_sort_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
 __global__ void vector_add_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
 __global__ void vector_sub_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
@@ -195,7 +195,7 @@ int init_cpu_tensor(Tensor* tensor, unsigned int size) {
     }
     return 0;
 }
-
+/**
 __global__
 void randomize_tensor(unsigned int* size, short* src, short* lower_bound, short* upper_bound, short* result) {
     extern __shared__ short tmp[];
@@ -208,6 +208,7 @@ void randomize_tensor(unsigned int* size, short* src, short* lower_bound, short*
     __syncthreads();
     result[index] = tmp[block_index];
 }
+**/
 
 __global__
 void vector_sort_tensor(unsigned int* size, short* src, short* vectors, short* result) {
@@ -768,7 +769,17 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
   result[index] = tmp[block_index];
 }
 
-void randomize_tensor_wrapper(Tensor* tensor, Tensor* result, short* lower_bound, short* upper_bound) {
+void randomize_tensor_wrapper(Tensor* tensor, short* lower_bound, short* upper_bound, Tensor* result) {
+    Tensor* temp = (Tensor*) malloc(sizeof(Tensor));
+    create_tensor(temp, tensor.size[0]);
+    copy_device_to_cpu_tensor(tensor, temp);
+    for (int i = 0; i < temp.size[0]; i++) {
+        randomize_short(&temp.data[i], lower_bound, upper_bound);
+    }
+    copy_cpu_to_device_tensor(temp, result);
+    cudaDeviceSynchronize();
+
+/**
     unsigned int* size = (unsigned int*) malloc(sizeof(unsigned int));
     cudaMemcpy(size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     short* device_lower_bound;
@@ -787,6 +798,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tensor* result, short* lower_bound
     }
     cudaDeviceSynchronize();
     free(size);
+    **/
 }
 
 /** extern "C" **/ void negate_tensor_wrapper(Tensor* tensor, Tensor* result) {
