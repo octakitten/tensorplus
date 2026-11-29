@@ -949,10 +949,10 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     //printf("Calling cuda synchronize...");
     cudaDeviceSynchronize();
     //printf("Freeing unused device memory...");
-    printf("Before freeing, set value is: %d\n", value[0];
+    printf("Before freeing, set value is: %d\n", value[0]);
     cudaFree(device_index);
     cudaFree(device_value);
-    printf("After freeing, set value is: %d\n", value[0];
+    printf("After freeing, set value is: %d\n", value[0]);
 }
 
 /** extern "C" **/ void get_tensor_value_wrapper( Tensor* tensor, unsigned int* index, short* value) {
