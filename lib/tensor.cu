@@ -283,11 +283,11 @@ void vector_gate_tensor(unsigned int* size, short* src, short* booleans, short* 
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
 	if (vectors[index] < size[0]) {
-            if (booleans[index] == 1) {
+            if (booleans[index] >= 1) {
                 tmp_result[block_index] = src[vectors[index]];
             }
 	} else {
-            if (booleans[block_index] == 1) {
+            if (booleans[block_index] >= 1) {
                 tmp_result[block_index] = src[(vectors[index] % size[0])];
             }
 	}
@@ -746,7 +746,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     }
   }
   __syncthreads();
-  result[index] = tmp[0];
+  result[index] = tmp[block_index];
 }
 
 /** extern "C" **/ void negate_tensor_wrapper(Tensor* tensor, Tensor* result) {
@@ -831,7 +831,6 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
 
 /** extern "C" **/ void zeros_tensor_wrapper( Tensor* tensor) {
     unsigned int size = 0;
-    
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //printf("Error: %s\n", cudaGetErrorString(err));
     //printf("%d\n", size);
@@ -864,8 +863,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
 /** extern "C" **/ void vector_sort_tensor_wrapper( Tensor* tensor,  Tensor* vectors,  Tensor* result)  {
     unsigned int size = 0;
     cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
-
-   if (size < THREADS_PER_BLOCK) {
+    if (size < THREADS_PER_BLOCK) {
         vector_sort_tensor<<<1, size>>>(tensor->size, tensor->data, vectors->data, result->data);
     } else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
         vector_sort_tensor<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, tensor->data, vectors->data, result->data);

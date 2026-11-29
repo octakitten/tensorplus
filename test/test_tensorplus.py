@@ -305,6 +305,10 @@ def test_vector_sort():
     tp.print(tensor)
     tp.print(other)
     tp.print(result)
+    num = tp.get(result, 0)
+    num2 = tp.get(result, 1)
+    num3 = tp.get(result, 2)
+    num4 = tp.get(result, 3)
     assert num == 3
     assert num2 == 2
     assert num3 == 1
