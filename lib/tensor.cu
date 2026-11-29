@@ -68,7 +68,7 @@ int get_device_dim_remainder(unsigned int size);
 /** extern "C" **/ Tensor* create_tensor(unsigned int size) {
     static Tensor tensor;
     tensor.size = (unsigned int*) malloc(sizeof(unsigned int*));
-    //tensor->size[0] = size;
+    tensor.size[0] = size;
     tensor.data = (short*) malloc(size  * sizeof(short*)); 
     return &tensor;
 }
