@@ -202,12 +202,14 @@ void vector_sort_tensor(unsigned int* size, short* src, short* vectors, short* r
     if (index < size[0]) {
 	if (vectors[index] < size[0]) {
             tmp[block_index] = src[vectors[index]];
+	    printf("At index %d use vector %d to set to %d\n", index, vectors[index], src[vectors[index]]);
 	} else {
 	    tmp[block_index] = src[(vectors[index] % size[0])];
 	}
     }
     __syncthreads();
-    result[index] = tmp[0];
+    result[index] = tmp[block_index];
+
 }
 
 __global__
@@ -222,7 +224,7 @@ void vector_add_tensor(unsigned int* size, short* src, short* other, short* vect
             tmp_result[block_index] = src[index] + other[(vectors[index] % size[0])];
 	}
         __syncthreads();
-        result[index] = tmp_result[0];
+        result[index] = tmp_result[block_index];
     }
 }
 
@@ -238,7 +240,7 @@ void vector_sub_tensor(unsigned int* size, short* src, short* other, short* vect
             tmp_result[block_index] = src[index] - other[(vectors[index] % size[0])];
 	}
         __syncthreads();
-        result[index] = tmp_result[0];
+        result[index] = tmp_result[block_index];
     }
 }
 
@@ -254,7 +256,7 @@ void vector_mul_tensor(unsigned int* size, short* src, short* other, short* vect
             tmp_result[block_index] = src[index] * other[(vectors[index] % size[0])];
 	}
         __syncthreads();
-        result[index] = tmp_result[0];
+        result[index] = tmp_result[block_index];
     }
 }
 
@@ -270,7 +272,7 @@ void vector_div_tensor(unsigned int* size, short* src, short* other, short* vect
             tmp_result[block_index] = src[index] / other[(vectors[index] % size[0])];
 	}
         __syncthreads();
-        result[index] = tmp_result[0];
+        result[index] = tmp_result[block_index];
     }
 }
 
@@ -290,7 +292,7 @@ void vector_gate_tensor(unsigned int* size, short* src, short* booleans, short* 
             }
 	}
         __syncthreads();
-        result[index] = tmp_result[0];
+        result[index] = tmp_result[block_index];
     }
 }
 
