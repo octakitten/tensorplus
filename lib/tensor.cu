@@ -771,10 +771,10 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
 
 void randomize_tensor_wrapper(Tensor* tensor, short* lower_bound, short* upper_bound, Tensor* result) {
     Tensor* temp = (Tensor*) malloc(sizeof(Tensor));
-    create_tensor(temp, tensor.size[0]);
+    temp = create_tensor(tensor.size[0]);
     copy_device_to_cpu_tensor(tensor, temp);
     for (int i = 0; i < temp.size[0]; i++) {
-        randomize_short(&temp.data[i], lower_bound, upper_bound);
+        randomize_short(temp->data, lower_bound, upper_bound);
     }
     copy_cpu_to_device_tensor(temp, result);
     cudaDeviceSynchronize();
