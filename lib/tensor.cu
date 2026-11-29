@@ -194,15 +194,11 @@ bool check_if_cuda_tensor(Tensor* tensor) {
     tensor = NULL;
 }
 
-int init_cpu_tensor(Tensor* tensor, unsigned int size) {
+void init_cpu_tensor(Tensor* tensor, unsigned int size) {
 
     tensor->size = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->data = (short*)malloc(size * sizeof(short));
     tensor->size[0] = size;
-    if (!tensor->data) {
-        return -1;
-    }
-    return 0;
 }
 /**
 __global__
@@ -785,7 +781,7 @@ void randomize_tensor_wrapper(Tensor* tensor, short* lower_bound, short* upper_b
     printf("current value of tensor->size[0] is %d\n", tmpsize[0]);
     Tensor* temp = create_tensor(tmpsize[0]);
     printf("printing from within randomize_tensor_wrapper, line 1.5\n");
-    int try = init_cpu_tensor(temp, tmpsize[0]);
+    init_cpu_tensor(temp, tmpsize[0]);
     printf("created temp tensor, its size is %d\n", temp->size[0]);
     printf("printing from within randomize_tensor_wrapper, line 2\n");
     copy_device_to_cpu_tensor(tensor, temp);
