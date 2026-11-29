@@ -23,7 +23,7 @@ void randomize_short(short*& value, unsigned int* size, short* lower_bound, shor
 
         //otherwise, we're unable to find randomness and so must return without 
         //doing anything more
-    short* shortarray = (short*) malloc(sizeof(char) * size[0]);
+    short* shortarray = (short*) malloc(sizeof(short) * size[0]);
     for (int i = 0; i < size[0]; i++) {
         srand(seeds[i]);
         shortarray[i] = ((short)rand() % (upper_bound - lower_bound + 1)) + lower_bound;
