@@ -307,7 +307,7 @@ __global__ void get_tensor_value(unsigned int* size, short* src, unsigned int* i
         result[0] = src[index[0]];
     }
     __syncthreads;
-    //printf("Value gotten from within the kernel: %d\n", src[index[0]]);
+    printf("Value gotten from within the kernel: %d\n", src[index[0]]);
 }
 
         
@@ -977,6 +977,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     //err = cudaGetLastError();
     //printf("Error: %s\n", cudaGetErrorString(err));
     if (index[0] < size) {
+
         get_tensor_value<<<1, 1>>>(tensor->size, tensor->data, device_index, device_value);
     }
     //err = cudaGetLastError();
@@ -987,7 +988,7 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
     //printf("Setting host value...\n");
     //short host_value = 0;
     cudaMemcpy(value, device_value, sizeof(short), cudaMemcpyDeviceToHost);
-    printf("Value at index %d: %d\n", index[0], value[0]);
+    printf("Got value at index %d: %d\n", index[0], value[0]);
     err = cudaGetLastError();
     printf("Error: %s\n", cudaGetErrorString(err));
     //printf("Freeing pointers...\n");
