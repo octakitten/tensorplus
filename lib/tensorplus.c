@@ -3,11 +3,16 @@
 #include "includes.h"
 
 static PyObject * create(PyObject * self, PyObject * args) {
-    unsigned int size;
-    if (!PyArg_ParseTuple(args, "I", &size)) {
+    unsigned int type;
+    PyObject * tuple_obj;
+    if (!PyArg_ParseTuple(args, "OI", &tuple_obj, &type)) {
         return NULL;
     }
-    Tensor* tensor = create_device_tensor(size);
+    unsigned int dims = PyTuple_Size(tuple_obj);
+    unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * dims);
+    for (int i = 0; i < dims; i++) {
+        domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, PyLong_FromUnsignedLong(dims)));
+    Tensor* tensor = create_device_tensor(&dims, domains, &type);
     if (tensor == NULL) return NULL;
     return PyCapsule_New(tensor, "Tensor", NULL);
 }

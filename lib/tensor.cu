@@ -62,13 +62,60 @@ __global__ void negate_tensor(Tensor* tensor, Tensor* result);
 bool check_size( Tensor* tensor,  Tensor* other);
 int get_device_dim(unsigned int size);
 int get_device_dim_remainder(unsigned int size);
+bool is_type_default(unsigned int* type);
 bool is_type_short(unsigned int* type);
 bool is_type_int(unsigned int* type);
 bool is_type_float(unsigned int* type);
 bool is_type_double(unsigned int* type);
 bool is_type_long(unsigned int* type);
 
+bool is_type_default(unsigned int* type) {
+    if (type[0] == 0) {
+	return true;
+    } else {
+	return false;
+    }
+}
 
+bool is_type_short(unsigned int* type) {
+    if (type[0] == 1) {
+	return true;
+    } else {
+	return false;
+    }
+}
+
+bool is_type_int(unsigned int* type) {
+    if (type[0] == 2) {
+	return true;
+    } else {
+	return false;
+    }
+}
+
+bool is_type_float(unsigned int* type) {
+    if (type[0] == 3) {
+	return true;
+    } else {
+	return false;
+    }
+}
+
+bool is_type_double(unsigned int* type) {
+    if (type[0] == 4) {
+	return true;
+    } else {
+	return false;
+    }
+}
+
+bool is_type_long(unsigned int* type) {
+    if (type[0] == 5) {
+	return true;
+    } else {
+	return false;
+    }
+}
 
 /** extern "C" **/ Tensor* create_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type) {
     static Tensor tensor;
@@ -93,8 +140,8 @@ bool is_type_long(unsigned int* type);
 	tensor.data = (double*) malloc(size * sizeof(double));
     } else if (is_type_long(type)) {
 	tensor.data = (long*) malloc(size * sizeof(long));
-    } else {
-	//put some error response logic here later
+    } else if (is_type_default(type)) {
+	tensor.data = (long*) malloc(size * sizeof(long));
     }
 
     return &tensor;
@@ -183,7 +230,7 @@ bool check_if_cuda_tensor(Tensor* tensor) {
   }
 }
 
-/** extern "C" **/ Tensor* create_device_tensor(unsigned int dims, unsigned int domains, unsigned int type) {
+/** extern "C" **/ Tensor* create_device_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type) {
     //printf("step 1\n");
     Tensor *tensor = (Tensor*) malloc(sizeof(Tensor*));
 
@@ -819,10 +866,14 @@ __global__ void negate_tensor(unsigned int* size, short* data, short* result) {
 }
 
 void randomize_tensor_wrapper(Tensor* tensor, short* lower_bound, short* upper_bound, Tensor* result) {
+    if (tensor->type[0] != result->type[0]) {
+	//error handling
+    }
     unsigned int* tmpsize = (unsigned int*) malloc(sizeof(unsigned int));
     cudaMemcpy(tmpsize, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     Tensor* temp = create_tensor(1, tmpsize[0], 1);
     copy_device_to_cpu_tensor(tensor, temp);
+    
     for (int i = 0; i < (temp->size)[0]; i++) {
         temp->data[i] = randomize_short(lower_bound, upper_bound);
     }
