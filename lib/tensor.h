@@ -5,12 +5,17 @@
 #include "defines.h"
 #include <stdbool.h>
 
+//type 1 = short
+//type 2 = int
+//type 3 = float
+//type 4 = double
+//type 5 = long
 typedef struct {
     unsigned int* size;
     unsigned int* dims;
     unsigned int* domains;
     unsigned int* type;
-    short* data;
+    void* data;
 } Tensor;
 /**
 typedef struct {
