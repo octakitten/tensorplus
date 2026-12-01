@@ -51,9 +51,9 @@ typedef struct {
 } Tensor_multi;
 **/
 
-Tensor* create_tensor(unsigned int size);
+Tensor* create_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type);
 void destroy_tensor(Tensor* tensor);
-Tensor* create_device_tensor(unsigned int size);
+Tensor* create_device_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type);
 void destroy_device_tensor(Tensor* tensor);
 void get_tensor_size_wrapper(Tensor* tensor, unsigned int* size);
 void zeros_tensor_wrapper( Tensor* tensor);
