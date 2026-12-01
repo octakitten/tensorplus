@@ -9,11 +9,12 @@ static PyObject * create(PyObject * self, PyObject * args) {
         return NULL;
     }
     Py_ssize_t dims = PyTuple_Size(tuple_obj);
+    PyObject * tempdims = PyLong_FromSsize_t(dims);
+    unsigned int ndims = PyLong_AsUnsignedLong(tempdims);
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * dims);
     for (int i = 0; i < dims; i++) {
         domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
     }
-    unsigned int ndims = Py_ssize_t_AsUnsignedLong(dims);
     Tensor* tensor = create_device_tensor(&ndims, domains, &type);
     if (tensor == NULL) return NULL;
     return PyCapsule_New(tensor, "Tensor", NULL);
