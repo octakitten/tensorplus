@@ -7,9 +7,12 @@
 
 typedef struct {
     unsigned int* size;
+    unsigned int* dims;
+    unsigned int* domains;
+    unsigned int* type;
     short* data;
 } Tensor;
-
+/**
 typedef struct {
     unsigned int* dims;
     short* data;
@@ -36,10 +39,12 @@ typedef struct {
 } Tensor_long;
 
 typedef struct {
-    int* dims;
-    int* type;
+    unsigned int* type;
+    unsigned int* dims;
+    unsigned int* domains;
     void* data;
-} TensorMulti;
+} Tensor_multi;
+**/
 
 Tensor* create_tensor(unsigned int size);
 void destroy_tensor(Tensor* tensor);
