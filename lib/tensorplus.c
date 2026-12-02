@@ -134,30 +134,29 @@ static PyObject * printtn(PyObject * self, PyObject * args) {
 
 static PyObject * fill(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
-    PyObject * inval;
+    Py_ssize_t * inval;
     short* value = (short*) malloc(sizeof(short));
     if (!PyArg_ParseTuple(args, "OO", &tensor_obj, &inval)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
-    Py_ssize_t* temp_fill = PyCapsule_GetPointer(inval, "Py_ssize_t");
     Tps_number* fill_input = (Tps_number*) malloc(sizeof(Tps_number));
     if (tensor == NULL) return NULL;
     if (tensor->type[0] == 1) {
         fill_input->data_short = (short*) malloc(sizeof(short));
-        fill_input->data_short[0] = PyLong_AsShort(temp_fill);
+        fill_input->data_short[0] = PyLong_AsShort(inval);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 7) {
         fill_input->data_int = (int*) malloc(sizeof(int));
-        fill_input->data_int[0] = PyLong_AsInt(temp_fill);
+        fill_input->data_int[0] = PyLong_AsInt(inval);
     } else if (tensor->type[0] == 3) {
         fill_input->data_float = (float*) malloc(sizeof(float));
-        fill_input->data_float[0] = PyLong_AsFloat(temp_fill);
+        fill_input->data_float[0] = PyLong_AsFloat(inval);
     } else if (tensor->type[0] == 4) {
         fill_input->data_double = (double*) malloc(sizeof(double));
-        fill_input->data_double[0] = PyLong_AsDouble(temp_fill);
+        fill_input->data_double[0] = PyLong_AsDouble(inval);
     } else if (tensor->type[0] == 5) {
         fill_input->data_long = (long*) malloc(sizeof(long));
-        fill_input->data_long[0] = PyLong_AsLong(temp_fill);
+        fill_input->data_long[0] = PyLong_AsLong(inval);
     } else {
         //abort
     }
