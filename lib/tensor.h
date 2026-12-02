@@ -19,7 +19,7 @@ typedef struct {
     int* data_int;
     float* data_float;
     double* data_double;
-    long* data_long
+    long* data_long;
 } Tensor;
 
 /**
