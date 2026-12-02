@@ -143,35 +143,34 @@ static PyObject * fill(PyObject * self, PyObject * args) {
     Tps_number* fill_input = (Tps_number*) malloc(sizeof(Tps_number));
     fill_input->type = (unsigned int*) malloc(sizeof(unsigned int));
     fill_input->type[0] = tensor->type[0];
-    PyLong* inval2 =  PyLong_FromSsize_t(inval)
     if (tensor == NULL) return NULL;
     if (tensor->type[0] == 1) {
         fill_input->nshort = (short*) malloc(sizeof(short));
-        fill_input->nshort[0] = (short)PyLong_AsInt(inval2);
+        fill_input->nshort[0] = (short)PyLong_AsInt(PyLong_FromSsize_t(inval));
         fill_tensor_wrapper(tensor, fill_input);
         free(fill_input->nshort)
         free(fill_input)
     } else if (tensor->type[0] == 2 || tensor->type[0] == 7) {
         fill_input->nint = (int*) malloc(sizeof(int));
-        fill_input->nint[0] = PyLong_AsInt(inval2);
+        fill_input->nint[0] = PyLong_AsInt(PyLong_FromSsize_t(inval));
         fill_tensor_wrapper(tensor, fill_input);
         free(fill_input->nint)
         free(fill_input)
     } else if (tensor->type[0] == 3) {
         fill_input->nfloat = (float*) malloc(sizeof(float));
-        fill_input->data_float[0] = PyLong_AsFloat(inval2);
+        fill_input->data_float[0] = PyLong_AsFloat(PyLong_FromSsize_t(inval));
         fill_tensor_wrapper(tensor, fill_input);
         free(fill_input->nfloat)
         free(fill_input)
     } else if (tensor->type[0] == 4) {
         fill_input->ndouble = (double*) malloc(sizeof(double));
-        fill_input->ndouble[0] = PyLong_AsDouble(inval2);
+        fill_input->ndouble[0] = PyLong_AsDouble(PyLong_FromSsize_t(inval));
         fill_tensor_wrapper(tensor, fill_input);
         free(fill_input->ndouble)
         free(fill_input)
     } else if (tensor->type[0] == 5) {
         fill_input->nlong = (long*) malloc(sizeof(long));
-        fill_input->nlong[0] = PyLong_AsLong(inval2);
+        fill_input->nlong[0] = PyLong_AsLong(PyLong_FromSsize_t(inval));
         fill_tensor_wrapper(tensor, fill_input);
         free(fill_input->nlong)
         free(fill_input)
