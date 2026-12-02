@@ -146,7 +146,8 @@ static PyObject * fill(PyObject * self, PyObject * args) {
     if (tensor == NULL) return NULL;
     if (tensor->type[0] == 1) {
         fill_input->nshort = (short*) malloc(sizeof(short));
-        fill_input->nshort[0] = PyLong_AsShort(inval);
+        int tmp =  PyLong_AsInt(inval)
+        fill_input->nshort[0] = (short) tmp;
         fill_tensor_wrapper(tensor, fill_input);
         free(fill_input->nshort)
         free(fill_input)
