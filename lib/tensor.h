@@ -15,31 +15,31 @@ typedef struct {
     unsigned int* dims;
     unsigned int* domains;
     unsigned int* type;
-    void* data;
+    short* data_short;
+    int* data_int;
+    float* data_float;
+    double* data_double;
+    long* data_long
 } Tensor;
+
 /**
 typedef struct {
-    unsigned int* dims;
     short* data;
 } Tensor_short;
 
 typedef struct {
-    unsigned int* dims;
     int* data;
 } Tensor_int;
 
 typedef struct {
-    unsigned int* dims;
     float* data;
 } Tensor_float;
 
 typedef struct {
-    unsigned int* dims;
     double* data;
 } Tensor_double;
 
 typedef struct {
-    unsigned int* dims;
     long* data;
 } Tensor_long;
 
@@ -51,7 +51,8 @@ typedef struct {
 } Tensor_multi;
 **/
 
-Tensor* create_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type);
+
+Tensor* create_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type, unsigned int* device);
 void destroy_tensor(Tensor* tensor);
 Tensor* create_device_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type);
 void destroy_device_tensor(Tensor* tensor);
