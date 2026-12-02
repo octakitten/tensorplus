@@ -142,7 +142,7 @@ static PyObject * fill(PyObject * self, PyObject * args) {
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
     Tps_number* fill_input = (Tps_number*) malloc(sizeof(Tps_number));
     fill_input->type = (unsigned int*) malloc(sizeof(unsigned int));
-    fill_input->type[0] = tensor->type;
+    fill_input->type[0] = tensor->type[0];
     if (tensor == NULL) return NULL;
     if (tensor->type[0] == 1) {
         fill_input->nshort = (short*) malloc(sizeof(short));
