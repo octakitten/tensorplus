@@ -146,7 +146,7 @@ static PyObject * fill(PyObject * self, PyObject * args) {
     if (tensor->type[0] == 1) {
         fill_input->data_short = (short*) malloc(sizeof(short));
         fill_input->data_short[0] = PyLong_AsShort(temp_fill);
-    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 7) {
         fill_input->data_int = (int*) malloc(sizeof(int));
         fill_input->data_int[0] = PyLong_AsInt(temp_fill);
     } else if (tensor->type[0] == 3) {
