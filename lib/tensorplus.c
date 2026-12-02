@@ -141,26 +141,42 @@ static PyObject * fill(PyObject * self, PyObject * args) {
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
     Tps_number* fill_input = (Tps_number*) malloc(sizeof(Tps_number));
+    fill_input->type = (unsigned int*) malloc(sizeof(unsigned int));
+    fill_input->type[0] = tensor->type;
     if (tensor == NULL) return NULL;
     if (tensor->type[0] == 1) {
-        fill_input->data_short = (short*) malloc(sizeof(short));
-        fill_input->data_short[0] = PyLong_AsShort(inval);
+        fill_input->nshort = (short*) malloc(sizeof(short));
+        fill_input->nshort[0] = PyLong_AsShort(inval);
+        fill_tensor_wrapper(tensor, fill_input);
+        free(fill_input->nshort)
+        free(fill_input)
     } else if (tensor->type[0] == 2 || tensor->type[0] == 7) {
-        fill_input->data_int = (int*) malloc(sizeof(int));
-        fill_input->data_int[0] = PyLong_AsInt(inval);
+        fill_input->nint = (int*) malloc(sizeof(int));
+        fill_input->nint[0] = PyLong_AsInt(inval);
+        fill_tensor_wrapper(tensor, fill_input);
+        free(fill_input->nint)
+        free(fill_input)
     } else if (tensor->type[0] == 3) {
-        fill_input->data_float = (float*) malloc(sizeof(float));
+        fill_input->nfloat = (float*) malloc(sizeof(float));
         fill_input->data_float[0] = PyLong_AsFloat(inval);
+        fill_tensor_wrapper(tensor, fill_input);
+        free(fill_input->nfloat)
+        free(fill_input)
     } else if (tensor->type[0] == 4) {
-        fill_input->data_double = (double*) malloc(sizeof(double));
-        fill_input->data_double[0] = PyLong_AsDouble(inval);
+        fill_input->ndouble = (double*) malloc(sizeof(double));
+        fill_input->ndouble[0] = PyLong_AsDouble(inval);
+        fill_tensor_wrapper(tensor, fill_input);
+        free(fill_input->ndouble)
+        free(fill_input)
     } else if (tensor->type[0] == 5) {
-        fill_input->data_long = (long*) malloc(sizeof(long));
-        fill_input->data_long[0] = PyLong_AsLong(inval);
+        fill_input->nlong = (long*) malloc(sizeof(long));
+        fill_input->nlong[0] = PyLong_AsLong(inval);
+        fill_tensor_wrapper(tensor, fill_input);
+        free(fill_input->nlong)
+        free(fill_input)
     } else {
         //abort
     }
-    fill_tensor_wrapper(tensor, fill_input);
     return Py_BuildValue("");
 }
 
