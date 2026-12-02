@@ -185,7 +185,7 @@ void fill_tensor_float( unsigned int* size, float* data, float* value) {
     //printf("Thread index: %d\n", index);
     //printf("Stride: %d\n", stride);
     //for (unsigned int i = index; i < tensor->size[0]; i += stride) {
-    //    tensor->data[i] = value;
+    //    tensor->data_float[i] = value;
     //    printf("Setting to %d\n", value);
     //}
 }
@@ -489,7 +489,7 @@ bool check_size_float( Tensor* tensor,  Tensor* other) {
         //printf("Error: size mismatch\n");
         return false;
     }
-    if (sizeof(&tensor->data) != sizeof(&other->data)) {
+    if (sizeof(&tensor->data_float) != sizeof(&other->data_float)) {
         //printf("Error: size mismatch\n");
         return false;
     }
@@ -501,7 +501,7 @@ bool check_size_float( Tensor* tensor,  Tensor* other) {
         //printf("Error: size mismatch\n");
         return false;
     }
-    if (sizeof(&tensor->data) != sizeof(&other->data) || sizeof(&tensor->data) != sizeof(&result->data)) {
+    if (sizeof(&tensor->data_float) != sizeof(&other->data_float) || sizeof(&tensor->data_float) != sizeof(&result->data_float)) {
         //printf("Error: size mismatch\n");
         return false;
     }
@@ -557,7 +557,7 @@ extern "C" void vector_logical_and_tensor_float(Tensor_float* src, Tensor_float*
     cudaMemcpy(dim0, src->dims[0], sizeof(unsigned int), cudamemcpyDeviceToHost);
     unsigned int* dims = (unsigned int*) malloc(sizeof(unsigned int) * (2 + dim0));
     cudaMemcpy(dims, src->dims[0],sizeof(unsigned int) * (2 + dim0) cudaMemcpyDeviceToHost);
-    vector_logical_and_tensor_float_kernel<<<(dims[dime[0] + 1] + THREADS_PER_BLOCK - 1) / THREADS_PER_BLOCK, THREADS_PER_BLOCK, THREADS_PER_BLOCK * sizeof(float)>>>(src->dims, src->data, other->data, vectors->data, result->data);
+    vector_logical_and_tensor_float_kernel<<<(dims[dime[0] + 1] + THREADS_PER_BLOCK - 1) / THREADS_PER_BLOCK, THREADS_PER_BLOCK, THREADS_PER_BLOCK * sizeof(float)>>>(src->dims, src->data_float, other->data_float, vectors->data_float, result->data_float);
     cudaDeviceSynchronize();
 }
 
@@ -566,7 +566,7 @@ extern "C" void vector_logical_or_tensor_float(Tensor_float* src, Tensor_float* 
     cudaMemcpy(dim0, src->dims[0], sizeof(unsigned int), cudamemcpyDeviceToHost);
     unsigned int* dims = (unsigned int*) malloc(sizeof(unsigned int) * (2 + dim0));
     cudaMemcpy(dims, src->dims[0],sizeof(unsigned int) * (2 + dim0) cudaMemcpyDeviceToHost);
-    vector_logical_or_tensor_float_kernel<<<(dims[dime[0] + 1] + THREADS_PER_BLOCK - 1) / THREADS_PER_BLOCK, THREADS_PER_BLOCK, THREADS_PER_BLOCK * sizeof(float)>>>(src->dims, src->data, other->data, vectors->data, result->data);
+    vector_logical_or_tensor_float_kernel<<<(dims[dime[0] + 1] + THREADS_PER_BLOCK - 1) / THREADS_PER_BLOCK, THREADS_PER_BLOCK, THREADS_PER_BLOCK * sizeof(float)>>>(src->dims, src->data_float, other->data_float, vectors->data_float, result->data_float);
     cudaDeviceSynchronize();
 }
 
@@ -575,7 +575,7 @@ extern "C" void vector_logical_xor_tensor_float(Tensor_float* src, Tensor_float*
     cudaMemcpy(dim0, src->dims[0], sizeof(unsigned int), cudamemcpyDeviceToHost);
     unsigned int* dims = (unsigned int*) malloc(sizeof(unsigned int) * (2 + dim0));
     cudaMemcpy(dims, src->dims[0],sizeof(unsigned int) * (2 + dim0) cudaMemcpyDeviceToHost);
-    vector_logical_xor_tensor_float_kernel<<<(dims[dime[0] + 1] + THREADS_PER_BLOCK - 1) / THREADS_PER_BLOCK, THREADS_PER_BLOCK, THREADS_PER_BLOCK * sizeof(float)>>>(src->dims, src->data, other->data, vectors->data, result->data);
+    vector_logical_xor_tensor_float_kernel<<<(dims[dime[0] + 1] + THREADS_PER_BLOCK - 1) / THREADS_PER_BLOCK, THREADS_PER_BLOCK, THREADS_PER_BLOCK * sizeof(float)>>>(src->dims, src->data_float, other->data_float, vectors->data_float, result->data_float);
     cudaDeviceSynchronize();
 }
 
@@ -584,7 +584,7 @@ extern "C" void vector_logical_nor_tensor_float(Tensor_float* src, Tensor_float*
     cudaMemcpy(dim0, src->dims[0], sizeof(unsigned int), cudamemcpyDeviceToHost);
     unsigned int* dims = (unsigned int*) malloc(sizeof(unsigned int) * (2 + dim0));
     cudaMemcpy(dims, src->dims[0],sizeof(unsigned int) * (2 + dim0) cudaMemcpyDeviceToHost);
-    vector_logical_nor_tensor_float_kernel<<<(dims[dime[0] + 1] + THREADS_PER_BLOCK - 1) / THREADS_PER_BLOCK, THREADS_PER_BLOCK, THREADS_PER_BLOCK * sizeof(float)>>>(src->dims, src->data, other->data, vectors->data, result->data);
+    vector_logical_nor_tensor_float_kernel<<<(dims[dime[0] + 1] + THREADS_PER_BLOCK - 1) / THREADS_PER_BLOCK, THREADS_PER_BLOCK, THREADS_PER_BLOCK * sizeof(float)>>>(src->dims, src->data_float, other->data_float, vectors->data_float, result->data_float);
     cudaDeviceSynchronize();
 }
 
@@ -593,7 +593,7 @@ extern "C" void vector_gate_tensor_float(Tensor_float* src, Tensor_float* other,
     cudaMemcpy(dim0, src->dims[0], sizeof(unsigned int), cudamemcpyDeviceToHost);
     unsigned int* dims = (unsigned int*) malloc(sizeof(unsigned int) * (2 + dim0));
     cudaMemcpy(dims, src->dims[0],sizeof(unsigned int) * (2 + dim0) cudaMemcpyDeviceToHost);
-    vector_gate_tensor_float_kernel<<<(dims[dime[0] + 1] + THREADS_PER_BLOCK - 1) / THREADS_PER_BLOCK, THREADS_PER_BLOCK, THREADS_PER_BLOCK * sizeof(float)>>>(src->dims, src->data, other->data, vectors->data, result->data);
+    vector_gate_tensor_float_kernel<<<(dims[dime[0] + 1] + THREADS_PER_BLOCK - 1) / THREADS_PER_BLOCK, THREADS_PER_BLOCK, THREADS_PER_BLOCK * sizeof(float)>>>(src->dims, src->data_float, other->data_float, vectors->data_float, result->data_float);
     cudaDeviceSynchronize();
 }
 **/
