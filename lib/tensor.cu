@@ -131,17 +131,17 @@ bool is_type_long(unsigned int* type) {
     }
 
     if (is_type_short(type)) {
-        tensor.data_short = (short*) malloc(size  * sizeof(short)); 
+        tensor.data_short = (short*) malloc(tensor->size  * sizeof(short)); 
     } else if (is_type_int(type)) {
-	tensor.data_int = (int*) malloc(size * sizeof(int));
+	tensor.data_int = (int*) malloc(tensor->size * sizeof(int));
     } else if (is_type_float(type)) {
-	tensor.data_float = (float*) malloc(size * sizeof(float));
+	tensor.data_float = (float*) malloc(tensor->size * sizeof(float));
     } else if (is_type_double(type)) {
-	tensor.data_double = (double*) malloc(size * sizeof(double));
+	tensor.data_double = (double*) malloc(tensor->size * sizeof(double));
     } else if (is_type_long(type)) {
-	tensor.data_long = (long*) malloc(size * sizeof(long));
+	tensor.data_long = (long*) malloc(tensor->size * sizeof(long));
     } else if (is_type_default(type)) {
-	tensor.data = (long*) malloc(size * sizeof(long));
+	tensor.data = (long*) malloc(tensor->size * sizeof(long));
     }
 
     return &tensor;
