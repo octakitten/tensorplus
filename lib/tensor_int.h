@@ -5,15 +5,15 @@
 
 __global__
 void vector_sort_tensor_int(unsigned int* size, int* src, int* vectors, int* result) {
-    extern __shared__ int tmp[];
+    extern __shared__ int tmp3[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
 	if (vectors[index] < size[0]) {
-            tmp[block_index] = src[vectors[index]];
+            tmp3[block_index] = src[vectors[index]];
 	    //printf("At index %d use vector %d to set to %d\n", index, vectors[index], src[vectors[index]]);
 	} else {
-	    tmp[block_index] = src[(vectors[index] % size[0])];
+	    tmp3[block_index] = src[(vectors[index] % size[0])];
 	}
     }
     __syncthreads();
