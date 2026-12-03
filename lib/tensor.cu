@@ -33,9 +33,9 @@ void copy_device_to_device_tensor(Tensor* tensor, Tensor* result);
 void copy_device_to_cpu_tensor(Tensor* tensor, Tensor* result);
 void copy_cpu_to_device_tensor(Tensor* tensor, Tensor* result);
 void copy_cpu_to_cpu_tensor(Tensor* tensor, Tensor* result);
-
+/**
 //__global__ void randomize_tensor(unsigned int* size, short* src, short* result, short* lower_bound, short* upper_bound);
-__global__ void vector_sort_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
+//__global__ void vector_sort_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
 __global__ void vector_add_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
 __global__ void vector_sub_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
 __global__ void vector_mul_tensor(unsigned int* size, short* src, short* other, short* vectors, short* result);
@@ -56,14 +56,15 @@ __global__ void sub_scalar_tensor(unsigned int* size, short* src, short* value, 
 __global__ void mul_scalar_tensor(unsigned int* size, short* src, short* value, short* result);
 __global__ void div_scalar_tensor(unsigned int* size, short* src, short* value, short* result);
 __global__ void transpose_tensor(unsigned int* size, short* src, short* result);
-__global__ void sum_tensor(unsigned int* size, short* src, short* result);
-__global__ void mean_tensor(unsigned int* size, short* src, short* result);
+//__global__ void sum_tensor(unsigned int* size, short* src, short* result);
+//__global__ void mean_tensor(unsigned int* size, short* src, short* result);
 //__global__ void max_tensor(unsigned int* size, short* src, short* result);
 //__global__ void min_tensor(unsigned int* size, short* src, short* result);
 __global__ void gradient_tensor(unsigned int* size, short* src, short* result);
 __global__ void gate_tensor(unsigned int* size, short* src, short* bools, short* result);
-bool check_if_cuda_tensor(Tensor* tensor);
 __global__ void negate_tensor(Tensor* tensor, Tensor* result);
+*//
+bool check_if_cuda_tensor(Tensor* tensor);
 bool check_size( Tensor* tensor,  Tensor* other);
 int get_device_dim(unsigned int size);
 int get_device_dim_remainder(unsigned int size);
