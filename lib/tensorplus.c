@@ -893,7 +893,7 @@ static PyMethodDef tps_methods[] = {
     {"add", add, METH_VARARGS, "Adds two tensors"},
     {"sub", sub, METH_VARARGS, "Subtracts two tensors"},
     {"mul", mul, METH_VARARGS, "Multiplies two tensors"},
-    {"div", div_tn, METH_VARARGS, "Divides two tensors"},
+    {"div", div, METH_VARARGS, "Divides two tensors"},
     {"add_scalar", add_scalar, METH_VARARGS, "Adds a scalar to a tensor"},
     {"sub_scalar", sub_scalar, METH_VARARGS, "Subtracts a scalar from a tensor"},
     {"mul_scalar", mul_scalar, METH_VARARGS, "Multiplies a tensor by a scalar"},
