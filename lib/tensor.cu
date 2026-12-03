@@ -1823,11 +1823,11 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void transpose_tensor_wrapper(Tensor* tensor, Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
+    if (tensor->type[0] != result->type[0]) {
 	//throw an error and quit
     }
     unsigned int size;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
 	if (size < THREADS_PER_BLOCK) {
@@ -1945,11 +1945,11 @@ void min_tensor_wrapper(Tensor* tensor, short* result) {
 **/
 
 void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
+    if (tensor->type[0] != result->type[0]) {
 	//throw an error and quit
     }
     unsigned int size;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
 	if (size < THREADS_PER_BLOCK) {
@@ -2006,11 +2006,11 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 }
 
 /** extern "C" **/ void gate_tensor_wrapper(Tensor* tensor, Tensor* booleans, Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
+    if (tensor->type[0] != booleans->type[0] || tensor->type[0] != result->type[0]) {
 	//throw an error and quit
     }
     unsigned int size;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
 	if (size < THREADS_PER_BLOCK) {
@@ -2067,11 +2067,11 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 }
 
 /** extern "C" **/ void vector_resize_tensor_wrapper(Tensor* tensor, Tensor* vectors, Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
+    if (tensor->type[0] != vectors->type[0] || tensor->type[0] != result->type[0]) {
 	//throw an error and quit
     }
     unsigned int size;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
 	if (size < THREADS_PER_BLOCK) {
@@ -2132,7 +2132,7 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	//throw an error and quit
     }
     unsigned int size;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
 	if (size < THREADS_PER_BLOCK) {
@@ -2193,7 +2193,7 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	//throw an error and quit
     }
     unsigned int size;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
 	if (size < THREADS_PER_BLOCK) {
@@ -2254,7 +2254,7 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	//throw an error and quit
     }
     unsigned int size;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
 	if (size < THREADS_PER_BLOCK) {
@@ -2315,7 +2315,7 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	//throw an error and quit
     }
     unsigned int size;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
 	if (size < THREADS_PER_BLOCK) {
@@ -2376,7 +2376,7 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	//throw an error and quit
     }
     unsigned int size;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
 	if (size < THREADS_PER_BLOCK) {
@@ -2434,7 +2434,7 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 
 /** extern "C" **/ void tensor_enlarge_wrapper(Tensor* tensor, unsigned int* scale_factor, Tensor* result) {
     unsigned int size;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     unsigned int* device_scale = NULL;
     cudaMalloc((void**) &device_scale, sizeof(unsigned int));
     cudaMemcpy(device_scale, scale_factor, sizeof(unsigned int), cudaMemcpyHostToDevice);
