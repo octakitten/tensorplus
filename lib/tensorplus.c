@@ -206,23 +206,23 @@ static PyObject * set(PyObject * self, PyObject * args) {
     if (tensor->type[0] == 1) {
         nset->nshort = (short*) malloc(sizeof(short));
         nset->nshort[0] = (short) PyLong_AsInt(value_obj);
-        set_tensor_wrapper(tensor, index, nset);
+        set_tensor_wrapper(tensor, &index, nset);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         nset->nint = (int*) malloc(sizeof(int));
         nset->nint[0] = PyLong_AsInt(value_obj);
-        set_tensor_wrapper(tensor, index, nset);
+        set_tensor_wrapper(tensor, &index, nset);
     } else if (tensor->type[0] == 3) {
         nset->nfloat = (float*) malloc(sizeof(float));
         nset->nfloat[0] = (float) PyFloat_AsDouble(value_obj);
-        set_tensor_wrapper(tensor, index, nset);
+        set_tensor_wrapper(tensor, &index, nset);
     } else if (tensor->type[0] == 4) {
         nset->ndouble = (double*) malloc(sizeof(double));
         nset->ndouble[0] = PyFloat_AsDouble(value_obj);
-        set_tensor_wrapper(tensor, index, nset);
+        set_tensor_wrapper(tensor, &index, nset);
     } else if (tensor->type[0] == 5) {
         nset->nlong = (long*) malloc(sizeof(long));
         nset->nlong[0] = PyInt_AsLong(value_obj);
-        set_tensor_wrapper(tensor, index, nset);
+        set_tensor_wrapper(tensor, &index, nset);
     } else {
         //error handling maybe
     }
