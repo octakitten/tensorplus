@@ -541,7 +541,6 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//error out maybe
     }
     cudaDeviceSynchronize();
-    free(size);
 }
 
 /** extern "C" **/ void vector_add_wrapper( Tensor* tensor,  Tensor* other,  Tensor* vectors,  Tensor* result) {
@@ -604,7 +603,6 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//error out maybe
     }
     cudaDeviceSynchronize();
-    free(size);
 }
 
 /** extern "C" **/ void vector_sub_wrapper( Tensor* tensor,  Tensor* other,  Tensor* vectors,  Tensor* result) {
@@ -667,7 +665,6 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//error out maybe
     }
     cudaDeviceSynchronize();
-    free(size);
 }
 
 /** extern "C" **/ void vector_mul_wrapper( Tensor* tensor,  Tensor* other,  Tensor* vectors,  Tensor* result) {
@@ -730,7 +727,6 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//error out maybe
     }
     cudaDeviceSynchronize();
-    free(size);
 }
 
 /** extern "C" **/ void vector_div_wrapper( Tensor* tensor,  Tensor* other,  Tensor* vectors,  Tensor* result) {
@@ -793,7 +789,6 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//error out maybe
     }
     cudaDeviceSynchronize();
-    free(size);
 }
 
 /** extern "C" **/ void vector_gate_wrapper( Tensor* tensor,  Tensor* other,  Tensor* vectors,  Tensor* result) {
@@ -856,7 +851,6 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//error out maybe
     }
     cudaDeviceSynchronize();
-    free(size);
 }
 
 /** extern "C" **/ void zeros_tensor_wrapper( Tensor* tensor) {
