@@ -184,7 +184,6 @@ static PyObject * set(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
     PyObject* tuple_obj;
     PyObject* value_obj;
-    unsigned int* index = (unsigned int*) malloc(sizeof(unsigned int));
     if (!PyArg_ParseTuple(args, "OOO", &tensor_obj, &tuple_obj, &value_obj)) {
         return NULL;
     }
