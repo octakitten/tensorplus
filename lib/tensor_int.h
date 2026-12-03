@@ -204,53 +204,53 @@ void add_tensor_int( unsigned int* size, int* data1, int* data2, int* data3) {
 
 __global__
 void sub_tensor_int( unsigned int* size, int* data1, int* data2, int* data3) {
-    extern __shared__ int tmp1[];
+    extern __shared__ int tmp30[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-        tmp1[block_index] = data1[index] - data2[index];
+        tmp30[block_index] = data1[index] - data2[index];
     }
     __syncthreads();
-    data3[index] = tmp1[block_index];
+    data3[index] = tmp30[block_index];
 }
 
 __global__
 void mul_tensor_int( unsigned int* size, int* data1, int* data2, int* data3) {
-    extern __shared__ int tmp1[];
+    extern __shared__ int tmp31[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-        tmp1[block_index] = data1[index] * data2[index];
+        tmp31[block_index] = data1[index] * data2[index];
     }
     __syncthreads();
-    data3[index] = tmp1[block_index];
+    data3[index] = tmp31[block_index];
 }
 
 __global__
 void div_tensor_int( unsigned int* size, int* data1, int* data2, int* data3) {
-    extern __shared__ int tmp1[];
+    extern __shared__ int tmp32[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-        tmp1[block_index] = data1[index] / data2[index];
+        tmp32[block_index] = data1[index] / data2[index];
     }
     __syncthreads();
-    data3[index] = tmp1[block_index];
+    data3[index] = tmp32[block_index];
 }
 
 __global__
 void add_scalar_tensor_int(unsigned int* size, int* src, int* value,  int* result) {
     extern __shared__ int tmp12[];
-    extern __shared__ int tmp_value[];
+    extern __shared__ int tmp_value1[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
-    tmp_value[0] = value[0];
+    tmp_value1[0] = value[0];
 //printf("printing from thread %d\n", index);
 //printf("source value: %d\n", src[index]);
 //printf("scalar value: %d\n", value[0]);
 //printf("temp value: %d\n", tmp_value[0]);
     if (index < size[0]) {
-        tmp12[block_index] = src[index] + tmp_value[0];
+        tmp12[block_index] = src[index] + tmp_value1[0];
     }
 //printf("temp output value: %d\n", tmp[block_index]);
     __syncthreads();
@@ -261,12 +261,12 @@ void add_scalar_tensor_int(unsigned int* size, int* src, int* value,  int* resul
 __global__
 void sub_scalar_tensor_int(unsigned int* size, int* src, int* value, int* result) {
     extern __shared__ int tmp13[];
-    extern __shared__ int tmpval;
+    extern __shared__ int tmpval1;
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-        tmpval = value[0];
-        tmp13[block_index] = src[index] - tmpval;
+        tmpval1 = value[0];
+        tmp13[block_index] = src[index] - tmpval1;
     }
     __syncthreads();
     result[index] = tmp13[block_index];
@@ -275,12 +275,12 @@ void sub_scalar_tensor_int(unsigned int* size, int* src, int* value, int* result
 __global__
 void mul_scalar_tensor_int(unsigned int* size, int* src, int* value, int* result) {
     extern __shared__ int tmp14[];
-    extern __shared__ int tmpval;
+    extern __shared__ int tmpval1;
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-        tmpval = value[0];
-        tmp14[block_index] = src[index] * tmpval;
+        tmpval1 = value[0];
+        tmp14[block_index] = src[index] * tmpval1;
     }
     __syncthreads();
     result[index] = tmp14[block_index];
@@ -289,12 +289,12 @@ void mul_scalar_tensor_int(unsigned int* size, int* src, int* value, int* result
 __global__
 void div_scalar_tensor_int(unsigned int* size, int* src, int* value, int* result) {
     extern __shared__ int tmp15[];
-    extern __shared__ int tmpval;
+    extern __shared__ int tmpval1;
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-        tmpval = value[0];
-        tmp15[block_index] = src[index] / tmpval;
+        tmpval1 = value[0];
+        tmp15[block_index] = src[index] / tmpval1;
     }
     __syncthreads();
     result[index] = tmp15[block_index];
@@ -333,21 +333,21 @@ void sum_tensor_int( unsigned int* size, int* src, int* result) {
 __global__
 void mean_tensor_int( unsigned int* size, int* src, int* result) {
     extern __shared__ int tmp19[];
-    extern __shared__ int tmpval;
+    extern __shared__ int tmpval1;
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
         tmp19[block_index] = src[index];
-        tmpval += tmp19[block_index];
+        tmpval1 += tmp19[block_index];
     }
     __syncthreads();
-    result[index] = tmpval / size[0];
+    result[index] = tmpval1 / size[0];
 }
 /**
 __global__
 void max_tensor(unsigned int* size, int* src, int* result) {
     extern __shared__ int tmp[];
-    extern __shared__ int tmpval = result[0];
+    extern __shared__ int tmpval1 = result[0];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
