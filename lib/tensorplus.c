@@ -255,11 +255,11 @@ static PyObject * get(PyObject * self, PyObject * args) {
     if (tensor->type[0] == 1) {
         value->nshort = (short*) malloc(sizeof(short));
         get_tensor_value_wrapper(tensor, &index, value);
-        return PyLong_FromShort(value->nshort[0]);
+        return PyLong_FromInt32((int)value->nshort[0]);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         value->nint = (int*) malloc(sizeof(int));
         get_tensor_value_wrapper(tensor, &index, value);
-        return PyLong_FromInt(value->nint[0]);
+        return PyLong_FromInt32(value->nint[0]);
     } else if (tensor->type[0] == 3) {
         value->nfloat = (float*) malloc(sizeof(float));
         get_tensor_value_wrapper(tensor, &index, value);
