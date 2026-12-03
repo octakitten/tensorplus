@@ -9,7 +9,7 @@ void vector_sort_tensor_float(unsigned int* size, float* src, float* vectors, fl
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-	if (int)(vectors[index] < size[0]) {
+	if ((int)vectors[index] < size[0]) {
             tmp35[block_index] = src[(int)vectors[index]];
 	    //printf("At index %d use vector %d to set to %d\n", index, vectors[index], src[vectors[index]]);
 	} else {
@@ -27,7 +27,7 @@ void vector_add_tensor_float(unsigned int* size, float* src, float* other, float
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-	if (int)(vectors[index] < size[0]) {
+	if ((int)vectors[index] < size[0]) {
             tmp35_result[block_index] = src[index] + other[(int)vectors[index]];
 	} else {
             tmp35_result[block_index] = src[index] + other[(int)(vectors[index] % size[0])];
@@ -43,7 +43,7 @@ void vector_sub_tensor_float(unsigned int* size, float* src, float* other, float
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-	if (int)(vectors[index] < size[0]) {
+	if ((int)vectors[index] < size[0]) {
             tmp35_result[block_index] = src[index] - other[(int)vectors[index]];
 	} else {
             tmp35_result[block_index] = src[index] - other[(int)(vectors[index] % size[0])];
@@ -59,7 +59,7 @@ void vector_mul_tensor_float(unsigned int* size, float* src, float* other, float
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-	if (int)(vectors[index] < size[0]) {
+	if ((int)vectors[index] < size[0]) {
             tmp35_result[block_index] = src[index] * other[(int)vectors[index]];
 	} else {
             tmp35_result[block_index] = src[index] * other[(int)(vectors[index] % size[0])];
@@ -75,7 +75,7 @@ void vector_div_tensor_float(unsigned int* size, float* src, float* other, float
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-	if (int)(vectors[index] < size[0]) {
+	if ((int)vectors[index] < size[0]) {
             tmp35_result[block_index] = src[index] / other[(int)vectors[index]];
 	} else {
             tmp35_result[block_index] = src[index] / other[(int)(vectors[index] % size[0])];
@@ -91,7 +91,7 @@ void vector_gate_tensor_float(unsigned int* size, float* src, float* booleans, f
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-	if (int)(vectors[index] < size[0]) {
+	if ((int)vectors[index] < size[0]) {
             if (booleans[index] >= 1) {
                 tmp35_result[block_index] = src[(int)vectors[index]];
             } else {
@@ -521,7 +521,7 @@ __global__ void vector_resize_tensor_float(unsigned int* size_small, unsigned in
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size_large[0]) {
-if (int)(vectors[index] < size_small[0]) {
+if ((int)vectors[index] < size_small[0]) {
             result[index] = src[(int)vectors[index]];
 } else {
             result[index] = src[(int)(vectors[index] % size_small[0])];
