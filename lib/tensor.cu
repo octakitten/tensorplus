@@ -1511,15 +1511,13 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
     }
 }
 /** extern "C" **/ void add_scalar_tensor_wrapper(Tensor* tensor, Tps_number* value, Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
+    if (tensor->type[0] != result->type[0]) {
 	//throw an error and quit
     }
 
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
 
-    unsigned int size = 0;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
         short* device_value = NULL;
@@ -1536,8 +1534,8 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//case int includes case default
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         int* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
+	err = cudaMalloc((void**) &device_value, sizeof(int));
+	err = cudaMemcpy(device_value, value, sizeof(int), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    add_scalar_tensor_int<<<1, size>>>(tensor->size, tensor->data_int, device_value, result->data_int);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1549,8 +1547,8 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//case float
     } else if (tensor->type[0] == 3) {
         float* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
+	err = cudaMalloc((void**) &device_value, sizeof(float));
+	err = cudaMemcpy(device_value, value, sizeof(float), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    add_scalar_tensor_float<<<1, size>>>(tensor->size, tensor->data_float, device_value, result->data_float);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1562,8 +1560,8 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//case double
     } else if (tensor->type[0] == 4) {
         double* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
+	err = cudaMalloc((void**) &device_value, sizeof(double));
+	err = cudaMemcpy(device_value, value, sizeof(double), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    add_scalar_tensor_double<<<1, size>>>(tensor->size, tensor->data_double, device_value, result->data_double);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1574,6 +1572,9 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	err = cudaDeviceSynchronize();
 	//case long
     } else if (tensor->type[0] == 5) {
+        long* device_value = NULL;
+	err = cudaMalloc((void**) &device_value, sizeof(long));
+	err = cudaMemcpy(device_value, value, sizeof(long), cudaMemcpyHostToDevice);
 	    if (size < THREADS_PER_BLOCK) {
 		add_scalar_tensor_long<<<1, size>>>(tensor->size, tensor->data_long, device_value, result->data_long);
 	    } else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1588,15 +1589,13 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void sub_scalar_tensor_wrapper(Tensor* tensor, Tps_number* value, Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
+    if (tensor->type[0] != result->type[0]) {
 	//throw an error and quit
     }
 
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
 
-    unsigned int size = 0;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
         short* device_value = NULL;
@@ -1613,8 +1612,8 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//case int includes case default
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         int* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
+	err = cudaMalloc((void**) &device_value, sizeof(int));
+	err = cudaMemcpy(device_value, value, sizeof(int), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    sub_scalar_tensor_int<<<1, size>>>(tensor->size, tensor->data_int, device_value, result->data_int);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1626,8 +1625,8 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//case float
     } else if (tensor->type[0] == 3) {
         float* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
+	err = cudaMalloc((void**) &device_value, sizeof(float));
+	err = cudaMemcpy(device_value, value, sizeof(float), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    sub_scalar_tensor_float<<<1, size>>>(tensor->size, tensor->data_float, device_value, result->data_float);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1639,8 +1638,8 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//case double
     } else if (tensor->type[0] == 4) {
         double* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
+	err = cudaMalloc((void**) &device_value, sizeof(double));
+	err = cudaMemcpy(device_value, value, sizeof(double), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    sub_scalar_tensor_double<<<1, size>>>(tensor->size, tensor->data_double, device_value, result->data_double);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1651,6 +1650,9 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	err = cudaDeviceSynchronize();
 	//case long
     } else if (tensor->type[0] == 5) {
+        long* device_value = NULL;
+	err = cudaMalloc((void**) &device_value, sizeof(long));
+	err = cudaMemcpy(device_value, value, sizeof(long), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    sub_scalar_tensor_long<<<1, size>>>(tensor->size, tensor->data_long, device_value, result->data_long);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1665,15 +1667,13 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void mul_scalar_tensor_wrapper(Tensor* tensor, Tps_number* value, Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
+    if (tensor->type[0] != result->type[0]) {
 	//throw an error and quit
     }
 
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
 
-    unsigned int size = 0;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
         short* device_value = NULL;
@@ -1690,8 +1690,8 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//case int includes case default
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         int* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
+	err = cudaMalloc((void**) &device_value, sizeof(int));
+	err = cudaMemcpy(device_value, value, sizeof(int), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    mul_scalar_tensor_int<<<1, size>>>(tensor->size, tensor->data_int, device_value, result->data_int);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1703,8 +1703,8 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//case float
     } else if (tensor->type[0] == 3) {
         float* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
+	err = cudaMalloc((void**) &device_value, sizeof(float));
+	err = cudaMemcpy(device_value, value, sizeof(float), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    mul_scalar_tensor_float<<<1, size>>>(tensor->size, tensor->data_float, device_value, result->data_float);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1716,8 +1716,8 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//case double
     } else if (tensor->type[0] == 4) {
         double* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
+	err = cudaMalloc((void**) &device_value, sizeof(double));
+	err = cudaMemcpy(device_value, value, sizeof(double), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    mul_scalar_tensor_double<<<1, size>>>(tensor->size, tensor->data_double, device_value, result->data_double);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1728,6 +1728,9 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	err = cudaDeviceSynchronize();
 	//case long
     } else if (tensor->type[0] == 5) {
+        long* device_value = NULL;
+	err = cudaMalloc((void**) &device_value, sizeof(long));
+	err = cudaMemcpy(device_value, value, sizeof(long), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    mul_scalar_tensor_long<<<1, size>>>(tensor->size, tensor->data_long, device_value, result->data_long);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1742,15 +1745,13 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void div_scalar_tensor_wrapper(Tensor* tensor, Tps_number* scalar, Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
+    if (tensor->type[0] != result->type[0]) {
 	//throw an error and quit
     }
 
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
 
-    unsigned int size = 0;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
         short* device_value = NULL;
@@ -1767,8 +1768,8 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//case int includes case default
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         int* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
+	err = cudaMalloc((void**) &device_value, sizeof(int));
+	err = cudaMemcpy(device_value, value, sizeof(int), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    div_scalar_tensor_int<<<1, size>>>(tensor->size, tensor->data_int, device_value, result->data_int);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1780,8 +1781,8 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//case float
     } else if (tensor->type[0] == 3) {
         float* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
+	err = cudaMalloc((void**) &device_value, sizeof(float));
+	err = cudaMemcpy(device_value, value, sizeof(float), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    div_scalar_tensor_float<<<1, size>>>(tensor->size, tensor->data_float, device_value, result->data_float);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1793,8 +1794,8 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//case double
     } else if (tensor->type[0] == 4) {
         double* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
+	err = cudaMalloc((void**) &device_value, sizeof(double));
+	err = cudaMemcpy(device_value, value, sizeof(double), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    div_scalar_tensor_double<<<1, size>>>(tensor->size, tensor->data_double, device_value, result->data_double);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1805,6 +1806,9 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	err = cudaDeviceSynchronize();
 	//case long
     } else if (tensor->type[0] == 5) {
+        long* device_value = NULL;
+	err = cudaMalloc((void**) &device_value, sizeof(long));
+	err = cudaMemcpy(device_value, value, sizeof(long), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    div_scalar_tensor_long<<<1, size>>>(tensor->size, tensor->data_long, device_value, result->data_long);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1826,9 +1830,6 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
     cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
-        short* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    transpose_tensor_short<<<1, size>>>(tensor->size, tensor->data_short, result->data_short);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1839,9 +1840,6 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	err = cudaDeviceSynchronize();
 	//case int includes case default
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
-        int* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    transpose_tensor_int<<<1, size>>>(tensor->size, tensor->data_int, result->data_int);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1852,9 +1850,6 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	err = cudaDeviceSynchronize();
 	//case float
     } else if (tensor->type[0] == 3) {
-        float* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    transpose_tensor_float<<<1, size>>>(tensor->size, tensor->data_float, result->data_float);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -1865,9 +1860,6 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	err = cudaDeviceSynchronize();
 	//case double
     } else if (tensor->type[0] == 4) {
-        double* device_value = NULL;
-	err = cudaMalloc((void**) &device_value, sizeof(short));
-	err = cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    transpose_tensor_double<<<1, size>>>(tensor->size, tensor->data_double, result->data_double);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
