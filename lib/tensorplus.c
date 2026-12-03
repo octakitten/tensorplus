@@ -263,7 +263,7 @@ static PyObject * get(PyObject * self, PyObject * args) {
     } else if (tensor->type[0] == 3) {
         value->nfloat = (float*) malloc(sizeof(float));
         get_tensor_value_wrapper(tensor, &index, value);
-        return PyFloat_FromFloat(value->nfloat[0]);
+        return PyFloat_FromDouble((double)value->nfloat[0]);
     } else if (tensor->type[0] == 4) {
         value->ndouble = (double*) malloc(sizeof(double));
         get_tensor_value_wrapper(tensor, &index, value);
