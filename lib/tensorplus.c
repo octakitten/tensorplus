@@ -182,14 +182,51 @@ static PyObject * fill(PyObject * self, PyObject * args) {
 
 static PyObject * set(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
+    PyObject* tuple_obj;
+    PyObject* value_obj;
     unsigned int* index = (unsigned int*) malloc(sizeof(unsigned int));
-    short* value = (short*) malloc(sizeof(short));
-    if (!PyArg_ParseTuple(args, "OIh", &tensor_obj, index, value)) {
+    if (!PyArg_ParseTuple(args, "OOO", &tensor_obj, &tuple_obj, &value_obj)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
+    Py_ssize_t dims = PyTuple_Size(tuple_obj);
+    PyObject * tempdims = PyLong_FromSsize_t(dims);
+    unsigned int ndims = PyLong_AsUnsignedLong(tempdims);
+    unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * dims);
+    unsigned int size = 1;
+    unsigned int index = 0;
+    for (int i = 0; i < dims; i++) {
+        domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
+        size *= domains[i];
+        index += size;
+    }
     if (tensor == NULL) return NULL;
-    set_tensor_wrapper(tensor, index, value);
+    Tps_number* nset = (Tps_number*) malloc(sizeof(Tps_number));
+    nset->type = (unsigned int*) malloc(sizeof(unsigned int));
+    nset->type[0] = tensor->type[0];
+    if (tensor->type[0] == 1) {
+        nset->nshort = (short*) malloc(sizeof(short));
+        nset->nshort[0] = (short) PyLong_AsInt(value_obj);
+        set_tensor_wrapper(tensor, index, nset);
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+        nset->nint = (int*) malloc(sizeof(int));
+        nset->nint[0] = PyLong_AsInt(value_obj);
+        set_tensor_wrapper(tensor, index, nset);
+    } else if (tensor->type[0] == 3) {
+        nset->nfloat = (float*) malloc(sizeof(float));
+        nset->nfloat[0] = (float) PyFloat_AsDouble(value_obj);
+        set_tensor_wrapper(tensor, index, nset);
+    } else if (tensor->type[0] == 4) {
+        nset->ndouble = (double*) malloc(sizeof(double));
+        nset->ndouble[0] = PyFloat_AsDouble(value_obj);
+        set_tensor_wrapper(tensor, index, nset);
+    } else if (tensor->type[0] == 5) {
+        nset->nlong = (long*) malloc(sizeof(long));
+        nset->nlong[0] = PyInt_AsLong(value_obj);
+        set_tensor_wrapper(tensor, index, nset);
+    } else {
+        //error handling maybe
+    }
     return Py_BuildValue("");
 }
 
