@@ -158,8 +158,7 @@ static PyObject * fill(PyObject * self, PyObject * args) {
         free(fill_input);
     } else if (tensor->type[0] == 3) {
         fill_input->nfloat = (float*) malloc(sizeof(float));
-        const char* buffer = (char*) malloc(sizeof(double));
-        fill_input->nfloat[0] = PyFloat_Unpack4(buffer, inval);
+        fill_input->nfloat[0] = (float) PyFloat_AsDouble(inval);
         fill_tensor_wrapper(tensor, fill_input);
         free(fill_input->nfloat);
         free(fill_input);
