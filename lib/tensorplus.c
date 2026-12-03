@@ -826,29 +826,53 @@ static PyObject * equals(PyObject * self, PyObject * args) {
 }
 
 static PyObject * randomize(PyObject * self, PyObject * args) {
-    //printf("printing from within tensorplus.c line 1\n");
     PyObject * tensor_obj;
-    //printf("printing from within tensorplus.c line 2\n");
     PyObject * result_obj;
-    //printf("printing from within tensorplus.c line 3\n");
-    short* lower_bound = (short*) malloc(sizeof(short));
-    //printf("printing from within tensorplus.c line 4\n");
-    short* upper_bound = (short*) malloc(sizeof(short));
-    //printf("printing from within tensorplus.c line 5\n");
-    if (!PyArg_ParseTuple(args, "OhhO", &tensor_obj, lower_bound, upper_bound, &result_obj)) {
+    PyObject * lower_bound_obj;
+    PyObject * upper_bound_obj
+    if (!PyArg_ParseTuple(args, "OOOO", &tensor_obj, &lower_bound_obj, &upper_bound_obj, &result_obj)) {
         return NULL;
     }
-    //printf("printing from within tensorplus.c line 6\n");
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
-    //printf("printing from within tensorplus.c line 7\n");
     Tensor* result = (Tensor*) PyCapsule_GetPointer(result_obj, "Tensor");
-    //printf("printing from within tensorplus.c line 8\n");
     if (tensor == NULL) return NULL;
-    //printf("printing from within tensorplus.c line 9\n");
     if (result == NULL) return NULL;
-    //printf("printing from within tensorplus.c line 10\n");
+    Tps_number* lower_bound = (Tps_number*) malloc(sizeof(Tps_number));
+    lower_bound->type = (unsigned int*) malloc(sizeof(unsigned int));
+    lower_bound->type[0] = tensor->type[0];
+    Tps_number* upper_bound = (Tps_number*) malloc(sizeof(Tps_number));
+    upper_bound->type = (unsigned int*) malloc(sizeof(unsigned int));
+    upper_bound->type[0] = tensor->type[0];
+    if (tensor->type[0] == 1) {
+        lower_bound->nshort = (short*) malloc(sizeof(short));
+        lower_bound->nshort[0] = (short) PyLong_AsInt(lower_bound_obj);
+        upper_bound->nshort = (short*) malloc(sizeof(short));
+        upper_bound->nshort[0] = (short) PyLong_AsInt(upper_bound_obj);
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+        lower_bound->nint = (int*) malloc(sizeof(int));
+        lower_bound->nint[0] = (int) PyLong_AsInt(lower_bound_obj);
+        upper_bound->nint = (int*) malloc(sizeof(int));
+        upper_bound->nint[0] = (int) PyLong_AsInt(upper_bound_obj);
+    } else if (tensor->type[0] == 3) {
+        lower_bound->nfloat = (float*) malloc(sizeof(float));
+        lower_bound->nfloat[0] = (float) PyFloat_AsDouble(lower_bound_obj);
+        upper_bound->nfloat = (float*) malloc(sizeof(float));
+        upper_bound->nfloat[0] = (float) PyFloat_AsDouble(upper_bound_obj);
+    } else if (tensor->type[0] == 4) {
+        lower_bound->ndouble = (double*) malloc(sizeof(double));
+        lower_bound->ndouble[0] = PyFloat_AsDouble(lower_bound_obj);
+        upper_bound->ndouble = (double*) malloc(sizeof(double));
+        upper_bound->ndouble[0] = PyFloat_AsDouble(upper_bound_obj);
+    } else if (tensor->type[0] == 5) {
+        lower_bound->nlong = (long*) malloc(sizeof(long));
+        lower_bound->nlong[0] = PyLong_AsLong(lower_bound_obj);
+        upper_bound->nlong = (long*) malloc(sizeof(long));
+        upper_bound->nlong[0] = PyLong_AsLong(upper_bound_obj);
+    } else {
+        //error handling maybe
+    }
+
     randomize_tensor_wrapper(tensor, lower_bound, upper_bound, result);
-    //printf("printing from within tensorplus.c line 11\n");
     return Py_BuildValue("");
 }
 
