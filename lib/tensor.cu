@@ -63,7 +63,7 @@ __global__ void transpose_tensor(unsigned int* size, short* src, short* result);
 __global__ void gradient_tensor(unsigned int* size, short* src, short* result);
 __global__ void gate_tensor(unsigned int* size, short* src, short* bools, short* result);
 __global__ void negate_tensor(Tensor* tensor, Tensor* result);
-*//
+**/
 bool check_if_cuda_tensor(Tensor* tensor);
 bool check_size( Tensor* tensor,  Tensor* other);
 int get_device_dim(unsigned int size);
