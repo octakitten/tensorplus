@@ -128,43 +128,43 @@ __global__ void get_tensor_value(unsigned int* size, int* src, unsigned int* ind
         
         
 __global__ void zeros_tensor_int( unsigned int* size, int* data) {
-    extern __shared__ int tmp[];
+    extern __shared__ int tmp4[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     //printf("Printing from within zeros tensor kernel! Index: %d\n", index);
 
     if (index < size[0]) {
-        tmp[block_index] = 0;
+        tmp4[block_index] = 0;
         //printf("setting to %d\n", value);
     }
 
     __syncthreads();
-    data[index] = tmp[0];
+    data[index] = tmp4[0];
     //data[index] = tmp[0];
 }
 
 __global__
 void ones_tensor_int( unsigned int* size, int* data) {
-    extern __shared__ int tmp[];
+    extern __shared__ int tmp5[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     //printf("printing from within ones tensor kernel!\n");
     if (index < size[0]) {
-        tmp[block_index] = 1;
+        tmp5[block_index] = 1;
         //printf("setting to %d\n", value);
     }
      __syncthreads();
-    data[index] = tmp[0];
+    data[index] = tmp5[0];
 }
 
 __global__
 void print_tensor_int( unsigned int* size, int* data) {
-    extern __shared__ int tmp[];
+    extern __shared__ int tmp6[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-        tmp[block_index] = data[index];
-        printf("index: %d, value: %d\n", index, tmp[block_index]);
+        tmp6[block_index] = data[index];
+        printf("index: %d, value: %d\n", index, tmp6[block_index]);
     }
     __syncthreads();
 }
@@ -172,15 +172,15 @@ void print_tensor_int( unsigned int* size, int* data) {
 
 __global__
 void fill_tensor_int( unsigned int* size, int* data, int* value) {
-    extern __shared__ int tmp[];
+    extern __shared__ int tmp7[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-        tmp[block_index] = value[0];
+        tmp7[block_index] = value[0];
         //printf("setting to %d\n", value[0]);
     }
     __syncthreads();
-    data[index] = tmp[0];
+    data[index] = tmp7[0];
     //unsigned int stride = blockDim.x - 1;
     //printf("Thread index: %d\n", index);
     //printf("Stride: %d\n", stride);
