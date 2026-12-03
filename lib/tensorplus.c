@@ -829,7 +829,7 @@ static PyObject * randomize(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
     PyObject * result_obj;
     PyObject * lower_bound_obj;
-    PyObject * upper_bound_obj
+    PyObject * upper_bound_obj;
     if (!PyArg_ParseTuple(args, "OOOO", &tensor_obj, &lower_bound_obj, &upper_bound_obj, &result_obj)) {
         return NULL;
     }
