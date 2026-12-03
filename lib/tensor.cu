@@ -442,7 +442,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	Tensor* temp = create_tensor(tensor->dims, tensor->domains, tensor->type);
 	copy_device_to_cpu_tensor(tensor, temp);
 	for (int i = 0; i < (temp->size)[0]; i++) {
-	    temp->data_short[i] = randomize_short(lower_bound->nshort[0], upper_bound->nshort[0]);
+	    temp->data_short[i] = randomize_short(lower_bound->nshort, upper_bound->nshort);
 	}
 	copy_cpu_to_device_tensor(temp, result);
 	cudaDeviceSynchronize();
@@ -450,7 +450,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	Tensor* temp = create_tensor(tensor->dims, tensor->domains, tensor->type);
 	copy_device_to_cpu_tensor(tensor, temp);
 	for (int i = 0; i < (temp->size)[0]; i++) {
-	    temp->data_int[i] = randomize_int(lower_bound->nint[0], upper_bound->nint[0]);
+	    temp->data_int[i] = randomize_int(lower_bound->nint, upper_bound->nint);
 	}
 	copy_cpu_to_device_tensor(temp, result);
 	cudaDeviceSynchronize();
@@ -458,7 +458,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	Tensor* temp = create_tensor(tensor->dims, tensor->domains, tensor->type);
 	copy_device_to_cpu_tensor(tensor, temp);
 	for (int i = 0; i < (temp->size)[0]; i++) {
-	    temp->data_float[i] = randomize_float(lower_bound->nfloat[0], upper_bound->nfloat[0]);
+	    temp->data_float[i] = randomize_float(lower_bound->nfloat, upper_bound->nfloat);
 	}
 	copy_cpu_to_device_tensor(temp, result);
 	cudaDeviceSynchronize();
@@ -466,7 +466,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	Tensor* temp = create_tensor(tensor->dims, tensor->domains, tensor->type);
 	copy_device_to_cpu_tensor(tensor, temp);
 	for (int i = 0; i < (temp->size)[0]; i++) {
-	    temp->data_double[i] = randomize_double(lower_bound->ndouble[0], upper_bound->ndouble[0]);
+	    temp->data_double[i] = randomize_double(lower_bound->ndouble, upper_bound->ndouble);
 	}
 	copy_cpu_to_device_tensor(temp, result);
 	cudaDeviceSynchronize();
@@ -474,7 +474,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	Tensor* temp = create_tensor(tensor->dims, tensor->domains, tensor->type);
 	copy_device_to_cpu_tensor(tensor, temp);
 	for (int i = 0; i < (temp->size)[0]; i++) {
-	    temp->data_long[i] = randomize_long(lower_bound->nlong[0], upper_bound->nlong[0]);
+	    temp->data_long[i] = randomize_long(lower_bound->nlong, upper_bound->nlong);
 	}
 	copy_cpu_to_device_tensor(temp, result);
 	cudaDeviceSynchronize();
