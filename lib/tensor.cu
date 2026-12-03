@@ -1150,7 +1150,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	cudaMalloc((void**) &device_value, sizeof(short));
 	cudaMemcpy(device_value, value, sizeof(short), cudaMemcpyHostToDevice);
 	if (index[0] < size) {
-	  set_tensor_short<<<1, 1>>>(tensor->size, tensor->data_short, device_index, device_value->nshort);
+	  set_tensor_short<<<1, 1>>>(tensor->size, tensor->data_short, device_index, device_value);
 	}
 	cudaDeviceSynchronize();
 	cudaFree(device_index);
@@ -1160,7 +1160,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	cudaMalloc((void**) &device_value, sizeof(int));
 	cudaMemcpy(device_value, value, sizeof(int), cudaMemcpyHostToDevice);
 	if (index[0] < size) {
-	  set_tensor_int<<<1, 1>>>(tensor->size, tensor->data_int, device_index, device_value->nint);
+	  set_tensor_int<<<1, 1>>>(tensor->size, tensor->data_int, device_index, device_value);
 	}
 	cudaDeviceSynchronize();
 	cudaFree(device_index);
@@ -1170,7 +1170,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	cudaMalloc((void**) &device_value, sizeof(float));
 	cudaMemcpy(device_value, value, sizeof(float), cudaMemcpyHostToDevice);
 	if (index[0] < size) {
-	  set_tensor_float<<<1, 1>>>(tensor->size, tensor->data_float, device_index, device_value->nfloat]);
+	  set_tensor_float<<<1, 1>>>(tensor->size, tensor->data_float, device_index, device_value);
 	}
 	cudaDeviceSynchronize();
 	cudaFree(device_index);
@@ -1180,7 +1180,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	cudaMalloc((void**) &device_value, sizeof(double));
 	cudaMemcpy(device_value, value, sizeof(double), cudaMemcpyHostToDevice);
 	if (index[0] < size) {
-	  set_tensor_double<<<1, 1>>>(tensor->size, tensor->data_double, device_index, device_value->ndouble);
+	  set_tensor_double<<<1, 1>>>(tensor->size, tensor->data_double, device_index, device_value);
 	}
 	cudaDeviceSynchronize();
 	cudaFree(device_index);
@@ -1190,7 +1190,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	cudaMalloc((void**) &device_value, sizeof(long));
 	cudaMemcpy(device_value, value, sizeof(long), cudaMemcpyHostToDevice);
 	if (index[0] < size) {
-	  set_tensor_long<<<1, 1>>>(tensor->size, tensor->data_long, device_index, device_value->nlong);
+	  set_tensor_long<<<1, 1>>>(tensor->size, tensor->data_long, device_index, device_value);
 	}
 	cudaDeviceSynchronize();
 	cudaFree(device_index);
@@ -1215,7 +1215,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	    get_tensor_value_short<<<1, 1>>>(tensor->size, tensor->data_short, device_index, device_value->nshort);
 	}
 	cudaDeviceSynchronize();
-	cudaMemcpy(value, device_value, sizeof(short), cudaMemcpyDeviceToHost);
+	cudaMemcpy(value->nshort, device_value, sizeof(short), cudaMemcpyDeviceToHost);
 	err = cudaGetLastError();
 	cudaFree(device_value);
 	cudaFree(device_index);
@@ -1226,7 +1226,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	    get_tensor_value_int<<<1, 1>>>(tensor->size, tensor->data_int, device_index, device_value->nint);
 	}
 	cudaDeviceSynchronize();
-	cudaMemcpy(value, device_value, sizeof(int), cudaMemcpyDeviceToHost);
+	cudaMemcpy(value->nint, device_value, sizeof(int), cudaMemcpyDeviceToHost);
 	err = cudaGetLastError();
 	cudaFree(device_value);
 	cudaFree(device_index);
@@ -1237,7 +1237,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	    get_tensor_value_float<<<1, 1>>>(tensor->size, tensor->data_float, device_index, device_value->nfloat);
 	}
 	cudaDeviceSynchronize();
-	cudaMemcpy(value, device_value, sizeof(float), cudaMemcpyDeviceToHost);
+	cudaMemcpy(value->nfloat, device_value, sizeof(float), cudaMemcpyDeviceToHost);
 	err = cudaGetLastError();
 	cudaFree(device_value);
 	cudaFree(device_index);
@@ -1248,7 +1248,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	    get_tensor_value_double<<<1, 1>>>(tensor->size, tensor->data_double, device_index, device_value->ndouble);
 	}
 	cudaDeviceSynchronize();
-	cudaMemcpy(value, device_value, sizeof(double), cudaMemcpyDeviceToHost);
+	cudaMemcpy(value->ndouble, device_value, sizeof(double), cudaMemcpyDeviceToHost);
 	err = cudaGetLastError();
 	cudaFree(device_value);
 	cudaFree(device_index);
@@ -1259,7 +1259,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	    get_tensor_value_long<<<1, 1>>>(tensor->size, tensor->data_long, device_index, device_value->nlong);
 	}
 	cudaDeviceSynchronize();
-	cudaMemcpy(value, device_value, sizeof(long), cudaMemcpyDeviceToHost);
+	cudaMemcpy(value->nlong, device_value, sizeof(long), cudaMemcpyDeviceToHost);
 	err = cudaGetLastError();
 	cudaFree(device_value);
 	cudaFree(device_index);
