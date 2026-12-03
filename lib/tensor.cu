@@ -1744,7 +1744,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
     }
 }
 
-/** extern "C" **/ void div_scalar_tensor_wrapper(Tensor* tensor, Tps_number* scalar, Tensor* result) {
+/** extern "C" **/ void div_scalar_tensor_wrapper(Tensor* tensor, Tps_number* value, Tensor* result) {
     if (tensor->type[0] != result->type[0]) {
 	//throw an error and quit
     }
