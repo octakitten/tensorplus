@@ -2445,7 +2445,7 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
 	    tensor_enlarge_short<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, result->size, device_scale, tensor->data_short, result->data_short);
 	} else {
-	    tensor_enlarge_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, result->size, device_scale, tensor->data, result->data);
+	    tensor_enlarge_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, result->size, device_scale, tensor->data_short, result->data_short);
 	}
 	err = cudaDeviceSynchronize();
 	//case int includes case default
