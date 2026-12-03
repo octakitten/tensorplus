@@ -191,6 +191,18 @@ void fill_tensor_long( unsigned int* size, long* data, long* value) {
 }
 
 __global__
+void negate_tensor_long( unsigned int* size, long* data1, long* data3) {
+    extern __shared__ long tmp501[];
+    unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
+    unsigned int block_index = threadIdx.x;
+    if (index < size[0]) {
+        tmp501[block_index] = -data1[index];
+    }
+    __syncthreads();
+    data3[index] = tmp501[block_index];
+}
+
+__global__
 void add_tensor_long( unsigned int* size, long* data1, long* data2, long* data3) {
     extern __shared__ long tmp501[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;

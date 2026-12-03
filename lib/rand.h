@@ -94,7 +94,7 @@ double randomize_double(double* lower_bound, double* upper_bound) {
     close(fileopener);
     //ret_val = ((ret_val % (upper_bound[0] - lower_bound[0])) + lower_bound[0]);
     if (ret_val < lower_bound[0] || ret_val > upper_bound[0]) {
-        return randomize_float(lower_bound, upper_bound);
+        return randomize_double(lower_bound, upper_bound);
     }
     return ret_val;
 }

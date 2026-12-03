@@ -191,6 +191,18 @@ void fill_tensor_int( unsigned int* size, int* data, int* value) {
 }
 
 __global__
+void negate_tensor_int( unsigned int* size, int* data1, int* data3) {
+    extern __shared__ int tmp11[];
+    unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
+    unsigned int block_index = threadIdx.x;
+    if (index < size[0]) {
+        tmp11[block_index] = -data1[index];
+    }
+    __syncthreads();
+    data3[index] = tmp11[block_index];
+}
+
+__global__
 void add_tensor_int( unsigned int* size, int* data1, int* data2, int* data3) {
     extern __shared__ int tmp11[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;

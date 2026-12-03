@@ -191,6 +191,18 @@ void fill_tensor_short( unsigned int* size, short* data, short* value) {
 }
 
 __global__
+void negate_tensor_short( unsigned int* size, short* data1, short* data3) {
+    extern __shared__ short tmp1[];
+    unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
+    unsigned int block_index = threadIdx.x;
+    if (index < size[0]) {
+        tmp1[block_index] = -data1[index];
+    }
+    __syncthreads();
+    data3[index] = tmp1[block_index];
+}
+
+__global__
 void add_tensor_short( unsigned int* size, short* data1, short* data2, short* data3) {
     extern __shared__ short tmp1[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
