@@ -117,7 +117,7 @@ void set_tensor_float(unsigned int* size, float* src, unsigned int* index, float
     __syncthreads();
 }
  
-__global__ void get_tensor_value(unsigned int* size, float* src, unsigned int* index, float* result) {
+__global__ void get_tensor_value_float(unsigned int* size, float* src, unsigned int* index, float* result) {
     if (index[0] < size[0]) {
         result[0] = src[index[0]];
     }

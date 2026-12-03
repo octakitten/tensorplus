@@ -117,7 +117,7 @@ void set_tensor_double(unsigned int* size, double* src, unsigned int* index, dou
     __syncthreads();
 }
  
-__global__ void get_tensor_value(unsigned int* size, double* src, unsigned int* index, double* result) {
+__global__ void get_tensor_value_double(unsigned int* size, double* src, unsigned int* index, double* result) {
     if (index[0] < size[0]) {
         result[0] = src[index[0]];
     }
