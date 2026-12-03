@@ -146,7 +146,7 @@ bool is_type_long(unsigned int* type) {
     } else if (is_type_long(type)) {
 	tensor.data_long = (long*) malloc(tensor.size[0] * sizeof(long));
     } else if (is_type_default(type)) {
-	tensor.data_int = (long*) malloc(tensor.size[0] * sizeof(long));
+	tensor.data_long = (long*) malloc(tensor.size[0] * sizeof(long));
     }
 
     return &tensor;
@@ -334,7 +334,7 @@ void copy_cpu_to_device_tensor(Tensor* tensor, Tensor* result) {
 }
 
 void copy_cpu_to_cpu_tensor(Tensor* tensor, Tensor* result) {
-    result[0] = tensor[0|;
+    result[0] = tensor[0];
 }
 
 /** extern "C" **/ void copy_tensor(Tensor* tensor, Tensor* result) {
@@ -404,8 +404,18 @@ bool check_if_cuda_tensor(Tensor* tensor) {
 }
 
 /** extern "C" **/ void destroy_device_tensor(Tensor* tensor) {
-    cudaFree(tensor->data);
+    if (!check_if_device_tensor(tensor)) {
+	//error out
+    }
+    cudaFree(tensor->data_short);
+    cudaFree(tensor->data_int);
+    cudaFree(tensor->data_float);
+    cudaFree(tensor->data_double);
+    cudaFree(tensor->data_long);
     cudaFree(tensor->size);
+    free(tensor->type);
+    free(tensor->dims);
+    free(tensor->domains);
     free(tensor);
     tensor = NULL;
 }
