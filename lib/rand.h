@@ -6,6 +6,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <float.h>
 
 //void randomize_short(short*& value, short* lower_bound, short* upper_bound);
 /**
@@ -74,7 +75,9 @@ float randomize_float(float* lower_bound, float* upper_bound) {
         close(fileopener);
     }
     close(fileopener);
-    ret_val = ((ret_val % (upper_bound[0] - lower_bound[0])) + lower_bound[0]);
+    //ret_val = ((ret_val % (upper_bound[0] - lower_bound[0])) + lower_bound[0]);
+    if (ret_val < lower_bound || ret_val > upper_bound) {
+        return randomize_float(lower_bound, upper_bound);
     return ret_val;
 }
 
@@ -89,11 +92,13 @@ double randomize_double(double* lower_bound, double* upper_bound) {
         close(fileopener);
     }
     close(fileopener);
-    ret_val = ((ret_val % (upper_bound[0] - lower_bound[0])) + lower_bound[0]);
+    //ret_val = ((ret_val % (upper_bound[0] - lower_bound[0])) + lower_bound[0]);
+    if (ret_val < lower_bound || ret_val > upper_bound) {
+        return randomize_float(lower_bound, upper_bound);
     return ret_val;
 }
 
-long randomize_int(long* lower_bound, long* upper_bound) {
+long randomize_long(long* lower_bound, long* upper_bound) {
     int fileopener = open("/dev/urandom", O_RDONLY);
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
