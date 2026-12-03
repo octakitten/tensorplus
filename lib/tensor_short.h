@@ -489,7 +489,7 @@ bool check_size_short( Tensor* tensor,  Tensor* other) {
         //printf("Error: size mismatch\n");
         return false;
     }
-    if (sizeof(&tensordata_short) != sizeof(&otherdata_short)) {
+    if (sizeof(&tensor->data_short) != sizeof(&other->data_short)) {
         //printf("Error: size mismatch\n");
         return false;
     }
@@ -501,7 +501,7 @@ bool check_size_short( Tensor* tensor,  Tensor* other) {
         //printf("Error: size mismatch\n");
         return false;
     }
-    if (sizeof(&tensordata_short) != sizeof(&otherdata_short) || sizeof(&tensordata_short) != sizeof(&resultdata_short)) {
+    if (sizeof(&tensor->data_short) != sizeof(&other->data_short) || sizeof(&tensor->data_short) != sizeof(&result->data_short)) {
         //printf("Error: size mismatch\n");
         return false;
     }
