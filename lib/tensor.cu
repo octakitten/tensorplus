@@ -372,15 +372,16 @@ bool check_if_cuda_tensor(Tensor* tensor) {
     tensor->dims = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->dims[0] = dims[0];
     tensor->domains = (unsigned int*) malloc(sizeof(unsigned int) * dims[0]);
+    printf("step 3\n");
     /*
     cudaError_t err = cudaMalloc((void **) &tensor->type, sizeof(unsigned int));
     err = cudaMemcpy(tensor->type, type, sizeof(unsigned int), cudaMemcpyHostToDevice);
-    printf("step 3\n");
 
     err = cudaMalloc((void **) &tensor->domains, (sizeof(unsigned int) * dims[0]));
     */
     unsigned int temp = 1;
     for (int i = 0; i < dims[0]; i++) {
+	printf("printing in the dims loop #%d\n", i);
 	tensor->domains[i] = domains[i];
 	temp *= domains[i];
 	//err = cudaMemcpy(&(tensor->domains[i]), &domains[i], sizeof(unsigned int), cudaMemcpyHostToDevice);
