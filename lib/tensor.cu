@@ -308,6 +308,7 @@ void copy_device_to_cpu_tensor(Tensor* tensor, Tensor* result) {
     printf("pt 3\n");
     result->type[0] = tensor->type[0];
     printf("pt 4\n");
+    printf("results size is %d\n", result->size[0]);
     cudaError err = cudaMemcpy(result->size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     printf("Error: %s\n", cudaGetErrorString(err));
     if (tensor->type[0] == 1) {
