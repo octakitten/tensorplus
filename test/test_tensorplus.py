@@ -11,7 +11,7 @@ import pytest
 def test_zeros():
     print("Testing zeros()...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     tp.zeros(tensor)
@@ -24,7 +24,7 @@ def test_zeros():
 def test_ones():
     print("Testing ones()...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     tp.ones(tensor)
@@ -36,7 +36,7 @@ def test_ones():
 def test_fill():
     print("Testing fill()...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     tp.fill(tensor, 2)
@@ -48,7 +48,7 @@ def test_fill():
 def test_add():
     print("Testing add()...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -64,7 +64,7 @@ def test_add():
 def test_print():
     print("Testing print()...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -80,7 +80,7 @@ def test_print():
 def test_size():
     print("Testing size()...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     num = -1
@@ -91,7 +91,7 @@ def test_size():
 def test_set():
     print("Testing set...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     tp.zeros(tensor)
@@ -104,7 +104,7 @@ def test_set():
 def test_sub():
     print("Testing sub()...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -120,7 +120,7 @@ def test_sub():
 def test_mul():
     print("Testing mul()...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -136,7 +136,7 @@ def test_mul():
 def test_div():
     print("Testing div()...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -152,7 +152,7 @@ def test_div():
 def test_add_scalar():
     print("Testing add_scalar()...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
@@ -167,7 +167,7 @@ def test_add_scalar():
 def test_sub_scalar():
     print("Testing sub_scalar()...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
@@ -182,7 +182,7 @@ def test_sub_scalar():
 def test_mul_scalar():
     print("Testing mul_scalar()...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
@@ -197,7 +197,7 @@ def test_mul_scalar():
 def test_div_scalar():
     print("Testing div_scalar()...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
@@ -212,7 +212,7 @@ def test_div_scalar():
 def test_transpose():
     print("Testing transpose...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
@@ -249,7 +249,7 @@ def test_min():
 def test_gradient():
     print("Testing gradient...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
@@ -275,7 +275,7 @@ def test_gradient():
 def test_gate():
     print("Testing gate...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -302,7 +302,7 @@ def test_gate():
 def test_vector_sort():
     print("Testing vector_sort...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -337,7 +337,7 @@ def test_vector_sort():
 def test_vector_add():
     print("Testing vector_add...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -373,7 +373,7 @@ def test_vector_add():
 def test_vector_sub():
     print("Testing vector_sub...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -409,7 +409,7 @@ def test_vector_sub():
 def test_vector_mul():
     print("Testing vector_mul...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -445,7 +445,7 @@ def test_vector_mul():
 def test_vector_div():
     print("Testing vector_div...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -481,7 +481,7 @@ def test_vector_div():
 def test_vector_gate():
     print("Testing vector_gate...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -526,7 +526,7 @@ def test_enlarge():
 def test_negate():
     print("Testing negate...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
@@ -552,7 +552,7 @@ def test_negate():
 def test_lesser():
     print("Testing lesser...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -583,7 +583,7 @@ def test_lesser():
 def test_greater():
     print("Testing greater...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -614,7 +614,7 @@ def test_greater():
 def test_lesser_equals():
     print("Testing lesser_equals...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -645,7 +645,7 @@ def test_lesser_equals():
 def test_greater_equals():
     print("Testing greater_equals...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
@@ -676,7 +676,7 @@ def test_greater_equals():
 def test_randomize():
     print("Testing randomize...")
     tensor_dims = 1
-    tensor_domains = (4)
+    tensor_domains(4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
