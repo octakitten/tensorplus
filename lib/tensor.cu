@@ -364,11 +364,13 @@ bool check_if_cuda_tensor(Tensor* tensor) {
 }
 
 /** extern "C" **/ Tensor* create_device_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type) {
-    //printf("step 1\n");
+    printf("step 1\n");
     Tensor *tensor = (Tensor*) malloc(sizeof(Tensor*));
+    printf("step 2\n");
 
     cudaError_t err = cudaMalloc((void **) &tensor->type, sizeof(unsigned int));
     err = cudaMemcpy(tensor->type, type, sizeof(unsigned int), cudaMemcpyHostToDevice);
+    printf("step 3\n");
 
     err = cudaMalloc((void **) &tensor->domains, (sizeof(unsigned int) * dims[0]));
     unsigned int temp = 1;
@@ -376,9 +378,11 @@ bool check_if_cuda_tensor(Tensor* tensor) {
 	temp *= domains[i];
 	err = cudaMemcpy(&(tensor->domains[i]), &domains[i], sizeof(unsigned int), cudaMemcpyHostToDevice);
     }
+    printf("step 4\n");
 
     err = cudaMalloc((void **) &tensor->size, sizeof(unsigned int));
     err = cudaMemcpy(tensor->size, &temp, sizeof(unsigned int), cudaMemcpyHostToDevice);
+    printf("step 5\n");
 
     if (is_type_short(type)) {
         err = cudaMalloc((void **) &tensor->data_short, sizeof(short) * temp);
@@ -393,9 +397,11 @@ bool check_if_cuda_tensor(Tensor* tensor) {
     } else if (is_type_default(type)) {
 	err = cudaMalloc((void **) &tensor->data_int, sizeof(int) * temp);
     }
+    printf("step 6\n");
 
     err = cudaDeviceSynchronize();
     
+    printf("step 7\n");
     return tensor;
 }
 
