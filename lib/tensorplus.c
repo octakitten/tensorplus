@@ -9,7 +9,9 @@ static PyObject * create(PyObject * self, PyObject * args) {
         return NULL;
     }
     Py_ssize_t dims = PyTuple_Size(tuple_obj);
+    PyErr_Print();
     PyObject * tempdims = PyLong_FromSsize_t(dims);
+    PyErr_Print();
     unsigned int ndims = PyLong_AsUnsignedLong(tempdims);
     printf("what the hell happened to ndims? its at %d\n", ndims);
     PyErr_Print();
