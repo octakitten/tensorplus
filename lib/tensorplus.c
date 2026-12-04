@@ -28,6 +28,8 @@ static PyObject * create(PyObject * self, PyObject * args) {
     }
     Tensor* tensor = create_device_tensor(&ndims, domains, &type);
     if (tensor == NULL) return NULL;
+    PyErr_Print();
+    printf("well we made it this far...\n");
     return PyCapsule_New(tensor, "Tensor", NULL);
 }
 
