@@ -14,7 +14,7 @@ static PyObject * create(PyObject * self, PyObject * args) {
     PyErr_Print();
     //PyObject_Dump(objtype);
     //PyErr_Print();
-    Py_ssize_t dims = PyTuple_Length(tuple_obj);
+    Py_ssize_t dims = PyObject_Length(tuple_obj);
     PyErr_Print();
     PyObject * tempdims = PyLong_FromSsize_t(dims);
     PyErr_Print();
