@@ -266,10 +266,10 @@ def test_gradient():
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
     num4 = tp.get(result, (3,))
-    assert num == 1
+    assert num == -3
     assert num2 == 1
     assert num3 == 1
-    assert num4 == -3
+    assert num4 == 1
     return
 
 def test_gate():

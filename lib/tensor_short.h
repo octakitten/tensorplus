@@ -391,10 +391,9 @@ void gradient_tensor_short(unsigned int* size, short* src, short* result) {
     unsigned int block_index = threadIdx.x;
     if (index < size[0] - 1) {
         tmp[block_index] = src[index + 1] - src[index];
+    } else if (index == size[0] - 1) {
+        tmp[block_index] = src[0] - src[index];
     }
-else if (index == size[0] - 1) {
-tmp[block_index] = src[0] - src[index];
-}
     __syncthreads();
     result[index] = tmp[block_index];
 }
