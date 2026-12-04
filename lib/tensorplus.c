@@ -1,5 +1,7 @@
 #define PY_SSIZE_T_CLEAN
 #include "python3.14/Python.h"
+#include "python3.14/expat.h"
+#include "Python3.14/pyexpat.h"
 #include "includes.h"
 
 static PyObject * create(PyObject * self, PyObject * args) {
