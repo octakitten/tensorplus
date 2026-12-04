@@ -139,7 +139,7 @@ __global__ void zeros_tensor_short( unsigned int* size, short* data) {
     }
 
     __syncthreads();
-    data[index] = tmp[0];
+    data[index] = tmp[block_index];
     //data[index] = tmp[0];
 }
 
@@ -154,7 +154,7 @@ void ones_tensor_short( unsigned int* size, short* data) {
         //printf("setting to %d\n", value);
     }
      __syncthreads();
-    data[index] = tmp[0];
+    data[index] = tmp[block_index];
 }
 
 __global__
@@ -180,7 +180,7 @@ void fill_tensor_short( unsigned int* size, short* data, short* value) {
         //printf("setting to %d\n", value[0]);
     }
     __syncthreads();
-    data[index] = tmp[0];
+    data[index] = tmp[block_index];
     //unsigned int stride = blockDim.x - 1;
     //printf("Thread index: %d\n", index);
     //printf("Stride: %d\n", stride);
