@@ -1,8 +1,5 @@
 #pragma once
 
-#define THREADS_PER_BLOCK 256
-#define BLOCKS_MAXIMUM 65535
-
 __global__
 void vector_sort_tensor_int(unsigned int* size, int* src, int* vectors, int* result) {
     extern __shared__ int tmp3[];
