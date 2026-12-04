@@ -679,8 +679,8 @@ def test_randomize():
     tensor_domains = (4,)
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
-    other = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
+    result2 = tp.create(tensor_domains, tensor_type)
     lower_bound = -50
     upper_bound = 50
     result2 = tp.create(tensor_domains, tensor_type)
