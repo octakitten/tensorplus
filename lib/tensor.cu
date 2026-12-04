@@ -365,18 +365,25 @@ bool check_if_cuda_tensor(Tensor* tensor) {
 
 /** extern "C" **/ Tensor* create_device_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type) {
     printf("step 1\n");
-    Tensor *tensor = (Tensor*) malloc(sizeof(Tensor*));
+    Tensor *tensor = (Tensor*) malloc(sizeof(Tensor));
     printf("step 2\n");
-
+    tensor->type = (unsigned int*) malloc(sizeof(unsigned int));
+    tensor->type[0] = type[0];
+    tensor->dims = (unsigned int*) malloc(sizeof(unsigned in));
+    tensor->dims[0] = dims[0];
+    tensor->domains = (unsigned int*) malloc(sizeof(unsigned int) * dims[0]);
+    /*
     cudaError_t err = cudaMalloc((void **) &tensor->type, sizeof(unsigned int));
     err = cudaMemcpy(tensor->type, type, sizeof(unsigned int), cudaMemcpyHostToDevice);
     printf("step 3\n");
 
     err = cudaMalloc((void **) &tensor->domains, (sizeof(unsigned int) * dims[0]));
+    */
     unsigned int temp = 1;
     for (int i = 0; i < dims[0]; i++) {
+	tensor->domains[i] = domains[i];
 	temp *= domains[i];
-	err = cudaMemcpy(&(tensor->domains[i]), &domains[i], sizeof(unsigned int), cudaMemcpyHostToDevice);
+	//err = cudaMemcpy(&(tensor->domains[i]), &domains[i], sizeof(unsigned int), cudaMemcpyHostToDevice);
     }
     printf("step 4\n");
 
