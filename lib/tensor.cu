@@ -1079,7 +1079,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	print_tensor_short<<<1, 4>>>(tensor->size, tensor->data_short);
 	err = cudaDeviceSynchronize();
     }
-    if (tensor->type[0] == 2 || tensor->type[0]) {
+    if (tensor->type[0] == 2 || tensor->type[0] == 0) {
 	print_tensor_int<<<1, 4>>>(tensor->size, tensor->data_int);
 	err = cudaDeviceSynchronize();
     }
@@ -1087,11 +1087,11 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	print_tensor_float<<<1, 4>>>(tensor->size, tensor->data_float);
 	err = cudaDeviceSynchronize();
     }
-    if (tensor->type[0] == 1) {
+    if (tensor->type[0] == 4) {
 	print_tensor_double<<<1, 4>>>(tensor->size, tensor->data_double);
 	err = cudaDeviceSynchronize();
     }
-    if (tensor->type[0] == 1) {
+    if (tensor->type[0] == 5) {
 	print_tensor_long<<<1, 4>>>(tensor->size, tensor->data_long);
 	err = cudaDeviceSynchronize();
     }
