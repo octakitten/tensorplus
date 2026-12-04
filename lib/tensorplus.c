@@ -26,6 +26,8 @@ static PyObject * create(PyObject * self, PyObject * args) {
         //printf("i bet this is going haywire for...%d\n", i);
         domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
     }
+    printf("made it past setting domains\n");
+    PyErr_Print();
     Tensor* tensor = create_device_tensor(&ndims, domains, &type);
     if (tensor == NULL) return NULL;
     PyErr_Print();
