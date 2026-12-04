@@ -97,8 +97,8 @@ def test_set():
     tp.zeros(tensor)
     num = 5
     ind = 1
-    tp.set(tensor, (ind), num)
-    assert tp.get(tensor, (ind)) == num
+    tp.set(tensor, (ind,), num)
+    assert tp.get(tensor, (ind,)) == num
     return
 
 def test_sub():
