@@ -383,6 +383,7 @@ bool check_if_cuda_tensor(Tensor* tensor) {
     for (int i = 0; i < dims[0]; i++) {
 	printf("printing in the dims loop #%d\n", i);
 	tensor->domains[i] = domains[i];
+	printf("made it past setting domains...\n");
 	temp *= domains[i];
 	//err = cudaMemcpy(&(tensor->domains[i]), &domains[i], sizeof(unsigned int), cudaMemcpyHostToDevice);
     }
