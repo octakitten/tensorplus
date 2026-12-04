@@ -234,17 +234,17 @@ def test_transpose():
     assert num4 == 0
     return
 
-def test_sum():
-    print("Skipping sum for now...")
-    return
+#def test_sum():
+#    print("Skipping sum for now...")
+#    return
 
-def test_max():
-    print("Skipping max...")
-    return
+#def test_max():
+#    print("Skipping max...")
+#    return
     
-def test_min():
-    print("Skipping min...")
-    return
+#def test_min():
+#    print("Skipping min...")
+#    return
 
 def test_gradient():
     print("Testing gradient...")
@@ -514,14 +514,14 @@ def test_vector_gate():
     assert num4 == 1
     return
 
-def test_vector_resize():
-    print("Skipping vector_resize for now...")
-    tensor_size = 4
-    return
+#def test_vector_resize():
+#    print("Skipping vector_resize for now...")
+#    tensor_size = 4
+#    return
 
-def test_enlarge():
-    print("Skipping enlarge for now...")
-    return
+#def test_enlarge():
+#    print("Skipping enlarge for now...")
+#    return
 
 def test_negate():
     print("Testing negate...")
