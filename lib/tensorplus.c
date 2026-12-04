@@ -12,6 +12,7 @@ static PyObject * create(PyObject * self, PyObject * args) {
     PyObject * tempdims = PyLong_FromSsize_t(dims);
     unsigned int ndims = PyLong_AsUnsignedLong(tempdims);
     printf("what the hell happened to ndims? its at %d\n", ndims);
+    PyErr_Print();
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * ndims);
     for (int i = 0; i < ndims; i++) {
         //printf("i bet this is going haywire for...%d\n", i);
