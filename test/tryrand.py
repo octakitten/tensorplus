@@ -6,7 +6,7 @@ def main():
     lower = -5
     result = tp.create((4,), 1)
     tp.zeros(tensor)
-    tp.ones(result)
+    tp.zeros(result)
     tp.print(tensor)
     print(lower)
     print(upper)
