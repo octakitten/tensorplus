@@ -337,20 +337,20 @@ void copy_cpu_to_device_tensor(Tensor* tensor, Tensor* result) {
     cudaError err = cudaMemcpy(result->size, tensor->size, sizeof(unsigned int), cudaMemcpyHostToDevice);
     printf("Error 1 maybe: %s\n", cudaGetErrorString(err));
     if (tensor->type[0] == 1) {
-	err = cudaMemcpy(result->data_short, tensor->data_short, (sizeof(short) * result->size[0]), cudaMemcpyHostToDevice);
+	err = cudaMemcpy(result->data_short, tensor->data_short, (sizeof(short) * tensor->size[0]), cudaMemcpyHostToDevice);
 	printf("Error 1 maybe: %s\n", cudaGetErrorString(err));
 	cudaDeviceSynchronize();
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
-	cudaMemcpy(result->data_int, tensor->data_int, (sizeof(int) * result->size[0]), cudaMemcpyHostToDevice);
+	cudaMemcpy(result->data_int, tensor->data_int, (sizeof(int) * tensor->size[0]), cudaMemcpyHostToDevice);
 	cudaDeviceSynchronize();
     } else if (tensor->type[0] == 3) {
-	cudaMemcpy(result->data_float, tensor->data_float, (sizeof(float) * result->size[0]), cudaMemcpyHostToDevice);
+	cudaMemcpy(result->data_float, tensor->data_float, (sizeof(float) * tensor->size[0]), cudaMemcpyHostToDevice);
 	cudaDeviceSynchronize();
     } else if (tensor->type[0] == 4) {
-	cudaMemcpy(result->data_double, tensor->data_double, (sizeof(double) * result->size[0]), cudaMemcpyHostToDevice);
+	cudaMemcpy(result->data_double, tensor->data_double, (sizeof(double) * tensor->size[0]), cudaMemcpyHostToDevice);
 	cudaDeviceSynchronize();
     } else if (tensor->type[0] == 5) {
-	cudaMemcpy(result->data_long, tensor->data_long, (sizeof(long) * result->size[0]), cudaMemcpyHostToDevice);
+	cudaMemcpy(result->data_long, tensor->data_long, (sizeof(long) * tensor->size[0]), cudaMemcpyHostToDevice);
 	cudaDeviceSynchronize();
     }
 }
