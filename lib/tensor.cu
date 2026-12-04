@@ -1242,22 +1242,28 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 
     cudaError_t err = cudaGetLastError();
     unsigned int size = 0;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    printf("Error: %s\n", cudaGetErrorString(err));
     unsigned int* device_index = NULL;
-    cudaMalloc((void**) &device_index, sizeof(unsigned int));
-    cudaMemcpy(device_index, index, sizeof(unsigned int), cudaMemcpyHostToDevice);
+    err = cudaMalloc((void**) &device_index, sizeof(unsigned int));
+    printf("Error: %s\n", cudaGetErrorString(err));
+    err = cudaMemcpy(device_index, index, sizeof(unsigned int), cudaMemcpyHostToDevice);
 
     if (tensor->type[0] == 1) {
 	short* device_value = NULL;
-	cudaMalloc((void**) &device_value, sizeof(short));
+	err = cudaMalloc((void**) &device_value, sizeof(short));
 	if (index[0] < size) {
 	    get_tensor_value_short<<<1, 1>>>(tensor->size, tensor->data_short, device_index, device_value);
 	}
 	cudaDeviceSynchronize();
-	cudaMemcpy(value->nshort, device_value, sizeof(short), cudaMemcpyDeviceToHost);
+	err = cudaMemcpy(value->nshort, device_value, sizeof(short), cudaMemcpyDeviceToHost);
+	printf("Error: %s\n", cudaGetErrorString(err));
 	err = cudaGetLastError();
-	cudaFree(device_value);
-	cudaFree(device_index);
+	printf("Error: %s\n", cudaGetErrorString(err));
+	err = cudaFree(device_value);
+	printf("Error: %s\n", cudaGetErrorString(err));
+	err = cudaFree(device_index);
+	printf("Error: %s\n", cudaGetErrorString(err));
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
 	int* device_value = NULL;
 	cudaMalloc((void**) &device_value, sizeof(int));
