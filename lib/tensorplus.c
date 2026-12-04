@@ -22,6 +22,10 @@ static PyObject * create(PyObject * self, PyObject * args) {
     printf("what the hell happened to ndims? its at %d\n", ndims);
     PyErr_Print();
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * ndims);
+    tempdims = PyLong_FromUnsignedLong(ndims - 1);
+    dims = PyLong_AsSsize_t(tempdims);
+    printf("send it back to dims\n");
+    PyErr_Print();
     for (int i = 0; i < ndims; i++) {
         //printf("i bet this is going haywire for...%d\n", i);
         PyObject* tmpobj = PyTuple_GetItem(tuple_obj, dims);
