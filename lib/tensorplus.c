@@ -896,6 +896,7 @@ static PyObject * randomize(PyObject * self, PyObject * args) {
         //error handling maybe
     }
 
+    printf("did we make it past this?\n");
     randomize_tensor_wrapper(tensor, lower_bound, upper_bound, result);
     return Py_BuildValue("");
 }
