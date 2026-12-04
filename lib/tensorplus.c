@@ -25,6 +25,8 @@ static PyObject * create(PyObject * self, PyObject * args) {
     for (int i = 0; i < ndims; i++) {
         //printf("i bet this is going haywire for...%d\n", i);
         PyObject* tmpobj = PyTuple_GetItem(tuple_obj, dims);
+        printf("set the tmpobj\n");
+        PyErr_Print();
         //PyObject_Dump(tmpobj);
         domains[i] = PyLong_AsUnsignedLong(tmpobj);
     }
