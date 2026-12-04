@@ -133,33 +133,33 @@ int get_device_dim_remainder(unsigned int size) {
 
 
 /** extern "C" **/ Tensor* create_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type) {
-    static Tensor tensor;
-    tensor.dims = (unsigned int*) malloc(sizeof(unsigned int));
-    tensor.dims[0] = dims[0];
+    Tensor* tensor = (Tensor*) malloc(sizeof(Tensor));
+    tensor->dims = (unsigned int*) malloc(sizeof(unsigned int));
+    tensor->dims[0] = dims[0];
 
-    tensor.domains = (unsigned int*) malloc(sizeof(unsigned int));
-    tensor.size = (unsigned int*) malloc(sizeof(unsigned int));
-    tensor.size[0] = 1;
+    tensor->domains = (unsigned int*) malloc(sizeof(unsigned int));
+    tensor->size = (unsigned int*) malloc(sizeof(unsigned int));
+    tensor->size[0] = 1;
     for (int i = 0; i < dims[0]; i++) {
-	tensor.domains[i] = domains[i];
-        tensor.size[0] *= domains[i];
+	tensor->domains[i] = domains[i];
+        tensor->size[0] *= domains[i];
     }
 
     if (is_type_short(type)) {
-        tensor.data_short = (short*) malloc(tensor.size[0]  * sizeof(short)); 
+        tensor->data_short = (short*) malloc(tensor->size[0]  * sizeof(short)); 
     } else if (is_type_int(type)) {
-	tensor.data_int = (int*) malloc(tensor.size[0] * sizeof(int));
+	tensor->data_int = (int*) malloc(tensor->size[0] * sizeof(int));
     } else if (is_type_float(type)) {
-	tensor.data_float = (float*) malloc(tensor.size[0] * sizeof(float));
+	tensor->data_float = (float*) malloc(tensor->size[0] * sizeof(float));
     } else if (is_type_double(type)) {
-	tensor.data_double = (double*) malloc(tensor.size[0] * sizeof(double));
+	tensor->data_double = (double*) malloc(tensor->size[0] * sizeof(double));
     } else if (is_type_long(type)) {
-	tensor.data_long = (long*) malloc(tensor.size[0] * sizeof(long));
+	tensor->data_long = (long*) malloc(tensor->size[0] * sizeof(long));
     } else if (is_type_default(type)) {
-	tensor.data_long = (long*) malloc(tensor.size[0] * sizeof(long));
+	tensor->data_long = (long*) malloc(tensor->size[0] * sizeof(long));
     }
 
-    return &tensor;
+    return tensor;
 }
 
 /** extern "C" **/ void destroy_tensor(Tensor* tensor) {
