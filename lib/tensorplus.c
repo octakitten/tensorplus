@@ -24,7 +24,9 @@ static PyObject * create(PyObject * self, PyObject * args) {
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * ndims);
     for (int i = 0; i < ndims; i++) {
         //printf("i bet this is going haywire for...%d\n", i);
-        domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
+        PyObject* tmpobj = PyTuple_GetItem(tuple_obj, dims));
+        PyObject_Dump(tmpobj);
+        domains[i] = PyLong_AsUnsignedLong(tmpobj);
     }
     printf("made it past setting domains\n");
     PyErr_Print();
