@@ -391,6 +391,7 @@ bool check_if_cuda_tensor(Tensor* tensor) {
 
     cudaError_t err = cudaMalloc((void **) &tensor->size, sizeof(unsigned int));
     err = cudaMemcpy(tensor->size, &temp, sizeof(unsigned int), cudaMemcpyHostToDevice);
+    printf("Error: %s\n", cudaGetErrorString(err));
     printf("step 5\n");
 
     if (is_type_short(type)) {
