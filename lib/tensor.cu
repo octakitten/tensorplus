@@ -137,6 +137,9 @@ int get_device_dim_remainder(unsigned int size) {
     tensor->dims = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->dims[0] = dims[0];
 
+    tensor->type = (unsigned int*) malloc(sizeof(unsigned int));
+    tensor->type[0] = type[0];
+
     tensor->domains = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->size = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->size[0] = 1;
