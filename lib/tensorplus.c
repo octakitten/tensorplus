@@ -149,7 +149,6 @@ static PyObject * printtn(PyObject * self, PyObject * args) {
 static PyObject * fill(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
     PyObject * inval;
-    short* value = (short*) malloc(sizeof(short));
     if (!PyArg_ParseTuple(args, "OO", &tensor_obj, &inval)) {
         return NULL;
     }
@@ -165,30 +164,35 @@ static PyObject * fill(PyObject * self, PyObject * args) {
         printf("fill error right here\n");
         fill_tensor_wrapper(tensor, fill_input);
         free(fill_input->nshort);
+        free(fill_input->type);
         free(fill_input);
-    } else if (tensor->type[0] == 2 || tensor->type[0] == 7) {
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         fill_input->nint = (int*) malloc(sizeof(int));
         fill_input->nint[0] = PyLong_AsInt(inval);
         fill_tensor_wrapper(tensor, fill_input);
         free(fill_input->nint);
+        free(fill_input->type);
         free(fill_input);
     } else if (tensor->type[0] == 3) {
         fill_input->nfloat = (float*) malloc(sizeof(float));
         fill_input->nfloat[0] = (float) PyFloat_AsDouble(inval);
         fill_tensor_wrapper(tensor, fill_input);
         free(fill_input->nfloat);
+        free(fill_input->type);
         free(fill_input);
     } else if (tensor->type[0] == 4) {
         fill_input->ndouble = (double*) malloc(sizeof(double));
         fill_input->ndouble[0] = PyFloat_AsDouble(inval);
         fill_tensor_wrapper(tensor, fill_input);
         free(fill_input->ndouble);
+        free(fill_input->type);
         free(fill_input);
     } else if (tensor->type[0] == 5) {
         fill_input->nlong = (long*) malloc(sizeof(long));
         fill_input->nlong[0] = PyLong_AsLong(inval);
         fill_tensor_wrapper(tensor, fill_input);
         free(fill_input->nlong);
+        free(fill_input->type);
         free(fill_input);
     } else {
         //abort
