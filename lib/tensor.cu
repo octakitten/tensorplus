@@ -334,9 +334,11 @@ void copy_cpu_to_device_tensor(Tensor* tensor, Tensor* result) {
     result->dims[0] = tensor->dims[0];
     result->domains[0] = tensor->domains[0];
     result->type[0] = tensor->type[0];
-    cudaMemcpy(result->size, tensor->size, sizeof(unsigned int), cudaMemcpyHostToDevice);
+    cudaError err = cudaMemcpy(result->size, tensor->size, sizeof(unsigned int), cudaMemcpyHostToDevice);
+    printf("Error 1 maybe: %s\n", cudaGetErrorString(err));
     if (tensor->type[0] == 1) {
-	cudaMemcpy(result->data_short, tensor->data_short, (sizeof(short) * result->size[0]), cudaMemcpyHostToDevice);
+	err = cudaMemcpy(result->data_short, tensor->data_short, (sizeof(short) * result->size[0]), cudaMemcpyHostToDevice);
+	printf("Error 1 maybe: %s\n", cudaGetErrorString(err));
 	cudaDeviceSynchronize();
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
 	cudaMemcpy(result->data_int, tensor->data_int, (sizeof(int) * result->size[0]), cudaMemcpyHostToDevice);
