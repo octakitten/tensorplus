@@ -162,6 +162,7 @@ static PyObject * fill(PyObject * self, PyObject * args) {
         fill_input->nshort = (short*) malloc(sizeof(short));
         fill_input->nshort[0] = (short)PyLong_AsInt(inval);
         PyErr_Print();
+        printf("fill error right here\n");
         fill_tensor_wrapper(tensor, fill_input);
         free(fill_input->nshort);
         free(fill_input);
