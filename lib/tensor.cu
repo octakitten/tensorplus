@@ -387,7 +387,7 @@ bool check_if_cuda_tensor(Tensor* tensor) {
     }
     printf("step 4\n");
 
-    err = cudaMalloc((void **) &tensor->size, sizeof(unsigned int));
+    cudaError_t err = cudaMalloc((void **) &tensor->size, sizeof(unsigned int));
     err = cudaMemcpy(tensor->size, &temp, sizeof(unsigned int), cudaMemcpyHostToDevice);
     printf("step 5\n");
 
