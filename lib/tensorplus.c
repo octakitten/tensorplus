@@ -13,6 +13,7 @@ static PyObject * create(PyObject * self, PyObject * args) {
     unsigned int ndims = PyLong_AsUnsignedLong(tempdims);
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * ndims);
     for (int i = 0; i < ndims; i++) {
+        printf("i bet this is going haywire for...%d\n", i);
         domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
     }
     Tensor* tensor = create_device_tensor(&ndims, domains, &type);
