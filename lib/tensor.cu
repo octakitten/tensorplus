@@ -1059,6 +1059,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void print_tensor_wrapper( Tensor* tensor) {
+    printf("printing from within print_tensor_wrapper\n");
     unsigned int size = 0;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //printf("Error: %s\n", cudaGetErrorString(err));

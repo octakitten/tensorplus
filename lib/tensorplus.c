@@ -141,6 +141,7 @@ static PyObject * printtn(PyObject * self, PyObject * args) {
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
     if (tensor == NULL) return NULL;
+    printf("testing print func\n");
     print_tensor_wrapper(tensor);
     return Py_BuildValue("");
 }
