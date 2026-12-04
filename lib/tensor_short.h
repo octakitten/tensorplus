@@ -1,5 +1,7 @@
 #pragma once
 
+#define THREADS_PER_BLOCK 256
+#define BLOCKS_MAXIMUM 65535
 
 __global__
 void vector_sort_tensor_short(unsigned int* size, short* src, short* vectors, short* result) {

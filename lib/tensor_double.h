@@ -1,5 +1,8 @@
 #pragma once
 
+#define THREADS_PER_BLOCK 256
+#define BLOCKS_MAXIMUM 65535
+
 __global__
 void vector_sort_tensor_double(unsigned int* size, double* src, double* vectors, double* result) {
     extern __shared__ double tmp40[];
