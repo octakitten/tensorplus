@@ -11,27 +11,17 @@ static PyObject * create(PyObject * self, PyObject * args) {
         return NULL;
     }
     PyTypeObject* objtype = Py_TYPE(tuple_obj);
-    PyErr_Print();
     //PyObject_Dump(objtype);
     //PyErr_Print();
     Py_ssize_t dims = PyObject_Length(tuple_obj);
-    PyErr_Print();
     PyObject * tempdims = PyLong_FromSsize_t(dims);
-    PyErr_Print();
     unsigned int ndims = PyLong_AsUnsignedLong(tempdims);
-    printf("what the hell happened to ndims? its at %d\n", ndims);
-    PyErr_Print();
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * ndims);
     tempdims = PyLong_FromUnsignedLong(ndims - 1);
     dims = PyLong_AsSsize_t(tempdims);
-    printf("send it back to dims\n");
-    PyErr_Print();
     for (int i = 0; i < ndims; i++) {
         //printf("i bet this is going haywire for...%d\n", i);
         PyObject* tmpobj = PyTuple_GetItem(tuple_obj, dims);
-        printf("set the tmpobj\n");
-        PyErr_Print();
-        //PyObject_Dump(tmpobj);
         domains[i] = PyLong_AsUnsignedLong(tmpobj);
     }
     printf("made it past setting domains\n");
@@ -211,11 +201,14 @@ static PyObject * set(PyObject * self, PyObject * args) {
     if (!PyArg_ParseTuple(args, "OOO", &tensor_obj, &tuple_obj, &value_obj)) {
         return NULL;
     }
+
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
-    Py_ssize_t dims = PyTuple_Size(tuple_obj);
+    Py_ssize_t dims = PyObject_Length(tuple_obj);
     PyObject * tempdims = PyLong_FromSsize_t(dims);
     unsigned int ndims = PyLong_AsUnsignedLong(tempdims);
-    unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * dims);
+    tempdims = PyLong_FromUnsignedLong(ndims - 1);
+    dims = PyLong_AsSsize_t(tempdims);
+    unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * ndims);
     unsigned int size = 1;
     unsigned int index = 0;
     for (int i = 0; i < dims; i++) {
@@ -262,9 +255,11 @@ static PyObject * get(PyObject * self, PyObject * args) {
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
 
-    Py_ssize_t dims = PyTuple_Size(tuple_obj);
+    Py_ssize_t dims = PyObject_Length(tuple_obj);
     PyObject * tempdims = PyLong_FromSsize_t(dims);
     unsigned int ndims = PyLong_AsUnsignedLong(tempdims);
+    tempdims = PyLong_FromUnsignedLong(ndims - 1);
+    dims = PyLong_AsSsize_t(tempdims);
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * dims);
     unsigned int size = 1;
     unsigned int index = 0;
