@@ -159,12 +159,12 @@ void ones_tensor_short( unsigned int* size, short* data) {
 
 __global__
 void print_tensor_short( unsigned int* size, short* data) {
-    extern __shared__ short tmp[];
+    //extern __shared__ short tmp[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
-    unsigned int block_index = threadIdx.x;
+    //unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-        tmp[block_index] = data[index];
-        printf("index: %d, value: %d\n", index, tmp[block_index]);
+        //tmp[block_index] = data[index];
+        printf("index: %d, value: %d\n", index, data[index]);
     }
     __syncthreads();
 }
