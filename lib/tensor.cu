@@ -1697,7 +1697,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
     } else if (tensor->type[0] == 5) {
         long* device_value = NULL;
 	err = cudaMalloc((void**) &device_value, sizeof(long));
-	err = cudaMemcpy(device_value, value-nlong, sizeof(long), cudaMemcpyHostToDevice);
+	err = cudaMemcpy(device_value, value->nlong, sizeof(long), cudaMemcpyHostToDevice);
 	if (size < THREADS_PER_BLOCK) {
 	    sub_scalar_tensor_long<<<1, size>>>(tensor->size, tensor->data_long, device_value, result->data_long);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
