@@ -369,7 +369,7 @@ bool check_if_cuda_tensor(Tensor* tensor) {
     printf("step 2\n");
     tensor->type = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->type[0] = type[0];
-    tensor->dims = (unsigned int*) malloc(sizeof(unsigned in));
+    tensor->dims = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->dims[0] = dims[0];
     tensor->domains = (unsigned int*) malloc(sizeof(unsigned int) * dims[0]);
     /*
