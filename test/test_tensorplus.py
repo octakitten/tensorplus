@@ -17,7 +17,7 @@ def test_zeros():
     tp.zeros(tensor)
     num = -1
     print("Testing get()...")
-    num = tp.get(tensor, (1))
+    num = tp.get(tensor, (1,))
     assert num == 0
     return
 
@@ -29,7 +29,7 @@ def test_ones():
     tensor = tp.create(tensor_domains, tensor_type)
     tp.ones(tensor)
     num = -1
-    num = tp.get(tensor, (0))
+    num = tp.get(tensor, (0,))
     assert num == 1
     return
 
@@ -41,7 +41,7 @@ def test_fill():
     tensor = tp.create(tensor_domains, tensor_type)
     tp.fill(tensor, 2)
     num = -1
-    num = tp.get(tensor, (0))
+    num = tp.get(tensor, (0,))
     assert num == 2
     return
 
@@ -57,7 +57,7 @@ def test_add():
     tp.fill(other, 2)
     tp.add(tensor, other, result)
     num = -1
-    num = tp.get(result, (0))
+    num = tp.get(result, (0,))
     assert num == 3
     return
 
@@ -113,7 +113,7 @@ def test_sub():
     tp.fill(other, 1)
     tp.sub(tensor, other, result)
     num = -1
-    num = tp.get(result, (0))
+    num = tp.get(result, (0,))
     assert num == 1
     return
 
@@ -129,7 +129,7 @@ def test_mul():
     tp.fill(other, 3)
     tp.mul(tensor, other, result)
     num = -1
-    num = tp.get(result, (0))
+    num = tp.get(result, (0,))
     assert num == 6
     return
 
@@ -145,7 +145,7 @@ def test_div():
     tp.fill(other, 2)
     tp.div(tensor, other, result)
     num = -1
-    num = tp.get(result, (0))
+    num = tp.get(result, (0,))
     assert num == 2
     return
 
@@ -160,7 +160,7 @@ def test_add_scalar():
     scalar = 2
     tp.add_scalar(tensor, scalar, result)
     num = -1
-    num = tp.get(result, (0))
+    num = tp.get(result, (0,))
     assert num == 3
     return
 
@@ -175,7 +175,7 @@ def test_sub_scalar():
     scalar = 1
     tp.sub_scalar(tensor, scalar, result)
     num = -1
-    num = tp.get(result, (0))
+    num = tp.get(result, (0,))
     assert num == 1
     return
 
@@ -190,7 +190,7 @@ def test_mul_scalar():
     scalar = 3
     tp.mul_scalar(tensor, scalar, result)
     num = -1
-    num = tp.get(result, (0))
+    num = tp.get(result, (0,))
     assert num == 6
     return
 
@@ -205,7 +205,7 @@ def test_div_scalar():
     scalar = 3
     tp.div_scalar(tensor, scalar, result)
     num = -1
-    num = tp.get(result, (0))
+    num = tp.get(result, (0,))
     assert num == 2
     return
 
@@ -216,18 +216,18 @@ def test_transpose():
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
-    tp.set(tensor, (0), 0)
-    tp.set(tensor, (1), 1)
-    tp.set(tensor, (2), 2)
-    tp.set(tensor, (3), 3)
+    tp.set(tensor, (0,), 0)
+    tp.set(tensor, (1,), 1)
+    tp.set(tensor, (2,), 2)
+    tp.set(tensor, (3,), 3)
     num = -1
     num2 = -1
     num3 = -1
     num4 = -1
-    num = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     assert num == 3
     assert num2 == 2
     assert num3 == 1
@@ -253,19 +253,19 @@ def test_gradient():
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
-    tp.set(tensor, (0), 0)
-    tp.set(tensor, (1), 1)
-    tp.set(tensor, (2), 2)
-    tp.set(tensor, (3), 3)
+    tp.set(tensor, (0,), 0)
+    tp.set(tensor, (1,), 1)
+    tp.set(tensor, (2,), 2)
+    tp.set(tensor, (3,), 3)
     num = -1
     num2 = -1
     num3 = -1
     num4 = -1
     tp.gradient(tensor, result)
-    num = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     assert num == 1
     assert num2 == 1
     assert num3 == 1
@@ -282,17 +282,17 @@ def test_gate():
     result = tp.create(tensor_domains, tensor_type)
     tp.fill(tensor, 1)
     tp.fill(other, 0)
-    tp.set(other, (0), 1)
-    tp.set(other, (1), 2)
+    tp.set(other, (0,), 1)
+    tp.set(other, (1,), 2)
     tp.gate(tensor, other, result)
     num1 = -1
     num2 = -1
     num3 = -1
     num4 = -1
-    num1 = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
+    num1 = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     assert num1 == 1
     assert num2 == 1
     assert num3 == 0
@@ -307,27 +307,27 @@ def test_vector_sort():
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
-    tp.set(tensor, (0), 0)
-    tp.set(tensor, (1), 1)
-    tp.set(tensor, (2), 2)
-    tp.set(tensor, (3), 3)
-    tp.set(other, (0), 3)
-    tp.set(other, (1), 2)
-    tp.set(other, (2), 1)
-    tp.set(other, (3), 0)
+    tp.set(tensor, (0,), 0)
+    tp.set(tensor, (1,), 1)
+    tp.set(tensor, (2,), 2)
+    tp.set(tensor, (3,), 3)
+    tp.set(other, (0,), 3)
+    tp.set(other, (1,), 2)
+    tp.set(other, (2,), 1)
+    tp.set(other, (3,), 0)
     num = -1
     num2 = -1
     num3 = -1
     num4 = -1
-    num = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     tp.vector_sort(tensor, other, result)
-    num = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     assert num == 3
     assert num2 == 2
     assert num3 == 1
@@ -343,27 +343,27 @@ def test_vector_add():
     other = tp.create(tensor_domains, tensor_type)
     vectors = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
-    tp.set(tensor, (0), 0)
-    tp.set(tensor, (1), 1)
-    tp.set(tensor, (2), 2)
-    tp.set(tensor, (3), 3)
-    tp.set(other, (0), 4)
-    tp.set(other, (1), 5)
-    tp.set(other, (2), 6)
-    tp.set(other, (3), 7)
-    tp.set(vectors, (0), 1)
-    tp.set(vectors, (1), 2)
-    tp.set(vectors, (2), 3)
-    tp.set(vectors, (3), 4)
+    tp.set(tensor, (0,), 0)
+    tp.set(tensor, (1,), 1)
+    tp.set(tensor, (2,), 2)
+    tp.set(tensor, (3,), 3)
+    tp.set(other, (0,), 4)
+    tp.set(other, (1,), 5)
+    tp.set(other, (2,), 6)
+    tp.set(other, (3,), 7)
+    tp.set(vectors, (0,), 1)
+    tp.set(vectors, (1,), 2)
+    tp.set(vectors, (2,), 3)
+    tp.set(vectors, (3,), 4)
     num = -1
     num2 = -1
     num3 = -1
     num4 = -1
     tp.vector_add(tensor, other, vectors, result)
-    num = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     assert num == 5
     assert num2 == 7
     assert num3 == 9
@@ -379,27 +379,27 @@ def test_vector_sub():
     other = tp.create(tensor_domains, tensor_type)
     vectors = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
-    tp.set(tensor, (0), 0)
-    tp.set(tensor, (1), 1)
-    tp.set(tensor, (2), 2)
-    tp.set(tensor, (3), 3)
-    tp.set(other, (0), 4)
-    tp.set(other, (1), 5)
-    tp.set(other, (2), 6)
-    tp.set(other, (3), 7)
-    tp.set(vectors, (0), 1)
-    tp.set(vectors, (1), 2)
-    tp.set(vectors, (2), 3)
-    tp.set(vectors, (3), 4)
+    tp.set(tensor, (0,), 0)
+    tp.set(tensor, (1,), 1)
+    tp.set(tensor, (2,), 2)
+    tp.set(tensor, (3,), 3)
+    tp.set(other, (0,), 4)
+    tp.set(other, (1,), 5)
+    tp.set(other, (2,), 6)
+    tp.set(other, (3,), 7)
+    tp.set(vectors, (0,), 1)
+    tp.set(vectors, (1,), 2)
+    tp.set(vectors, (2,), 3)
+    tp.set(vectors, (3,), 4)
     num = -2
     num2 = -2
     num3 = -2
     num4 = -2
     tp.vector_sub(tensor, other, vectors, result)
-    num = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     assert num == -5
     assert num2 == -5
     assert num3 == -5
@@ -451,27 +451,27 @@ def test_vector_div():
     other = tp.create(tensor_domains, tensor_type)
     vectors = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
-    tp.set(tensor, (0), 4)
-    tp.set(tensor, (1), 6)
-    tp.set(tensor, (2), 8)
-    tp.set(tensor, (3), 10)
-    tp.set(other, (0), 5)
-    tp.set(other, (1), 2)
-    tp.set(other, (2), 3)
-    tp.set(other, (3), 4)
-    tp.set(vectors, (0), 1)
-    tp.set(vectors, (1), 2)
-    tp.set(vectors, (2), 3)
-    tp.set(vectors, (3), 4)
+    tp.set(tensor, (0,), 4)
+    tp.set(tensor, (1,), 6)
+    tp.set(tensor, (2,), 8)
+    tp.set(tensor, (3,), 10)
+    tp.set(other, (0,), 5)
+    tp.set(other, (1,), 2)
+    tp.set(other, (2,), 3)
+    tp.set(other, (3,), 4)
+    tp.set(vectors, (0,), 1)
+    tp.set(vectors, (1,), 2)
+    tp.set(vectors, (2,), 3)
+    tp.set(vectors, (3,), 4)
     num = -1
     num2 = -1
     num3 = -1
     num4 = -1
     tp.vector_div(tensor, other, vectors, result)
-    num = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     assert num == 2
     assert num2 == 2
     assert num3 == 2
@@ -487,27 +487,27 @@ def test_vector_gate():
     other = tp.create(tensor_domains, tensor_type)
     vectors = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
-    tp.set(tensor, (0), 1)
-    tp.set(tensor, (1), 1)
-    tp.set(tensor, (2), 1)
-    tp.set(tensor, (3), 1)
-    tp.set(other, (0), 0)
-    tp.set(other, (1), 5)
-    tp.set(other, (2), 0)
-    tp.set(other, (3), 1)
-    tp.set(vectors, (0), 1)
-    tp.set(vectors, (1), 2)
-    tp.set(vectors, (2), 3)
-    tp.set(vectors, (3), 4)
+    tp.set(tensor, (0,), 1)
+    tp.set(tensor, (1,), 1)
+    tp.set(tensor, (2,), 1)
+    tp.set(tensor, (3,), 1)
+    tp.set(other, (0,), 0)
+    tp.set(other, (1,), 5)
+    tp.set(other, (2,), 0)
+    tp.set(other, (3,), 1)
+    tp.set(vectors, (0,), 1)
+    tp.set(vectors, (1,), 2)
+    tp.set(vectors, (2,), 3)
+    tp.set(vectors, (3,), 4)
     num = -1
     num2 = -1
     num3 = -1
     num4 = -1
     tp.vector_gate(tensor, other, vectors, result)
-    num = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     assert num == 0
     assert num2 == 1
     assert num3 == 0
@@ -530,19 +530,19 @@ def test_negate():
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
-    tp.set(tensor, (0), 1)
-    tp.set(tensor, (1), 0)
-    tp.set(tensor, (2), 11)
-    tp.set(tensor, (3), 0)
+    tp.set(tensor, (0,), 1)
+    tp.set(tensor, (1,), 0)
+    tp.set(tensor, (2,), 11)
+    tp.set(tensor, (3,), 0)
     num = -1
     num2 = -1
     num3 = -1
     num4 = -1
     tp.negate(tensor, result)
-    num = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     assert num == 0
     assert num2 == 1
     assert num3 == 0
@@ -557,23 +557,23 @@ def test_lesser():
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
-    tp.set(tensor, (0), 1)
-    tp.set(tensor, (1), 1)
-    tp.set(tensor, (2), 1)
-    tp.set(tensor, (3), 1)
-    tp.set(other, (0), 0)
-    tp.set(other, (1), 5)
-    tp.set(other, (2), 0)
-    tp.set(other, (3), 1)
+    tp.set(tensor, (0,), 1)
+    tp.set(tensor, (1,), 1)
+    tp.set(tensor, (2,), 1)
+    tp.set(tensor, (3,), 1)
+    tp.set(other, (0,), 0)
+    tp.set(other, (1,), 5)
+    tp.set(other, (2,), 0)
+    tp.set(other, (3,), 1)
     num = -1
     num2 = -1
     num3 = -1
     num4 = -1
     tp.lesser(tensor, other, result)
-    num = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     assert num == 0
     assert num2 == 1
     assert num3 == 0
@@ -588,23 +588,23 @@ def test_greater():
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
-    tp.set(tensor, (0), 1)
-    tp.set(tensor, (1), 1)
-    tp.set(tensor, (2), 1)
-    tp.set(tensor, (3), 1)
-    tp.set(other, (0), 0)
-    tp.set(other, (1), 5)
-    tp.set(other, (2), 0)
-    tp.set(other, (3), 1)
+    tp.set(tensor, (0,), 1)
+    tp.set(tensor, (1,), 1)
+    tp.set(tensor, (2,), 1)
+    tp.set(tensor, (3,), 1)
+    tp.set(other, (0,), 0)
+    tp.set(other, (1,), 5)
+    tp.set(other, (2,), 0)
+    tp.set(other, (3,), 1)
     num = -1
     num2 = -1
     num3 = -1
     num4 = -1
     tp.greater(tensor, other, result)
-    num = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     assert num == 1
     assert num2 == 0
     assert num3 == 1
@@ -619,23 +619,23 @@ def test_lesser_equals():
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
-    tp.set(tensor, (0), 1)
-    tp.set(tensor, (1), 1)
-    tp.set(tensor, (2), 1)
-    tp.set(tensor, (3), 1)
-    tp.set(other, (0), 0)
-    tp.set(other, (1), 5)
-    tp.set(other, (2), 0)
-    tp.set(other, (3), 1)
+    tp.set(tensor, (0,), 1)
+    tp.set(tensor, (1,), 1)
+    tp.set(tensor, (2,), 1)
+    tp.set(tensor, (3,), 1)
+    tp.set(other, (0,), 0)
+    tp.set(other, (1,), 5)
+    tp.set(other, (2,), 0)
+    tp.set(other, (3,), 1)
     num = -1
     num2 = -1
     num3 = -1
     num4 = -1
     tp.lesser_equals(tensor, other, result)
-    num = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     assert num == 0
     assert num2 == 1
     assert num3 == 0
@@ -650,23 +650,23 @@ def test_greater_equals():
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
-    tp.set(tensor, (0), 1)
-    tp.set(tensor, (1), 1)
-    tp.set(tensor, (2), 1)
-    tp.set(tensor, (3), 1)
-    tp.set(other, (0), 0)
-    tp.set(other, (1), 5)
-    tp.set(other, (2), 0)
-    tp.set(other, (3), 1)
+    tp.set(tensor, (0,), 1)
+    tp.set(tensor, (1,), 1)
+    tp.set(tensor, (2,), 1)
+    tp.set(tensor, (3,), 1)
+    tp.set(other, (0,), 0)
+    tp.set(other, (1,), 5)
+    tp.set(other, (2,), 0)
+    tp.set(other, (3,), 1)
     num = -1
     num2 = -1
     num3 = -1
     num4 = -1
     tp.greater_equals(tensor, other, result)
-    num = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     assert num == 1
     assert num2 == 0
     assert num3 == 1
@@ -696,14 +696,14 @@ def test_randomize():
     tp.print(result2)
     tp.randomize(tensor, lower_bound, upper_bound, result)
     tp.randomize(tensor, lower_bound, upper_bound, result2)
-    num = tp.get(result, (0))
-    num2 = tp.get(result, (1))
-    num3 = tp.get(result, (2))
-    num4 = tp.get(result, (3))
-    num5 = tp.get(result2, (0))
-    num6 = tp.get(result2, (1))
-    num7 = tp.get(result2, (2))
-    num8 = tp.get(result2, (3))
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
+    num5 = tp.get(result2, (0,))
+    num6 = tp.get(result2, (1,))
+    num7 = tp.get(result2, (2,))
+    num8 = tp.get(result2, (3,))
     assert num != num5
     assert num2 != num6
     assert num3 != num7
