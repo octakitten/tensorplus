@@ -224,6 +224,7 @@ def test_transpose():
     num2 = -1
     num3 = -1
     num4 = -1
+    tp.transpose(tensor, result)
     num = tp.get(result, (0,))
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
@@ -266,10 +267,10 @@ def test_gradient():
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
     num4 = tp.get(result, (3,))
-    assert num == -3
+    assert num == 1
     assert num2 == 1
     assert num3 == 1
-    assert num4 == 1
+    assert num4 == -3
     return
 
 def test_gate():

@@ -305,7 +305,7 @@ void div_scalar_tensor_short(unsigned int* size, short* src, short* value, short
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-tmp[block_index] = src[index];
+        tmp[block_index] = src[index];
         tmpval = value[0];
         tmp[block_index] = src[index] / tmpval;
     }
@@ -320,7 +320,7 @@ void transpose_tensor_short(unsigned int* size, short* src, short* result) {
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
         result[index] = src[size[0] - index - 1];
-//printf("Printing from thread %d with value %d\n", index, result[index]);
+        //printf("Printing from thread %d with value %d\n", index, result[index]);
     }
     __syncthreads();
     //result[index] = tmp[block_index];
@@ -407,8 +407,8 @@ void gate_tensor_short(unsigned int* size, short* src, short* bools, short* resu
         if (bools[index] == 0) {
             tmp[block_index] = 0;
         } else {
-    tmp[block_index] = src[index];
-}
+            tmp[block_index] = src[index];
+        }
     }
     __syncthreads();
     result[index] = tmp[block_index];
