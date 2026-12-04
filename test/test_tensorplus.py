@@ -415,27 +415,27 @@ def test_vector_mul():
     other = tp.create(tensor_domains, tensor_type)
     vectors = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
-    tp.set(tensor, 0, 0)
-    tp.set(tensor, 1, 1)
-    tp.set(tensor, 2, 2)
-    tp.set(tensor, 3, 3)
-    tp.set(other, 0, 4)
-    tp.set(other, 1, 5)
-    tp.set(other, 2, 6)
-    tp.set(other, 3, 7)
-    tp.set(vectors, 0, 1)
-    tp.set(vectors, 1, 2)
-    tp.set(vectors, 2, 3)
-    tp.set(vectors, 3, 4)
+    tp.set(tensor, (0,), 0)
+    tp.set(tensor, (1,), 1)
+    tp.set(tensor, (2,), 2)
+    tp.set(tensor, (3,), 3)
+    tp.set(other, (0,), 4)
+    tp.set(other, (1,), 5)
+    tp.set(other, (2,), 6)
+    tp.set(other, (3,), 7)
+    tp.set(vectors, (0,), 1)
+    tp.set(vectors, (1,), 2)
+    tp.set(vectors, (2,), 3)
+    tp.set(vectors, (3,), 4)
     num = -1
     num2 = -1
     num3 = -1
     num4 = -1
     tp.vector_mul(tensor, other, vectors, result)
-    num = tp.get(result, 0)
-    num2 = tp.get(result, 1)
-    num3 = tp.get(result, 2)
-    num4 = tp.get(result, 3)
+    num = tp.get(result, (0,))
+    num2 = tp.get(result, (1,))
+    num3 = tp.get(result, (2,))
+    num4 = tp.get(result, (3,))
     assert num == 0
     assert num2 == 6
     assert num3 == 14
