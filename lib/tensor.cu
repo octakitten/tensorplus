@@ -123,6 +123,15 @@ bool is_type_long(unsigned int* type) {
     }
 }
 
+int get_device_dim(unsigned int size) {
+    return ((size + THREADS_PER_BLOCK - 1) / THREADS_PER_BLOCK);
+}
+
+int get_device_dim_remainder(unsigned int size) {
+    return (size - THREADS_PER_BLOCK*(size/THREADS_PER_BLOCK));
+}
+
+
 /** extern "C" **/ Tensor* create_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type) {
     static Tensor tensor;
     tensor.dims = (unsigned int*) malloc(sizeof(unsigned int));
