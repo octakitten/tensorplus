@@ -23,8 +23,7 @@ def main():
     print(num2)
     print(num3)
     print(num4)
-
-return
+    return
 
 if __name__ == "__main__":
     main()
