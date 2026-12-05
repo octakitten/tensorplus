@@ -24,9 +24,9 @@ TARGETWIN = tps.dll
 
 RM= rm -f
 CP= cp -f
-CMD= bash
+MV= mv
+CMD= sh
 BUILDSCRIPT= build.sh
-.PHONY: clean
 TARGETDIR = bin/
 SOURCEDIR = lib/
 BUILDDIR = build/
@@ -34,6 +34,9 @@ OBJDIR = objects/
 MAKEDIRS = mkdir -p 
 INSTALLDIR = src/tensorplus/
 INSTALL = tps.so
+PYINSTALL = uv build --wheel
+
+.PHONY: clean all install
 
 all: $(TARGET) #$(TARGETDIR)$(TARGETMAC) $(TARGETDIR)$(TARGETWIN)
 
@@ -56,7 +59,8 @@ clean:
 	$(RM) $(TARGET) $(OBJECTS) $(CUOBJS)
 
 install:
-	#$(CP) $(TARGET) $(INSTALLDIR)$(INSTALL)
+	$(RM) $(INSTALLDIR)$(INSTALL)
+	$(MV) $(TARGET) $(INSTALLDIR)$(INSTALL)
 	#$(CP) $(TARGETDIR)$(TARGETMAC) $(INSTALLDIR)$(TARGETMAC)
 	#$(CP) $(TARGETDIR)$(TARGETWIN) $(INSTALLDIR)$(TARGETWIN)
-	#$(CMD) $(BUILDSCRIPT)
+	$(PYINSTALL)
