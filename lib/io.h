@@ -24,7 +24,7 @@ typedef struct {
 } tpss_file_path;
 
 typedef struct {
-    tpss_file_path paths;
+    tpss_file_path* paths;
     unsigned int num_files;
 } tpss_file_list;
 
@@ -129,26 +129,26 @@ Tensor* read_tensor_from_tpss(char* filepath) {
     tensor->domains = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->size = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->type = (unsigned int*) malloc(sizeof(unsigned int));
-    fread(filepath, sizeof((unsigned int), 1, tensor->dims);
-    fread(filepath, sizeof((unsigned int), 1, tensor->domains);
-    fread(filepath, sizeof((unsigned int), 1, tensor->size);
-    fread(filepath, sizeof((unsigned int), 1, tensor->type);
+    fread(filepath, sizeof(unsigned int), 1, tensor->dims);
+    fread(filepath, sizeof(unsigned int), 1, tensor->domains);
+    fread(filepath, sizeof(unsigned int), 1, tensor->size);
+    fread(filepath, sizeof(unsigned int), 1, tensor->type);
 
     if (tensor->type[0] == 1) {
-        tensor->data_short = (short*) malloc(sizeof(short * tensor->size[0]));
-        fread(tensor-data_short, sizeof(short * tensor->size[0]), size[0], filepath);
+        tensor->data_short = (short*) malloc(sizeof(short) * tensor->size[0]);
+        fread(tensor-data_short, sizeof(short * tensor->size[0]), tensor->size[0], tpss_file);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
-        tensor->data_int = (int*) malloc(sizeof(int* tensor->size[0]));
-        fread(tensor-data_int, sizeof(int* tensor->size[0]), size[0], filepath);
+        tensor->data_int = (int*) malloc(sizeof(int) * tensor->size[0]);
+        fread(tensor-data_int, sizeof(int* tensor->size[0]), tensor->size[0], tpss_file);
     } else if (tensor->type[0] == 3) {
-        tensor->data_float = (float*) malloc(sizeof(float* tensor->size[0]));
-        fread(tensor-data_float, sizeof(float* tensor->size[0]), size[0], filepath);
+        tensor->data_float = (float*) malloc(sizeof(float)* tensor->size[0]);
+        fread(tensor-data_float, sizeof(float* tensor->size[0]), tensor->size[0], tpss_file);
     } else if (tensor->type[0] == 4) {
-        tensor->data_double= (double*) malloc(sizeof(double* tensor->size[0]));
-        fread(tensor-data_double, sizeof(double* tensor->size[0]), size[0], filepath);
+        tensor->data_double= (double*) malloc(sizeof(double)* tensor->size[0]);
+        fread(tensor-data_double, sizeof(double* tensor->size[0]), tensor->size[0], tpss_file);
     } else if (tensor->type[0] == 5) {
-        tensor->data_long = (long*) malloc(sizeof(long* tensor->size[0]));
-        fread(tensor-data_long, sizeof(long* tensor->size[0]), size[0], filepath);
+        tensor->data_long = (long*) malloc(sizeof(long)* tensor->size[0]);
+        fread(tensor-data_long, sizeof(long* tensor->size[0]), tensor->size[0], tpss_file);
     } else {
         //error here
     }
@@ -158,7 +158,7 @@ Tensor* read_tensor_from_tpss(char* filepath) {
 tpss_file_list list_tpss_files_in_dir(char* directory) {
     tpss_file_list list;
     list.num_files = 0;
-    list.paths->path = directory;
+    list->paths.path = directory;
     DIR* dir;
     struct dirent *ent;
     regex_t regex;
@@ -166,9 +166,10 @@ tpss_file_list list_tpss_files_in_dir(char* directory) {
     if (dir = opendir(directory != NULL )) {
         while ((ent = readdir(dir) != NULL)) {
             if (regexec(&regex, ent->d_name, 0, NULL, 0) == 1) {
-                list.paths[list.num_files]->path = (char*) malloc(sizeof(ent->d_name));
-                list.paths[list.num_files]->size = (unsigned int) (sizeof(end->d_name) / sizeof(char))
-                list.paths[list.num_files]->path[0] = ent->d_name;
+                list->paths[list.num_files]->path = (char*) malloc(sizeof(ent->d_name));
+                list->paths[list.num_files].size = (unsigned int) (sizeof(end->d_name) / sizeof(char));
+                memcpy(list->paths[list.num_files]->path, ent->d_name, list->paths[list.num_files].size);
+                //list->paths[list.num_files]->path[0] = ent->d_name;
                 list.num_files += 1;
             }
         }
