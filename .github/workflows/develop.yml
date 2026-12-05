@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v6
       - run: nvidia-smi
       - run: git config --global --add safe.directory /__w/tensorplus/tensorplus
-      - run: make
+      - run: sh build.sh
       - run: zip tensorplus.zip dist/*.whl dist/*.so
       - run: gh release delete development -y --cleanup-tag
       - run: gh release create development --prerelease --title "Development Build" --notes "Usually broken." tensorplus.zip
