@@ -1200,8 +1200,8 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	    set_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, device_index, device_value);
 	}
 	cudaDeviceSynchronize();
-	cudaFree(device_index);
-	cudaFree(device_value);
+	//cudaFree(device_index);
+	//cudaFree(device_value);
     } else if (tensor->type[0] == 2 || tensor->type[0]) {
 	int* device_value;
 	cudaMalloc((void**) &device_value, sizeof(int));
