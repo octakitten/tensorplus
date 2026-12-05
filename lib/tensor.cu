@@ -1191,8 +1191,12 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	printf("Error: %s\n", cudaGetErrorString(err));
 	err = cudaMemcpy(device_value, value->nshort, sizeof(short), cudaMemcpyHostToDevice);
 	printf("Error: %s\n", cudaGetErrorString(err));
-	if (index[0] < size) {
-	  set_tensor_short<<<1, 2>>>(tensor->size, tensor->data_short, device_index, device_value);
+	if (size < THREADS_PER_BLOCK) {
+	    set_tensor_short<<<1, size>>>(tensor->size, tensor->data_short, device_index, device_value);
+	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
+	    set_tensor_short<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, device_index, device_value);
+	} else {
+	    set_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, device_index, device_value);
 	}
 	cudaDeviceSynchronize();
 	cudaFree(device_index);
@@ -1201,8 +1205,12 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	int* device_value;
 	cudaMalloc((void**) &device_value, sizeof(int));
 	cudaMemcpy(device_value, value->nint, sizeof(int), cudaMemcpyHostToDevice);
-	if (index[0] < size) {
-	  set_tensor_int<<<1, 2>>>(tensor->size, tensor->data_int, device_index, device_value);
+	if (size < THREADS_PER_BLOCK) {
+	    set_tensor_int<<<1, size>>>(tensor->size, tensor->data_int, device_index, device_value);
+	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
+	    set_tensor_int<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, tensor->data_int, device_index, device_value);
+	} else {
+	    set_tensor_int<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_int, device_index, device_value);
 	}
 	cudaDeviceSynchronize();
 	cudaFree(device_index);
@@ -1211,8 +1219,12 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	float* device_value;
 	cudaMalloc((void**) &device_value, sizeof(float));
 	cudaMemcpy(device_value, value->nfloat, sizeof(float), cudaMemcpyHostToDevice);
-	if (index[0] < size) {
-	  set_tensor_float<<<1, 2>>>(tensor->size, tensor->data_float, device_index, device_value);
+	if (size < THREADS_PER_BLOCK) {
+	    set_tensor_float<<<1, size>>>(tensor->size, tensor->data_float, device_index, device_value);
+	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
+	    set_tensor_float<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, tensor->data_float, device_index, device_value);
+	} else {
+	    set_tensor_float<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_float, device_index, device_value);
 	}
 	cudaDeviceSynchronize();
 	cudaFree(device_index);
@@ -1221,8 +1233,12 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	double* device_value;
 	cudaMalloc((void**) &device_value, sizeof(double));
 	cudaMemcpy(device_value, value->ndouble, sizeof(double), cudaMemcpyHostToDevice);
-	if (index[0] < size) {
-	  set_tensor_double<<<1, 2>>>(tensor->size, tensor->data_double, device_index, device_value);
+	if (size < THREADS_PER_BLOCK) {
+	    set_tensor_double<<<1, size>>>(tensor->size, tensor->data_double, device_index, device_value);
+	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
+	    set_tensor_double<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, tensor->data_double, device_index, device_value);
+	} else {
+	    set_tensor_double<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_double, device_index, device_value);
 	}
 	cudaDeviceSynchronize();
 	cudaFree(device_index);
@@ -1231,8 +1247,12 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	long* device_value;
 	cudaMalloc((void**) &device_value, sizeof(long));
 	cudaMemcpy(device_value, value->nlong, sizeof(long), cudaMemcpyHostToDevice);
-	if (index[0] < size) {
-	  set_tensor_long<<<1, 2>>>(tensor->size, tensor->data_long, device_index, device_value);
+	if (size < THREADS_PER_BLOCK) {
+	    set_tensor_long<<<1, size>>>(tensor->size, tensor->data_long, device_index, device_value);
+	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
+	    set_tensor_long<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, tensor->data_long, device_index, device_value);
+	} else {
+	    set_tensor_long<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_long, device_index, device_value);
 	}
 	cudaDeviceSynchronize();
 	cudaFree(device_index);
