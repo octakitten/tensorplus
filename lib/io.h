@@ -129,10 +129,10 @@ Tensor* read_tensor_from_tpss(char* filepath) {
     tensor->domains = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->size = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->type = (unsigned int*) malloc(sizeof(unsigned int));
-    fread(filepath, sizeof(unsigned int), 1, tensor->dims);
-    fread(filepath, sizeof(unsigned int), 1, tensor->domains);
-    fread(filepath, sizeof(unsigned int), 1, tensor->size);
-    fread(filepath, sizeof(unsigned int), 1, tensor->type);
+    fread(tensor->dims, sizeof(unsigned int), 1, tpss_file);
+    fread(tensor->domains, sizeof(unsigned int), 1, tpss_file);
+    fread(tensor->size, sizeof(unsigned int), 1, tpss_file);
+    fread(tensor->type, sizeof(unsigned int), 1, tpss_file);
 
     if (tensor->type[0] == 1) {
         tensor->data_short = (short*) malloc(sizeof(short) * tensor->size[0]);
