@@ -6,6 +6,8 @@ def main():
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
+    tp.zeros(tensor)
+    tp.zeros(result)
     tp.set(tensor, (0,), 0)
     tp.set(tensor, (1,), 1)
     tp.set(tensor, (2,), 2)
