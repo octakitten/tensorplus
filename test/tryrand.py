@@ -1,4 +1,4 @@
-from tensorplus import _tps as tp
+import tensorplus as tp
 
 def main():
     tensor_dims = 1
