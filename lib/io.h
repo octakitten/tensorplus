@@ -7,10 +7,12 @@
 //bring things in off of disk into memory
 
 //whatever includes i need i'm not sure yet
+#pragma once
 #include <dirent.h>
 #include <stdio.h>
 #include <string.h>
 #include <regex.h>
+#include "tensor.h"
 
 //.tpss is going to be the filename i'll save these as
 //it'll include some number of values in a batch per file
@@ -18,32 +20,150 @@
 
 typedef struct {
     char* path;
-    char** files;
+    unsigned int size;
+} tpss_file_path;
+
+typedef struct {
+    tpss_file_path paths;
     unsigned int num_files;
 } tpss_file_list;
 
-int save_tensor_to_tpss(unsigned int* size, short* data, char* filepath) {
-    
+int save_tensor_to_tpss_short(unsigned int* dims, unsigned int* domains, unsigned int* size, short* data, char* filepath) {
+
+    FILE *tpss_file = fopen(filepath, "wb");
+    if (tpss_file == NULL) {
+        //error
+        return -1;
+    }
+    fwrite(dims, sizeof(unsigned int), 1, tpss_file);
+    fwrite(domains, sizeof(unsigned int), 1, tpss_file);
+    fwrite(size, sizeof(unsigned int), 1, tpss_file);
+    fwrite(1, sizeof(unsigned int), 1, tpss_file);
+    fwrite(data, sizeof(short), size[0], tpss_file);
+
+    fclose(tpss_file);
+    return 0;
+}
+
+int save_tensor_to_tpss_int(unsigned int* dims, unsigned int* domains, unsigned int* size, int* data, char* filepath) {
+
+    FILE *tpss_file = fopen(filepath, "wb");
+    if (tpss_file == NULL) {
+        //error
+        return -1;
+    }
+    fwrite(dims, sizeof(unsigned int), 1, tpss_file);
+    fwrite(domains, sizeof(unsigned int), 1, tpss_file);
+    fwrite(size, sizeof(unsigned int), 1, tpss_file);
+    fwrite(2, sizeof(unsigned int), 1, tpss_file);
+    fwrite(data, sizeof(int), size[0], tpss_file);
+
+    fclose(tpss_file);
+    return 0;
+}
+
+int save_tensor_to_tpss_float(unsigned int* dims, unsigned int* domains, unsigned int* size, float* data, char* filepath) {
+
+    FILE *tpss_file = fopen(filepath, "wb");
+    if (tpss_file == NULL) {
+        //error
+        return -1;
+    }
+    fwrite(dims, sizeof(unsigned int), 1, tpss_file);
+    fwrite(domains, sizeof(unsigned int), 1, tpss_file);
+    fwrite(size, sizeof(unsigned int), 1, tpss_file);
+    fwrite(3, sizeof(unsigned int), 1, tpss_file);
+    fwrite(data, sizeof(float), size[0], tpss_file);
+
+    fclose(tpss_file);
+    return 0;
+}
+
+int save_tensor_to_tpss_double(unsigned int* dims, unsigned int* domains, unsigned int* size, double* data, char* filepath) {
+
+    FILE *tpss_file = fopen(filepath, "wb");
+    if (tpss_file == NULL) {
+        //error
+        return -1;
+    }
+    fwrite(dims, sizeof(unsigned int), 1, tpss_file);
+    fwrite(domains, sizeof(unsigned int), 1, tpss_file);
+    fwrite(size, sizeof(unsigned int), 1, tpss_file);
+    fwrite(4, sizeof(unsigned int), 1, tpss_file);
+    fwrite(data, sizeof(double), size[0], tpss_file);
+
+    fclose(tpss_file);
+    return 0;
+}
+
+int save_tensor_to_tpss_long(unsigned int* dims, unsigned int* domains, unsigned int* size, long* data, char* filepath) {
+
+    FILE *tpss_file = fopen(filepath, "wb");
+    if (tpss_file == NULL) {
+        //error
+        return -1;
+    }
+    fwrite(dims, sizeof(unsigned int), 1, tpss_file);
+    fwrite(domains, sizeof(unsigned int), 1, tpss_file);
+    fwrite(size, sizeof(unsigned int), 1, tpss_file);
+    fwrite(5, sizeof(unsigned int), 1, tpss_file);
+    fwrite(data, sizeof(long), size[0], tpss_file);
+
+    fclose(tpss_file);
+    return 0;
 }
 
 Tensor* read_tensor_from_tpss(char* filepath) {
 
+    FILE* tpss_file = fopen(filepath, "rb");
+    if (tpss_file == NULL) {
+        //error out
+    }
+    Tensor* tensor = (Tensor*) malloc(sizeof(Tensor));
+    tensor->dims = (unsigned int*) malloc(sizeof(unsigned int));
+    tensor->domains = (unsigned int*) malloc(sizeof(unsigned int));
+    tensor->size = (unsigned int*) malloc(sizeof(unsigned int));
+    tensor->type = (unsigned int*) malloc(sizeof(unsigned int));
+    fread(filepath, sizeof(unsigned int), 1, tensor->dims);
+    fread(filepath, sizeof(unsigned int), 1, tensor->domains);
+    fread(filepath, sizeof(unsigned int), 1, tensor->size);
+    fread(filepath, sizeof(unsigned int), 1, tensor->type);
+
+    if (tensor->type[0] == 1) {
+        tensor->data_short = (short*) malloc(sizeof(short * tensor->size[0]));
+        fread(filepath, sizeof(short * tensor->size[0]), size[0], tensor-data_short);
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+        tensor->data_int = (int*) malloc(sizeof(int* tensor->size[0]));
+        fread(filepath, sizeof(int* tensor->size[0]), size[0], tensor-data_int);
+    } else if (tensor->type[0] == 3) {
+        tensor->data_float = (float*) malloc(sizeof(float* tensor->size[0]));
+        fread(filepath, sizeof(float* tensor->size[0]), size[0], tensor-data_float);
+    } else if (tensor->type[0] == 4) {
+        tensor->data_doubl e= (double*) malloc(sizeof(double* tensor->size[0]));
+        fread(filepath, sizeof(double* tensor->size[0]), size[0], tensor-data_double);
+    } else if (tensor->type[0] == 5) {
+        tensor->data_long = (long*) malloc(sizeof(long* tensor->size[0]));
+        fread(filepath, sizeof(long* tensor->size[0]), size[0], tensor-data_long);
+    } else {
+        //error here
+    }
+    return tensor;
 }
 
 tpss_file_list list_tpss_files_in_dir(char* directory) {
     tpss_file_list list;
     list.num_files = 0;
-    list->path = directory;
+    list.paths->path = directory;
     DIR* dir;
     struct dirent *ent;
     regex_t regex;
     int err = regcomp(&regex, ".tpss", 0);
-
     if ((dir = opendir(directory != NULL ) {
         while ((ent = readdir(dir) != NULL) {
             if (regexec(&regex, ent->d_name, 0, NULL, 0) == 1) {
-                list->files[list.num_files] = (char*) malloc(sizeof(ent->d_name));
-                list->files[list.num_files][0] = ent->d_name;
+                list.paths[list.num_files]->path = (char*) malloc(sizeof(ent->d_name));
+                list.paths[list.num_files]->size = (unsigned int) (sizeof(end->d_name) / sizeof(char))
+                list.paths[list.num_files]->path[0] = ent->d_name;
                 list.num_files += 1;
             }
         }

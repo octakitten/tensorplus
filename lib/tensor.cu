@@ -19,6 +19,7 @@
 #include "tensor_double.h"
 #include "tensor_long.h"
 #include "rand.h"
+#include "io.h"
 //#endif
 #ifdef __DEBUG__
 #endif
@@ -458,6 +459,26 @@ bool check_if_cuda_tensor(Tensor* tensor) {
     tensor = NULL;
 }
 
+void save_tensor_wrapper(Tensor* tensor, char* filepath) {
+    if (tensor->type[0] == 1) {
+	save_tensor_to_tpss_short(tensor->dims, tensor->domains, tensor->size, tensor->data_short, filepath);
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+	save_tensor_to_tpss_int(tensor->dims, tensor->domains, tensor->size, tensor->data_int, filepath);
+    } else if (tensor->type[0] == 3) {
+	save_tensor_to_tpss_float(tensor->dims, tensor->domains, tensor->size, tensor->data_float, filepath);
+    } else if (tensor->type[0] == 4) {
+	save_tensor_to_tpss_double(tensor->dims, tensor->domains, tensor->size, tensor->data_double, filepath);
+    } else if (tensor->type[0] == 5) {
+	save_tensor_to_tpss_long(tensor->dims, tensor->domains, tensor->size, tensor->data_long, filepath);
+    } else {
+	//error
+    }
+}
+
+Tensor* load_tensor_wrapper(char* filepath) {
+    return read_tensor_from_tpss(filepath);
+}
+    
 /**
 void init_cpu_tensor(Tensor* tensor, unsigned int size) {
 

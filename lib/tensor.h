@@ -104,3 +104,5 @@ void copy_tensor(Tensor* tensor, Tensor* result);
 void clone_tensor(Tensor* tensor, Tensor* result);
 void negate_tensor_wrapper(Tensor* tensor, Tensor* result);
 void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_number* upper_bound, Tensor* result);
+void save_tensor_wrapper(Tensor* tensor, char* filepath);
+Tensor* load_tensor_wrapper(char* filepath);
