@@ -219,9 +219,11 @@ static PyObject * set(PyObject * self, PyObject * args) {
     unsigned int index = 0;
     for (int i = 0; i < dims; i++) {
         domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
+        printf("domains right now is: %d\n", domains[i]);
         size *= domains[i];
         //index += size;
     }
+    printf("index its going to iiiis... %d\n", size);
     index = size;
     if (tensor == NULL) return NULL;
     Tps_number* nset = (Tps_number*) malloc(sizeof(Tps_number));
