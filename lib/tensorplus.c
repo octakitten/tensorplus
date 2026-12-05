@@ -230,6 +230,8 @@ static PyObject * set(PyObject * self, PyObject * args) {
     if (tensor->type[0] == 1) {
         nset->nshort = (short*) malloc(sizeof(short));
         nset->nshort[0] = (short) PyLong_AsInt(value_obj);
+        printf("checking set for any py errors\n");
+        PyErr_Print()
         set_tensor_wrapper(tensor, &index, nset);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         nset->nint = (int*) malloc(sizeof(int));
