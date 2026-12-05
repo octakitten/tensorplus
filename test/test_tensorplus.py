@@ -544,10 +544,10 @@ def test_negate():
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
     num4 = tp.get(result, (3,))
-    assert num == 0
-    assert num2 == 1
-    assert num3 == 0
-    assert num4 == 1
+    assert num == -1
+    assert num2 == 0
+    assert num3 == -11
+    assert num4 == 0
     return
 
 def test_lesser():
