@@ -111,7 +111,10 @@ void vector_gate_tensor_short(unsigned int* size, short* src, short* booleans, s
 
 __global__
 void set_tensor_short(unsigned int* size, short* src, unsigned int* index, short* value) {
-    if (index[0] < size[0]) {
+    extern __shared__ short tmp_result[];
+    unsigned int dindex = threadIdx.x + blockIdx.x * blockDim.x;
+    unsigned int block_index = threadIdx.x;
+    if (dindex[0] == index[0]) {
         src[index[0]] = value[0];
     }
     __syncthreads();
