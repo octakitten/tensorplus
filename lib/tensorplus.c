@@ -1,14 +1,35 @@
 #define PY_SSIZE_T_CLEAN
 #include "python3.14/Python.h"
+#include <expat.h>
+#include "python3.14/pyexpat.h"
 #include "includes.h"
 
 static PyObject * create(PyObject * self, PyObject * args) {
-    unsigned int size;
-    if (!PyArg_ParseTuple(args, "I", &size)) {
+    unsigned int type;
+    PyObject * tuple_obj;
+    if (!PyArg_ParseTuple(args, "OI", &tuple_obj, &type)) {
         return NULL;
     }
-    Tensor* tensor = create_device_tensor(size);
+    PyTypeObject* objtype = Py_TYPE(tuple_obj);
+    //PyObject_Dump(objtype);
+    //PyErr_Print();
+    Py_ssize_t dims = PyObject_Length(tuple_obj);
+    PyObject * tempdims = PyLong_FromSsize_t(dims);
+    unsigned int ndims = PyLong_AsUnsignedLong(tempdims);
+    unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * ndims);
+    tempdims = PyLong_FromUnsignedLong(ndims - 1);
+    dims = PyLong_AsSsize_t(tempdims);
+    for (int i = 0; i < ndims; i++) {
+        //printf("i bet this is going haywire for...%d\n", i);
+        PyObject* tmpobj = PyTuple_GetItem(tuple_obj, dims);
+        domains[i] = PyLong_AsUnsignedLong(tmpobj);
+    }
+    //printf("made it past setting domains\n");
+    PyErr_Print();
+    Tensor* tensor = create_device_tensor(&ndims, domains, &type);
     if (tensor == NULL) return NULL;
+    PyErr_Print();
+    //printf("well we made it this far...\n");
     return PyCapsule_New(tensor, "Tensor", NULL);
 }
 
@@ -63,11 +84,19 @@ static PyObject * clone_t(PyObject * self, PyObject * args) {
 }
 
 static PyObject * create_ct(PyObject * self, PyObject * args) {
-    unsigned int size;
-    if (!PyArg_ParseTuple(args, "I", &size)) {
+    unsigned int type;
+    PyObject * tuple_obj;
+    if (!PyArg_ParseTuple(args, "OI", &tuple_obj, &type)) {
         return NULL;
     }
-    Tensor* tensor = create_tensor(size);
+    Py_ssize_t dims = PyTuple_Size(tuple_obj);
+    PyObject * tempdims = PyLong_FromSsize_t(dims);
+    unsigned int ndims = PyLong_AsUnsignedLong(tempdims);
+    unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * dims);
+    for (int i = 0; i < dims; i++) {
+        domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
+    }
+    Tensor* tensor = create_device_tensor(&ndims, domains, &type);
     if (tensor == NULL) return NULL;
     return PyCapsule_New(tensor, "Tensor", NULL);
 }
@@ -112,46 +141,174 @@ static PyObject * printtn(PyObject * self, PyObject * args) {
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
     if (tensor == NULL) return NULL;
+    //printf("testing print func\n");
     print_tensor_wrapper(tensor);
     return Py_BuildValue("");
 }
 
 static PyObject * fill(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
-    short* value = (short*) malloc(sizeof(short));
-    if (!PyArg_ParseTuple(args, "Oh", &tensor_obj, value)) {
+    PyObject * inval;
+    if (!PyArg_ParseTuple(args, "OO", &tensor_obj, &inval)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
+    Tps_number* fill_input = (Tps_number*) malloc(sizeof(Tps_number));
+    fill_input->type = (unsigned int*) malloc(sizeof(unsigned int));
+    fill_input->type[0] = tensor->type[0];
     if (tensor == NULL) return NULL;
-    fill_tensor_wrapper(tensor, value);
+    if (tensor->type[0] == 1) {
+        fill_input->nshort = (short*) malloc(sizeof(short));
+        fill_input->nshort[0] = (short)PyLong_AsInt(inval);
+        PyErr_Print();
+        //printf("fill error right here\n");
+        fill_tensor_wrapper(tensor, fill_input);
+        free(fill_input->nshort);
+        free(fill_input->type);
+        free(fill_input);
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+        fill_input->nint = (int*) malloc(sizeof(int));
+        fill_input->nint[0] = PyLong_AsInt(inval);
+        fill_tensor_wrapper(tensor, fill_input);
+        free(fill_input->nint);
+        free(fill_input->type);
+        free(fill_input);
+    } else if (tensor->type[0] == 3) {
+        fill_input->nfloat = (float*) malloc(sizeof(float));
+        fill_input->nfloat[0] = (float) PyFloat_AsDouble(inval);
+        fill_tensor_wrapper(tensor, fill_input);
+        free(fill_input->nfloat);
+        free(fill_input->type);
+        free(fill_input);
+    } else if (tensor->type[0] == 4) {
+        fill_input->ndouble = (double*) malloc(sizeof(double));
+        fill_input->ndouble[0] = PyFloat_AsDouble(inval);
+        fill_tensor_wrapper(tensor, fill_input);
+        free(fill_input->ndouble);
+        free(fill_input->type);
+        free(fill_input);
+    } else if (tensor->type[0] == 5) {
+        fill_input->nlong = (long*) malloc(sizeof(long));
+        fill_input->nlong[0] = PyLong_AsLong(inval);
+        fill_tensor_wrapper(tensor, fill_input);
+        free(fill_input->nlong);
+        free(fill_input->type);
+        free(fill_input);
+    } else {
+        //abort
+    }
     return Py_BuildValue("");
 }
 
 static PyObject * set(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
-    unsigned int* index = (unsigned int*) malloc(sizeof(unsigned int));
-    short* value = (short*) malloc(sizeof(short));
-    if (!PyArg_ParseTuple(args, "OIh", &tensor_obj, index, value)) {
+    PyObject* tuple_obj;
+    PyObject* value_obj;
+    if (!PyArg_ParseTuple(args, "OOO", &tensor_obj, &tuple_obj, &value_obj)) {
         return NULL;
     }
+
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
+    Py_ssize_t dims = PyObject_Length(tuple_obj);
+    PyObject * tempdims = PyLong_FromSsize_t(dims);
+    unsigned int ndims = PyLong_AsUnsignedLong(tempdims);
+    tempdims = PyLong_FromUnsignedLong(ndims - 1);
+    dims = PyLong_AsSsize_t(tempdims);
+    unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * ndims);
+    unsigned int size = 1;
+    unsigned int index = 0;
+    for (int i = 0; i < ndims; i++) {
+        domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
+        //printf("domains right now is: %d\n", domains[i]);
+        size *= domains[i];
+        //index += size;
+    }
+    //printf("index its going to iiiis... %d\n", size);
+    index = size;
     if (tensor == NULL) return NULL;
-    set_tensor_wrapper(tensor, index, value);
+    Tps_number* nset = (Tps_number*) malloc(sizeof(Tps_number));
+    nset->type = (unsigned int*) malloc(sizeof(unsigned int));
+    nset->type[0] = tensor->type[0];
+    if (tensor->type[0] == 1) {
+        nset->nshort = (short*) malloc(sizeof(short));
+        nset->nshort[0] = (short) PyLong_AsInt(value_obj);
+        //printf("checking set for any py errors\n");
+        //printf("set should be setting... %d\n", nset->nshort[0]);
+        PyErr_Print();
+        set_tensor_wrapper(tensor, &index, nset);
+        //printf("printing after a set operation...\n");
+        print_tensor_wrapper(tensor);
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+        nset->nint = (int*) malloc(sizeof(int));
+        nset->nint[0] = PyLong_AsInt(value_obj);
+        set_tensor_wrapper(tensor, &index, nset);
+    } else if (tensor->type[0] == 3) {
+        nset->nfloat = (float*) malloc(sizeof(float));
+        nset->nfloat[0] = (float) PyFloat_AsDouble(value_obj);
+        set_tensor_wrapper(tensor, &index, nset);
+    } else if (tensor->type[0] == 4) {
+        nset->ndouble = (double*) malloc(sizeof(double));
+        nset->ndouble[0] = PyFloat_AsDouble(value_obj);
+        set_tensor_wrapper(tensor, &index, nset);
+    } else if (tensor->type[0] == 5) {
+        nset->nlong = (long*) malloc(sizeof(long));
+        nset->nlong[0] = PyLong_AsLong(value_obj);
+        set_tensor_wrapper(tensor, &index, nset);
+    } else {
+        //error handling maybe
+    }
     return Py_BuildValue("");
 }
 
 static PyObject * get(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
-    unsigned int* index = (unsigned int*) malloc(sizeof(unsigned int));
-    short* value = (short*) malloc(sizeof(short));
-    if (!PyArg_ParseTuple(args, "OI", &tensor_obj, index)) {
+    PyObject* tuple_obj;
+    Tps_number* value = (Tps_number*) malloc(sizeof(Tps_number));
+    if (!PyArg_ParseTuple(args, "OO", &tensor_obj, &tuple_obj)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
+
+    Py_ssize_t dims = PyObject_Length(tuple_obj);
+    PyObject * tempdims = PyLong_FromSsize_t(dims);
+    unsigned int ndims = PyLong_AsUnsignedLong(tempdims);
+    tempdims = PyLong_FromUnsignedLong(ndims - 1);
+    dims = PyLong_AsSsize_t(tempdims);
+    unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * dims);
+    unsigned int size = 1;
+    unsigned int index = 0;
+    for (int i = 0; i < ndims; i++) {
+        domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
+        size *= domains[i];
+        //index += size;
+    }
+    index = size;
     if (tensor == NULL) return NULL;
-    get_tensor_value_wrapper(tensor, index, value);
-    return PyLong_FromLong(value[0]);
+    value->type = (unsigned int*) malloc(sizeof(unsigned int));
+    value->type[0] = tensor->type[0];
+    if (tensor->type[0] == 1) {
+        value->nshort = (short*) malloc(sizeof(short));
+        get_tensor_value_wrapper(tensor, &index, value);
+        return PyLong_FromInt32((int)value->nshort[0]);
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+        value->nint = (int*) malloc(sizeof(int));
+        get_tensor_value_wrapper(tensor, &index, value);
+        return PyLong_FromInt32(value->nint[0]);
+    } else if (tensor->type[0] == 3) {
+        value->nfloat = (float*) malloc(sizeof(float));
+        get_tensor_value_wrapper(tensor, &index, value);
+        return PyFloat_FromDouble((double)value->nfloat[0]);
+    } else if (tensor->type[0] == 4) {
+        value->ndouble = (double*) malloc(sizeof(double));
+        get_tensor_value_wrapper(tensor, &index, value);
+        return PyFloat_FromDouble(value->ndouble[0]);
+    } else if (tensor->type[0] == 5) {
+        value->nlong = (long*) malloc(sizeof(long));
+        get_tensor_value_wrapper(tensor, &index, value);
+        return PyLong_FromLong(value->nlong[0]);
+    } else {
+        //error handling maybe
+    }
 }
 
 static PyObject * add(PyObject * self, PyObject * args) {
@@ -205,7 +362,7 @@ static PyObject * mul(PyObject * self, PyObject * args) {
     return Py_BuildValue("");
 }
 
-static PyObject * div_tn(PyObject * self, PyObject * args) {
+static PyObject * div(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
     PyObject * other_obj;
     PyObject * result_obj;
@@ -224,60 +381,148 @@ static PyObject * div_tn(PyObject * self, PyObject * args) {
 
 static PyObject * add_scalar(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
-    short* scalar = (short*) malloc(sizeof(short));
+    PyObject * scalar_obj;
     PyObject * result_obj;
-    if (!PyArg_ParseTuple(args, "OhO", &tensor_obj, scalar, &result_obj)) {
+    if (!PyArg_ParseTuple(args, "OOO", &tensor_obj, &scalar_obj, &result_obj)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
     Tensor* result = (Tensor*) PyCapsule_GetPointer(result_obj, "Tensor");
     if (tensor == NULL) return NULL;
     if (result == NULL) return NULL;
+    
+    Tps_number* scalar = (Tps_number*) malloc(sizeof(Tps_number));
+    scalar->type = (unsigned int*) malloc(sizeof(unsigned int));
+    scalar->type[0] = tensor->type[0];
+    if (tensor->type[0] == 1) {
+        scalar->nshort = (short*) malloc(sizeof(short));
+        scalar->nshort[0] = (short) PyLong_AsInt(scalar_obj);
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+        scalar->nint = (int*) malloc(sizeof(int));
+        scalar->nint[0] = (int) PyLong_AsInt(scalar_obj);
+    } else if (tensor->type[0] == 3) {
+        scalar->nfloat = (float*) malloc(sizeof(float));
+        scalar->nfloat[0] = (float) PyFloat_AsDouble(scalar_obj);
+    } else if (tensor->type[0] == 4) {
+        scalar->ndouble = (double*) malloc(sizeof(double));
+        scalar->ndouble[0] = PyFloat_AsDouble(scalar_obj);
+    } else if (tensor->type[0] == 5) {
+        scalar->nlong = (long*) malloc(sizeof(long));
+        scalar->nlong[0] = PyLong_AsLong(scalar_obj);
+    } else {
+        //error handling maybe
+    }
     add_scalar_tensor_wrapper(tensor, scalar, result);
     return Py_BuildValue("");
 }
 
 static PyObject * sub_scalar(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
-    short* scalar = (short*) malloc(sizeof(short));
+    PyObject * scalar_obj;
     PyObject * result_obj;
-    if (!PyArg_ParseTuple(args, "OhO", &tensor_obj, scalar, &result_obj)) {
+    if (!PyArg_ParseTuple(args, "OOO", &tensor_obj, &scalar_obj, &result_obj)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
     Tensor* result = (Tensor*) PyCapsule_GetPointer(result_obj, "Tensor");
     if (tensor == NULL) return NULL;
     if (result == NULL) return NULL;
+    
+    Tps_number* scalar = (Tps_number*) malloc(sizeof(Tps_number));
+    scalar->type = (unsigned int*) malloc(sizeof(unsigned int));
+    scalar->type[0] = tensor->type[0];
+    if (tensor->type[0] == 1) {
+        scalar->nshort = (short*) malloc(sizeof(short));
+        scalar->nshort[0] = (short) PyLong_AsInt(scalar_obj);
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+        scalar->nint = (int*) malloc(sizeof(int));
+        scalar->nint[0] = (int) PyLong_AsInt(scalar_obj);
+    } else if (tensor->type[0] == 3) {
+        scalar->nfloat = (float*) malloc(sizeof(float));
+        scalar->nfloat[0] = (float) PyFloat_AsDouble(scalar_obj);
+    } else if (tensor->type[0] == 4) {
+        scalar->ndouble = (double*) malloc(sizeof(double));
+        scalar->ndouble[0] = PyFloat_AsDouble(scalar_obj);
+    } else if (tensor->type[0] == 5) {
+        scalar->nlong = (long*) malloc(sizeof(long));
+        scalar->nlong[0] = PyLong_AsLong(scalar_obj);
+    } else {
+        //error handling maybe
+    }
     sub_scalar_tensor_wrapper(tensor, scalar, result);
     return Py_BuildValue("");
 }
 
 static PyObject * mul_scalar(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
-    short* scalar = (short*) malloc(sizeof(short));
+    PyObject * scalar_obj;
     PyObject * result_obj;
-    if (!PyArg_ParseTuple(args, "OhO", &tensor_obj, scalar, &result_obj)) {
+    if (!PyArg_ParseTuple(args, "OOO", &tensor_obj, &scalar_obj, &result_obj)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
     Tensor* result = (Tensor*) PyCapsule_GetPointer(result_obj, "Tensor");
     if (tensor == NULL) return NULL;
     if (result == NULL) return NULL;
+    
+    Tps_number* scalar = (Tps_number*) malloc(sizeof(Tps_number));
+    scalar->type = (unsigned int*) malloc(sizeof(unsigned int));
+    scalar->type[0] = tensor->type[0];
+    if (tensor->type[0] == 1) {
+        scalar->nshort = (short*) malloc(sizeof(short));
+        scalar->nshort[0] = (short) PyLong_AsInt(scalar_obj);
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+        scalar->nint = (int*) malloc(sizeof(int));
+        scalar->nint[0] = (int) PyLong_AsInt(scalar_obj);
+    } else if (tensor->type[0] == 3) {
+        scalar->nfloat = (float*) malloc(sizeof(float));
+        scalar->nfloat[0] = (float) PyFloat_AsDouble(scalar_obj);
+    } else if (tensor->type[0] == 4) {
+        scalar->ndouble = (double*) malloc(sizeof(double));
+        scalar->ndouble[0] = PyFloat_AsDouble(scalar_obj);
+    } else if (tensor->type[0] == 5) {
+        scalar->nlong = (long*) malloc(sizeof(long));
+        scalar->nlong[0] = PyLong_AsLong(scalar_obj);
+    } else {
+        //error handling maybe
+    }
     mul_scalar_tensor_wrapper(tensor, scalar, result);
     return Py_BuildValue("");
 }
 
 static PyObject * div_scalar(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
-    short* scalar = (short*) malloc(sizeof(short));
+    PyObject * scalar_obj;
     PyObject * result_obj;
-    if (!PyArg_ParseTuple(args, "OhO", &tensor_obj, scalar, &result_obj)) {
+    if (!PyArg_ParseTuple(args, "OOO", &tensor_obj, &scalar_obj, &result_obj)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
     Tensor* result = (Tensor*) PyCapsule_GetPointer(result_obj, "Tensor");
     if (tensor == NULL) return NULL;
     if (result == NULL) return NULL;
+    
+    Tps_number* scalar = (Tps_number*) malloc(sizeof(Tps_number));
+    scalar->type = (unsigned int*) malloc(sizeof(unsigned int));
+    scalar->type[0] = tensor->type[0];
+    if (tensor->type[0] == 1) {
+        scalar->nshort = (short*) malloc(sizeof(short));
+        scalar->nshort[0] = (short) PyLong_AsInt(scalar_obj);
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+        scalar->nint = (int*) malloc(sizeof(int));
+        scalar->nint[0] = (int) PyLong_AsInt(scalar_obj);
+    } else if (tensor->type[0] == 3) {
+        scalar->nfloat = (float*) malloc(sizeof(float));
+        scalar->nfloat[0] = (float) PyFloat_AsDouble(scalar_obj);
+    } else if (tensor->type[0] == 4) {
+        scalar->ndouble = (double*) malloc(sizeof(double));
+        scalar->ndouble[0] = PyFloat_AsDouble(scalar_obj);
+    } else if (tensor->type[0] == 5) {
+        scalar->nlong = (long*) malloc(sizeof(long));
+        scalar->nlong[0] = PyLong_AsLong(scalar_obj);
+    } else {
+        //error handling maybe
+    }
     div_scalar_tensor_wrapper(tensor, scalar, result);
     return Py_BuildValue("");
 }
@@ -296,6 +541,7 @@ static PyObject * transpose(PyObject * self, PyObject * args) {
     return Py_BuildValue("");
 }
 
+/**
 static PyObject * sum(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
     short* result = (short*) malloc(sizeof(short));
@@ -307,6 +553,7 @@ static PyObject * sum(PyObject * self, PyObject * args) {
     sum_tensor_wrapper(tensor, result);
     return PyLong_FromLong(result[0]);
 }
+**/
 /**
 static PyObject * max(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
@@ -613,29 +860,54 @@ static PyObject * equals(PyObject * self, PyObject * args) {
 }
 
 static PyObject * randomize(PyObject * self, PyObject * args) {
-    //printf("printing from within tensorplus.c line 1\n");
     PyObject * tensor_obj;
-    //printf("printing from within tensorplus.c line 2\n");
     PyObject * result_obj;
-    //printf("printing from within tensorplus.c line 3\n");
-    short* lower_bound = (short*) malloc(sizeof(short));
-    //printf("printing from within tensorplus.c line 4\n");
-    short* upper_bound = (short*) malloc(sizeof(short));
-    //printf("printing from within tensorplus.c line 5\n");
-    if (!PyArg_ParseTuple(args, "OhhO", &tensor_obj, lower_bound, upper_bound, &result_obj)) {
+    PyObject * lower_bound_obj;
+    PyObject * upper_bound_obj;
+    if (!PyArg_ParseTuple(args, "OOOO", &tensor_obj, &lower_bound_obj, &upper_bound_obj, &result_obj)) {
         return NULL;
     }
-    //printf("printing from within tensorplus.c line 6\n");
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
-    //printf("printing from within tensorplus.c line 7\n");
     Tensor* result = (Tensor*) PyCapsule_GetPointer(result_obj, "Tensor");
-    //printf("printing from within tensorplus.c line 8\n");
     if (tensor == NULL) return NULL;
-    //printf("printing from within tensorplus.c line 9\n");
     if (result == NULL) return NULL;
-    //printf("printing from within tensorplus.c line 10\n");
+    Tps_number* lower_bound = (Tps_number*) malloc(sizeof(Tps_number));
+    lower_bound->type = (unsigned int*) malloc(sizeof(unsigned int));
+    lower_bound->type[0] = tensor->type[0];
+    Tps_number* upper_bound = (Tps_number*) malloc(sizeof(Tps_number));
+    upper_bound->type = (unsigned int*) malloc(sizeof(unsigned int));
+    upper_bound->type[0] = tensor->type[0];
+    if (tensor->type[0] == 1) {
+        lower_bound->nshort = (short*) malloc(sizeof(short));
+        lower_bound->nshort[0] = (short) PyLong_AsInt(lower_bound_obj);
+        upper_bound->nshort = (short*) malloc(sizeof(short));
+        upper_bound->nshort[0] = (short) PyLong_AsInt(upper_bound_obj);
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+        lower_bound->nint = (int*) malloc(sizeof(int));
+        lower_bound->nint[0] = (int) PyLong_AsInt(lower_bound_obj);
+        upper_bound->nint = (int*) malloc(sizeof(int));
+        upper_bound->nint[0] = (int) PyLong_AsInt(upper_bound_obj);
+    } else if (tensor->type[0] == 3) {
+        lower_bound->nfloat = (float*) malloc(sizeof(float));
+        lower_bound->nfloat[0] = (float) PyFloat_AsDouble(lower_bound_obj);
+        upper_bound->nfloat = (float*) malloc(sizeof(float));
+        upper_bound->nfloat[0] = (float) PyFloat_AsDouble(upper_bound_obj);
+    } else if (tensor->type[0] == 4) {
+        lower_bound->ndouble = (double*) malloc(sizeof(double));
+        lower_bound->ndouble[0] = PyFloat_AsDouble(lower_bound_obj);
+        upper_bound->ndouble = (double*) malloc(sizeof(double));
+        upper_bound->ndouble[0] = PyFloat_AsDouble(upper_bound_obj);
+    } else if (tensor->type[0] == 5) {
+        lower_bound->nlong = (long*) malloc(sizeof(long));
+        lower_bound->nlong[0] = PyLong_AsLong(lower_bound_obj);
+        upper_bound->nlong = (long*) malloc(sizeof(long));
+        upper_bound->nlong[0] = PyLong_AsLong(upper_bound_obj);
+    } else {
+        //error handling maybe
+    }
+
+    //printf("did we make it past this?\n");
     randomize_tensor_wrapper(tensor, lower_bound, upper_bound, result);
-    //printf("printing from within tensorplus.c line 11\n");
     return Py_BuildValue("");
 }
 
@@ -656,13 +928,13 @@ static PyMethodDef tps_methods[] = {
     {"add", add, METH_VARARGS, "Adds two tensors"},
     {"sub", sub, METH_VARARGS, "Subtracts two tensors"},
     {"mul", mul, METH_VARARGS, "Multiplies two tensors"},
-    {"div", div_tn, METH_VARARGS, "Divides two tensors"},
+    {"div", div, METH_VARARGS, "Divides two tensors"},
     {"add_scalar", add_scalar, METH_VARARGS, "Adds a scalar to a tensor"},
     {"sub_scalar", sub_scalar, METH_VARARGS, "Subtracts a scalar from a tensor"},
     {"mul_scalar", mul_scalar, METH_VARARGS, "Multiplies a tensor by a scalar"},
     {"div_scalar", div_scalar, METH_VARARGS, "Divides a tensor by a scalar"},
     {"transpose", transpose, METH_VARARGS, "Transposes a tensor"},
-    {"sum", sum, METH_VARARGS, "Computes the sum of a tensor"},
+    //{"sum", sum, METH_VARARGS, "Computes the sum of a tensor"},
     //{"max", max, METH_VARARGS, "Finds the maximum value in a tensor"},
     //{"min", min, METH_VARARGS, "Finds the minimum value in a tensor"},
     {"gradient", gradient, METH_VARARGS, "Computes the gradient of a tensor"},

@@ -5,65 +5,85 @@
 #include "defines.h"
 #include <stdbool.h>
 
+//type 1 = short
+//type 2 = int
+//type 3 = float
+//type 4 = double
+//type 5 = long
 typedef struct {
     unsigned int* size;
-    short* data;
+    unsigned int* dims;
+    unsigned int* domains;
+    unsigned int* type;
+    short* data_short;
+    int* data_int;
+    float* data_float;
+    double* data_double;
+    long* data_long;
 } Tensor;
 
 typedef struct {
-    unsigned int* dims;
+    unsigned int* type;
+    short* nshort;
+    int* nint;
+    float* nfloat;
+    double* ndouble;
+    long* nlong;
+} Tps_number;
+
+/**
+typedef struct {
     short* data;
 } Tensor_short;
 
 typedef struct {
-    unsigned int* dims;
     int* data;
 } Tensor_int;
 
 typedef struct {
-    unsigned int* dims;
     float* data;
 } Tensor_float;
 
 typedef struct {
-    unsigned int* dims;
     double* data;
 } Tensor_double;
 
 typedef struct {
-    unsigned int* dims;
     long* data;
 } Tensor_long;
 
 typedef struct {
-    int* dims;
-    int* type;
+    unsigned int* type;
+    unsigned int* dims;
+    unsigned int* domains;
     void* data;
-} TensorMulti;
+} Tensor_multi;
+**/
 
-Tensor* create_tensor(unsigned int size);
+
+Tensor* create_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type);
 void destroy_tensor(Tensor* tensor);
-Tensor* create_device_tensor(unsigned int size);
+Tensor* create_device_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type);
 void destroy_device_tensor(Tensor* tensor);
 void get_tensor_size_wrapper(Tensor* tensor, unsigned int* size);
 void zeros_tensor_wrapper( Tensor* tensor);
 void ones_tensor_wrapper( Tensor* tensor);
 void print_tensor_wrapper( Tensor* tensor);
-void fill_tensor_wrapper( Tensor* tensor, short* value);
-void set_tensor_wrapper( Tensor* tensor, unsigned int* index, short* value);
-void get_tensor_value_wrapper( Tensor* tensor, unsigned int* index, short* value);
+void fill_tensor_wrapper( Tensor* tensor, Tps_number* value);
+void set_tensor_wrapper( Tensor* tensor, unsigned int* index, Tps_number* value);
+void get_tensor_value_wrapper( Tensor* tensor, unsigned int* index, Tps_number* value);
 void add_tensor_wrapper( Tensor* tensor,  Tensor* other,  Tensor* result);
 void sub_tensor_wrapper( Tensor* tensor,  Tensor* other,  Tensor* result);
 void mul_tensor_wrapper( Tensor* tensor,  Tensor* other,  Tensor* result);
 void div_tensor_wrapper( Tensor* tensor,  Tensor* other,  Tensor* result);
-void add_scalar_tensor_wrapper( Tensor* tensor, short* scalar,  Tensor* result);
-void sub_scalar_tensor_wrapper( Tensor* tensor, short* scalar,  Tensor* result);
-void mul_scalar_tensor_wrapper( Tensor* tensor, short* scalar,  Tensor* result);
-void div_scalar_tensor_wrapper( Tensor* tensor, short* scalar,  Tensor* result);
+void add_scalar_tensor_wrapper( Tensor* tensor, Tps_number* scalar,  Tensor* result);
+void sub_scalar_tensor_wrapper( Tensor* tensor, Tps_number* scalar,  Tensor* result);
+void mul_scalar_tensor_wrapper( Tensor* tensor, Tps_number* scalar,  Tensor* result);
+void div_scalar_tensor_wrapper( Tensor* tensor, Tps_number* scalar,  Tensor* result);
 void transpose_tensor_wrapper( Tensor* tensor,  Tensor* result);
-void sum_tensor_wrapper( Tensor* tensor,  short* result);
-void max_tensor_wrapper( Tensor* tensor,  short* result);
-void min_tensor_wrapper( Tensor* tensor,  short* result);
+void sum_tensor_wrapper( Tensor* tensor,  Tps_number* result);
+void max_tensor_wrapper( Tensor* tensor,  Tps_number* result);
+void min_tensor_wrapper( Tensor* tensor,  Tps_number* result);
 void gradient_tensor_wrapper( Tensor* tensor,  Tensor* result);
 void gate_tensor_wrapper( Tensor* tensor,  Tensor* booleans,  Tensor* result);
 void vector_sort_tensor_wrapper( Tensor* tensor,  Tensor* vectors,  Tensor* result);
@@ -83,4 +103,4 @@ void equals_tensor_wrapper(Tensor* tensor, Tensor* other, Tensor* result);
 void copy_tensor(Tensor* tensor, Tensor* result);
 void clone_tensor(Tensor* tensor, Tensor* result);
 void negate_tensor_wrapper(Tensor* tensor, Tensor* result);
-void randomize_tensor_wrapper(Tensor* tensor, short* lower_bound, short* upper_bound, Tensor* result);
+void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_number* upper_bound, Tensor* result);

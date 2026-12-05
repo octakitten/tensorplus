@@ -2,7 +2,7 @@ name: Tensorplus Wheel Build
 on:
   push:
     branches:
-      - dev
+      - develop
 env: 
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -18,8 +18,8 @@ jobs:
       - run: git config --global --add safe.directory /__w/tensorplus/tensorplus
       - run: sh build.sh
       - run: zip tensorplus.zip dist/*.whl dist/*.so
-      - run: gh release delete nightly -y --cleanup-tag
-      - run: gh release create nightly --prerelease --title "Nightly Build" --notes "Automated nightly builds." tensorplus.zip
+      - run: gh release delete development -y --cleanup-tag
+      - run: gh release create development --prerelease --title "Development Build" --notes "Usually broken." tensorplus.zip
       - run: /venv/bin/pip3 install dist/tensorplus*.whl
       - run: /venv/bin/pytest --maxfail=0 --junit-xml=results.xml --cov=tensorplus --cov-report=html --cov-report=term test/ | tee coverage.txt
       - uses: MishaKav/pytest-coverage-comment@main

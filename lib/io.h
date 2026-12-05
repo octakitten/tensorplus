@@ -20,7 +20,7 @@ typedef struct {
     char* path;
     char** files;
     unsigned int num_files;
-} Tpss_file_list;
+} tpss_file_list;
 
 int save_tensor_to_tpss(unsigned int* size, short* data, char* filepath) {
     
@@ -30,8 +30,8 @@ Tensor* read_tensor_from_tpss(char* filepath) {
 
 }
 
-Tpss_file_list list_tpss_files_in_dir(char* directory) {
-    Tpss_file_list list;
+tpss_file_list list_tpss_files_in_dir(char* directory) {
+    tpss_file_list list;
     list.num_files = 0;
     list->path = directory;
     DIR* dir;
