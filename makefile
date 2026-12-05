@@ -22,19 +22,19 @@ TARGET = tps.so
 TARGETMAC = tps.dylib
 TARGETWIN = tps.dll
 
-RM= rm -f
-CP= cp -f
-MV= mv
+RM= shell rm -f
+CP= shellcp -f
+MV= shell mv
 CMD= sh
 BUILDSCRIPT= build.sh
 TARGETDIR = bin/
 SOURCEDIR = lib/
 BUILDDIR = build/
 OBJDIR = objects/
-MAKEDIRS = mkdir -p 
+MAKEDIRS = shell mkdir -p 
 INSTALLDIR = src/tensorplus/
 INSTALL = tps.so
-PYINSTALL = uv build --wheel
+PYINSTALL = shell uv build --wheel
 
 .PHONY: clean all install
 
