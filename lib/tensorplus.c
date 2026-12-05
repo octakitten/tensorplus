@@ -24,12 +24,12 @@ static PyObject * create(PyObject * self, PyObject * args) {
         PyObject* tmpobj = PyTuple_GetItem(tuple_obj, dims);
         domains[i] = PyLong_AsUnsignedLong(tmpobj);
     }
-    printf("made it past setting domains\n");
+    //printf("made it past setting domains\n");
     PyErr_Print();
     Tensor* tensor = create_device_tensor(&ndims, domains, &type);
     if (tensor == NULL) return NULL;
     PyErr_Print();
-    printf("well we made it this far...\n");
+    //printf("well we made it this far...\n");
     return PyCapsule_New(tensor, "Tensor", NULL);
 }
 
@@ -141,7 +141,7 @@ static PyObject * printtn(PyObject * self, PyObject * args) {
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
     if (tensor == NULL) return NULL;
-    printf("testing print func\n");
+    //printf("testing print func\n");
     print_tensor_wrapper(tensor);
     return Py_BuildValue("");
 }
@@ -161,7 +161,7 @@ static PyObject * fill(PyObject * self, PyObject * args) {
         fill_input->nshort = (short*) malloc(sizeof(short));
         fill_input->nshort[0] = (short)PyLong_AsInt(inval);
         PyErr_Print();
-        printf("fill error right here\n");
+        //printf("fill error right here\n");
         fill_tensor_wrapper(tensor, fill_input);
         free(fill_input->nshort);
         free(fill_input->type);
@@ -219,11 +219,11 @@ static PyObject * set(PyObject * self, PyObject * args) {
     unsigned int index = 0;
     for (int i = 0; i < ndims; i++) {
         domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
-        printf("domains right now is: %d\n", domains[i]);
+        //printf("domains right now is: %d\n", domains[i]);
         size *= domains[i];
         //index += size;
     }
-    printf("index its going to iiiis... %d\n", size);
+    //printf("index its going to iiiis... %d\n", size);
     index = size;
     if (tensor == NULL) return NULL;
     Tps_number* nset = (Tps_number*) malloc(sizeof(Tps_number));
@@ -232,11 +232,11 @@ static PyObject * set(PyObject * self, PyObject * args) {
     if (tensor->type[0] == 1) {
         nset->nshort = (short*) malloc(sizeof(short));
         nset->nshort[0] = (short) PyLong_AsInt(value_obj);
-        printf("checking set for any py errors\n");
-        printf("set should be setting... %d\n", nset->nshort[0]);
+        //printf("checking set for any py errors\n");
+        //printf("set should be setting... %d\n", nset->nshort[0]);
         PyErr_Print();
         set_tensor_wrapper(tensor, &index, nset);
-        printf("printing after a set operation...\n");
+        //printf("printing after a set operation...\n");
         print_tensor_wrapper(tensor);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         nset->nint = (int*) malloc(sizeof(int));
@@ -906,7 +906,7 @@ static PyObject * randomize(PyObject * self, PyObject * args) {
         //error handling maybe
     }
 
-    printf("did we make it past this?\n");
+    //printf("did we make it past this?\n");
     randomize_tensor_wrapper(tensor, lower_bound, upper_bound, result);
     return Py_BuildValue("");
 }
