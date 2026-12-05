@@ -217,7 +217,7 @@ static PyObject * set(PyObject * self, PyObject * args) {
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * ndims);
     unsigned int size = 1;
     unsigned int index = 0;
-    for (int i = 0; i < dims; i++) {
+    for (int i = 0; i < ndims; i++) {
         domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
         printf("domains right now is: %d\n", domains[i]);
         size *= domains[i];
@@ -277,7 +277,7 @@ static PyObject * get(PyObject * self, PyObject * args) {
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * dims);
     unsigned int size = 1;
     unsigned int index = 0;
-    for (int i = 0; i < dims; i++) {
+    for (int i = 0; i < ndims; i++) {
         domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
         size *= domains[i];
         //index += size;
