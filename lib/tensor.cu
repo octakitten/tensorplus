@@ -1873,6 +1873,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
     }
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    printf("Error: %s\n", cudaGetErrorString(err));
     //case short
     if (tensor->type[0] == 1) {
 	if (size < THREADS_PER_BLOCK) {
@@ -1883,6 +1884,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	    transpose_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, result->data_short);
 	}
 	err = cudaDeviceSynchronize();
+	printf("Error: %s\n", cudaGetErrorString(err));
 	//case int includes case default
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
 	if (size < THREADS_PER_BLOCK) {
