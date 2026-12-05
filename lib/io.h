@@ -163,7 +163,7 @@ tpss_file_list list_tpss_files_in_dir(char* directory) {
     struct dirent *ent;
     regex_t regex;
     int err = regcomp(&regex, ".tpss", 0);
-    if (dir = opendir(directory != NULL )) {
+    if ((dir = opendirdirectory) != NULL ) {
         while ((ent = readdir(dir)) != NULL) {
             if (regexec(&regex, ent->d_name, 0, NULL, 0) == 1) {
                 list.paths[list.num_files].path = (char*) malloc(sizeof(ent->d_name));
