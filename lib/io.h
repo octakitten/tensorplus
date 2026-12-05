@@ -35,10 +35,11 @@ int save_tensor_to_tpss_short(unsigned int* dims, unsigned int* domains, unsigne
         //error
         return -1;
     }
+    unsigned int type = 1;
     fwrite(dims, sizeof(unsigned int), 1, tpss_file);
     fwrite(domains, sizeof(unsigned int), 1, tpss_file);
     fwrite(size, sizeof(unsigned int), 1, tpss_file);
-    fwrite(1, sizeof(unsigned int), 1, tpss_file);
+    fwrite(&type, sizeof(unsigned int), 1, tpss_file);
     fwrite(data, sizeof(short), size[0], tpss_file);
 
     fclose(tpss_file);
@@ -52,10 +53,11 @@ int save_tensor_to_tpss_int(unsigned int* dims, unsigned int* domains, unsigned 
         //error
         return -1;
     }
+    unsigned int type = 2;
     fwrite(dims, sizeof(unsigned int), 1, tpss_file);
     fwrite(domains, sizeof(unsigned int), 1, tpss_file);
     fwrite(size, sizeof(unsigned int), 1, tpss_file);
-    fwrite(2, sizeof(unsigned int), 1, tpss_file);
+    fwrite(&type, sizeof(unsigned int), 1, tpss_file);
     fwrite(data, sizeof(int), size[0], tpss_file);
 
     fclose(tpss_file);
@@ -69,10 +71,11 @@ int save_tensor_to_tpss_float(unsigned int* dims, unsigned int* domains, unsigne
         //error
         return -1;
     }
+    unsigned int type = 3;
     fwrite(dims, sizeof(unsigned int), 1, tpss_file);
     fwrite(domains, sizeof(unsigned int), 1, tpss_file);
     fwrite(size, sizeof(unsigned int), 1, tpss_file);
-    fwrite(3, sizeof(unsigned int), 1, tpss_file);
+    fwrite(&type, sizeof(unsigned int), 1, tpss_file);
     fwrite(data, sizeof(float), size[0], tpss_file);
 
     fclose(tpss_file);
@@ -86,10 +89,11 @@ int save_tensor_to_tpss_double(unsigned int* dims, unsigned int* domains, unsign
         //error
         return -1;
     }
+    unsigned int type = 4;
     fwrite(dims, sizeof(unsigned int), 1, tpss_file);
     fwrite(domains, sizeof(unsigned int), 1, tpss_file);
     fwrite(size, sizeof(unsigned int), 1, tpss_file);
-    fwrite(4, sizeof(unsigned int), 1, tpss_file);
+    fwrite(&type, sizeof(unsigned int), 1, tpss_file);
     fwrite(data, sizeof(double), size[0], tpss_file);
 
     fclose(tpss_file);
@@ -103,10 +107,11 @@ int save_tensor_to_tpss_long(unsigned int* dims, unsigned int* domains, unsigned
         //error
         return -1;
     }
+    unsigned int type = 5;
     fwrite(dims, sizeof(unsigned int), 1, tpss_file);
     fwrite(domains, sizeof(unsigned int), 1, tpss_file);
     fwrite(size, sizeof(unsigned int), 1, tpss_file);
-    fwrite(5, sizeof(unsigned int), 1, tpss_file);
+    fwrite(&type, sizeof(unsigned int), 1, tpss_file);
     fwrite(data, sizeof(long), size[0], tpss_file);
 
     fclose(tpss_file);
@@ -124,26 +129,26 @@ Tensor* read_tensor_from_tpss(char* filepath) {
     tensor->domains = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->size = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->type = (unsigned int*) malloc(sizeof(unsigned int));
-    fread(filepath, sizeof(unsigned int), 1, tensor->dims);
-    fread(filepath, sizeof(unsigned int), 1, tensor->domains);
-    fread(filepath, sizeof(unsigned int), 1, tensor->size);
-    fread(filepath, sizeof(unsigned int), 1, tensor->type);
+    fread(filepath, sizeof((unsigned int), 1, tensor->dims);
+    fread(filepath, sizeof((unsigned int), 1, tensor->domains);
+    fread(filepath, sizeof((unsigned int), 1, tensor->size);
+    fread(filepath, sizeof((unsigned int), 1, tensor->type);
 
     if (tensor->type[0] == 1) {
         tensor->data_short = (short*) malloc(sizeof(short * tensor->size[0]));
-        fread(filepath, sizeof(short * tensor->size[0]), size[0], tensor-data_short);
+        fread(tensor-data_short, sizeof(short * tensor->size[0]), size[0], filepath);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         tensor->data_int = (int*) malloc(sizeof(int* tensor->size[0]));
-        fread(filepath, sizeof(int* tensor->size[0]), size[0], tensor-data_int);
+        fread(tensor-data_int, sizeof(int* tensor->size[0]), size[0], filepath);
     } else if (tensor->type[0] == 3) {
         tensor->data_float = (float*) malloc(sizeof(float* tensor->size[0]));
-        fread(filepath, sizeof(float* tensor->size[0]), size[0], tensor-data_float);
+        fread(tensor-data_float, sizeof(float* tensor->size[0]), size[0], filepath);
     } else if (tensor->type[0] == 4) {
-        tensor->data_doubl e= (double*) malloc(sizeof(double* tensor->size[0]));
-        fread(filepath, sizeof(double* tensor->size[0]), size[0], tensor-data_double);
+        tensor->data_double= (double*) malloc(sizeof(double* tensor->size[0]));
+        fread(tensor-data_double, sizeof(double* tensor->size[0]), size[0], filepath);
     } else if (tensor->type[0] == 5) {
         tensor->data_long = (long*) malloc(sizeof(long* tensor->size[0]));
-        fread(filepath, sizeof(long* tensor->size[0]), size[0], tensor-data_long);
+        fread(tensor-data_long, sizeof(long* tensor->size[0]), size[0], filepath);
     } else {
         //error here
     }
@@ -158,8 +163,8 @@ tpss_file_list list_tpss_files_in_dir(char* directory) {
     struct dirent *ent;
     regex_t regex;
     int err = regcomp(&regex, ".tpss", 0);
-    if ((dir = opendir(directory != NULL ) {
-        while ((ent = readdir(dir) != NULL) {
+    if (dir = opendir(directory != NULL )) {
+        while ((ent = readdir(dir) != NULL)) {
             if (regexec(&regex, ent->d_name, 0, NULL, 0) == 1) {
                 list.paths[list.num_files]->path = (char*) malloc(sizeof(ent->d_name));
                 list.paths[list.num_files]->size = (unsigned int) (sizeof(end->d_name) / sizeof(char))
