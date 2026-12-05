@@ -115,9 +115,10 @@ void set_tensor_short(unsigned int* size, short* src, unsigned int* index, short
     unsigned int dindex = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (dindex == index[0]) {
-        src[index[0]] = value[0];
+        tmp[0] = value[0];
     }
     __syncthreads();
+    src[index] = tmp[0];
 }
  
 __global__ void get_tensor_value_short(unsigned int* size, short* src, unsigned int* index, short* result) {
