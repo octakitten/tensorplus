@@ -911,6 +911,28 @@ static PyObject * randomize(PyObject * self, PyObject * args) {
     return Py_BuildValue("");
 }
 
+static PyObject * save(PyObject * self, PyObject * args) {
+    PyObject * tensor_obj;
+    PyObject * string_obj;
+    if (!PyArg_ParseTuple(args, "Os", &tensor_obj, &string_obj)) {
+        return NULL;
+    }
+    Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
+    if (tensor == NULL) return NULL;
+
+    Py_ssize_t length = PyObject_Length(string_obj);
+    PyObject * templen = PyLong_FromSsize_t(length);
+    unsigned int nlen = PyLong_AsUnsignedLong(templen);
+    char* filepath = (char*) malloc(sizeof(char) * (1 + nlen));
+    const char* pyfilepath = PyUnicode_AsUTF8(string_obj);
+    for (int i = 0; i < nlen + 1; i++) {
+        filepath[i] = pyfilepath[i];
+    }
+    save_tensor_wrapper(tensor, filepath);
+    free(filepath);
+    return Py_BuildValue("");
+}
+
 static PyMethodDef tps_methods[] = {
     {"create", create, METH_VARARGS, "Creates a tensor"},
     {"destroy", destroy, METH_VARARGS, "Destroys a tensor"},
@@ -954,6 +976,7 @@ static PyMethodDef tps_methods[] = {
     {"greater_equals", greater_equals, METH_VARARGS, "Returns true if source is greater than or equal to other"},
     {"equals", equals, METH_VARARGS, "Returns true if source is equal to other"},
     {"randomize", randomize, METH_VARARGS, "Randomizes the tensor's values between two bounds"},
+    {"save", save, METH_VARARGS, "Saves a tensor to a .tpss file at a given location"},
     {NULL, NULL, 0, NULL}
 };
 
