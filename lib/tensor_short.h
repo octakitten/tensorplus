@@ -118,7 +118,7 @@ void set_tensor_short(unsigned int* size, short* src, unsigned int* index, short
         tmp_result[0] = value[0];
     }
     __syncthreads();
-    src[index] = value[0];
+    src[index[0]] = value[0];
 }
  
 __global__ void get_tensor_value_short(unsigned int* size, short* src, unsigned int* index, short* result) {
