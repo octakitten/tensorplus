@@ -136,19 +136,19 @@ Tensor* read_tensor_from_tpss(char* filepath) {
 
     if (tensor->type[0] == 1) {
         tensor->data_short = (short*) malloc(sizeof(short) * tensor->size[0]);
-        fread(tensor-data_short, sizeof(short * tensor->size[0]), tensor->size[0], tpss_file);
+        fread(tensor-data_short, (sizeof(short) * tensor->size[0]), tensor->size[0], tpss_file);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         tensor->data_int = (int*) malloc(sizeof(int) * tensor->size[0]);
-        fread(tensor-data_int, sizeof(int* tensor->size[0]), tensor->size[0], tpss_file);
+        fread(tensor-data_int, (sizeof(int) * tensor->size[0]), tensor->size[0], tpss_file);
     } else if (tensor->type[0] == 3) {
         tensor->data_float = (float*) malloc(sizeof(float)* tensor->size[0]);
-        fread(tensor-data_float, sizeof(float* tensor->size[0]), tensor->size[0], tpss_file);
+        fread(tensor-data_float, (sizeof(float) * tensor->size[0]), tensor->size[0], tpss_file);
     } else if (tensor->type[0] == 4) {
         tensor->data_double= (double*) malloc(sizeof(double)* tensor->size[0]);
-        fread(tensor-data_double, sizeof(double* tensor->size[0]), tensor->size[0], tpss_file);
+        fread(tensor-data_double, (sizeof(double)* tensor->size[0]), tensor->size[0], tpss_file);
     } else if (tensor->type[0] == 5) {
         tensor->data_long = (long*) malloc(sizeof(long)* tensor->size[0]);
-        fread(tensor-data_long, sizeof(long* tensor->size[0]), tensor->size[0], tpss_file);
+        fread(tensor-data_long, (sizeof(long) * tensor->size[0]), tensor->size[0], tpss_file);
     } else {
         //error here
     }
