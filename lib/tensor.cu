@@ -1180,14 +1180,17 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 
 /** extern "C" **/ void set_tensor_wrapper( Tensor* tensor, unsigned int* index, Tps_number* value) {
     unsigned int size = 0;
-    cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     unsigned int* device_index;
-    cudaMalloc((void**) &device_index, sizeof(unsigned int));
-    cudaMemcpy(device_index, index, sizeof(unsigned int), cudaMemcpyHostToDevice);
+    err = cudaMalloc((void**) &device_index, sizeof(unsigned int));
+    err = cudaMemcpy(device_index, index, sizeof(unsigned int), cudaMemcpyHostToDevice);
     if (tensor->type[0] == 1) {
+	printf("testing set tensor wrapper...\n");
 	short* device_value;
-	cudaMalloc((void**) &device_value, sizeof(short));
-	cudaMemcpy(device_value, value->nshort, sizeof(short), cudaMemcpyHostToDevice);
+        err = cudaMalloc((void**) &device_value, sizeof(short));
+	printf("Error: %s\n", cudaGetErrorString(err));
+	err = cudaMemcpy(device_value, value->nshort, sizeof(short), cudaMemcpyHostToDevice);
+	printf("Error: %s\n", cudaGetErrorString(err));
 	if (index[0] < size) {
 	  set_tensor_short<<<1, 1>>>(tensor->size, tensor->data_short, device_index, device_value);
 	}
