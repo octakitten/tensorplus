@@ -136,10 +136,10 @@ Tensor* read_tensor_from_tpss(char* filepath) {
 
     if (tensor->type[0] == 1) {
         tensor->data_short = (short*) malloc(sizeof(short) * tensor->size[0]);
-        fread(tensor-data_short, (sizeof(short) * tensor->size[0]), tensor->size[0], tpss_file);
+        fread(tensor->data_short, (sizeof(short) * tensor->size[0]), tensor->size[0], tpss_file);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         tensor->data_int = (int*) malloc(sizeof(int) * tensor->size[0]);
-        fread(tensor-data_int, (sizeof(int) * tensor->size[0]), tensor->size[0], tpss_file);
+        fread(tensor->data_int, (sizeof(int) * tensor->size[0]), tensor->size[0], tpss_file);
     } else if (tensor->type[0] == 3) {
         tensor->data_float = (float*) malloc(sizeof(float)* tensor->size[0]);
         fread(tensor->data_float, (sizeof(float) * tensor->size[0]), tensor->size[0], tpss_file);
@@ -166,9 +166,9 @@ tpss_file_list list_tpss_files_in_dir(char* directory) {
     if (dir = opendir(directory != NULL )) {
         while ((ent = readdir(dir)) != NULL) {
             if (regexec(&regex, ent->d_name, 0, NULL, 0) == 1) {
-                list.paths[list.num_files]->path = (char*) malloc(sizeof(ent->d_name));
-                list.paths[list.num_files].size = (unsigned int) (sizeof(end->d_name) / sizeof(char));
-                memcpy(list.paths[list.num_files]->path, ent->d_name, list.paths[list.num_files].size);
+                list.paths[list.num_files].path = (char*) malloc(sizeof(ent->d_name));
+                list.paths[list.num_files].size = (unsigned int) (sizeof(ent->d_name) / sizeof(char));
+                memcpy(list.paths[list.num_files].path, ent->d_name, list.paths[list.num_files].size);
                 //list->paths[list.num_files]->path[0] = ent->d_name;
                 list.num_files += 1;
             }
