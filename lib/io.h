@@ -33,7 +33,7 @@ int save_tensor_to_tpss_short(unsigned int* dims, unsigned int* domains, unsigne
     printf("save tensor pt 1\n");
     unsigned int length = (unsigned int) strlen(filepath);
     printf("save tensor pt 2\n");
-    char* filepath2 = (char*) malloc((length + 6) *  (sizeof(char)));
+    char* filepath2 = (char*) malloc((length + 5) *  (sizeof(char)));
     printf("save tensor pt 3\n");
     memcpy(filepath2, filepath, length);
     printf("save tensor pt 4\n");
