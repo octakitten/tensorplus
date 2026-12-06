@@ -179,7 +179,7 @@ Tensor* read_tensor_from_tpss(char* filepath, unsigned int len) {
     //printf(filepath2);
     printf("step 2\n");
     //unsigned int length = (unsigned int) (sizeof(filepath) / sizeof(char));
-    memcpy(filepath2, filepath, len);
+    //memcpy(filepath2, filepath, len);
     printf("step 3\n");
     /*
     filepath2[length] = '.';
