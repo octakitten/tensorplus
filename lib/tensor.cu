@@ -460,23 +460,29 @@ bool check_if_cuda_tensor(Tensor* tensor) {
 }
 
 void save_tensor_wrapper(Tensor* tensor, char* filepath, unsigned int len) {
+    Tensor temptensor = create_tensor(tensor->dims, tensor->domains, tensor->type);
+    copy_device_to_cpu_tensor(tensor, temptensor);
     if (tensor->type[0] == 1) {
-	save_tensor_to_tpss_short(tensor->dims, tensor->domains, tensor->size, tensor->data_short, filepath, len);
+	save_tensor_to_tpss_short(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_short, filepath, len);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
-	save_tensor_to_tpss_int(tensor->dims, tensor->domains, tensor->size, tensor->data_int, filepath);
+	save_tensor_to_tpss_int(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_int, filepath);
     } else if (tensor->type[0] == 3) {
-	save_tensor_to_tpss_float(tensor->dims, tensor->domains, tensor->size, tensor->data_float, filepath);
+	save_tensor_to_tpss_float(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_float, filepath);
     } else if (tensor->type[0] == 4) {
-	save_tensor_to_tpss_double(tensor->dims, tensor->domains, tensor->size, tensor->data_double, filepath);
+	save_tensor_to_tpss_double(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_double, filepath);
     } else if (tensor->type[0] == 5) {
-	save_tensor_to_tpss_long(tensor->dims, tensor->domains, tensor->size, tensor->data_long, filepath);
+	save_tensor_to_tpss_long(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_long, filepath);
     } else {
 	//error
     }
 }
 
 Tensor* load_tensor_wrapper(char* filepath, unsigned int len) {
-    return read_tensor_from_tpss(filepath, len);
+    Tensor* temptensor = read_tensor_from_tpss(filepath, len);
+    Tensor* tensor = create_device_tensor(temptensor->dims, temptensor->domains, temptensor->type);
+    copy_cpu_to_device_tensor(temptensor, tensor);
+    free(temptensor);
+    return tensor
 }
     
 /**
