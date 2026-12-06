@@ -1,5 +1,6 @@
 from tensorplus import tps as tp
 import pytest
+import os
 
 #tensor_size = 4
 #tensor = tp.create(tensor_size)
@@ -709,6 +710,35 @@ def test_randomize():
     assert num3 != num7
     assert num4 != num8
     return
+
+def test_save():
+    print("Testing save...")
+    tensor_dims = 1
+    tensor_domains = (4,)
+    tensor_type = 1
+    tensor = tp.create(tensor_domains, tensor_type)
+    tp.zeros(tensor)
+    tp.save(tensor, "testfile")
+    test = False
+    for file in os.listdir():
+        if file.endswith(".tpss"):
+            test = True
+    assert test == True
+
+def test_load():
+    print("Testing save...")
+    tensor_dims = 1
+    tensor_domains = (4,)
+    tensor_type = 1
+    tensor = tp.create(tensor_domains, tensor_type)
+    test_tensor = tp.create(tensor_domains, tensor_type)
+    tp.zeros(tensor)
+    tp.ones(test_tensor)
+    tp.save(tensor, "testfile2")
+    test_tensor = tp.load("testfile2")
+    num = -1
+    num = tp.get(test_tensor, (0,))
+    assert num == 0
 
 
 
