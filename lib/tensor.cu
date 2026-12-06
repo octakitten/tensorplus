@@ -191,12 +191,16 @@ void get_tensor_size_wrapper(Tensor* tensor, unsigned int* size) {
 }
 
 void set_cpu_to_device_tensor(Tensor* tensor) {
+    printf("checking whats wrong with set cpu to device func\n");
     if (check_if_cuda_tensor(tensor)) {
 	//error out
     }
     Tensor* d_tensor = (Tensor*) malloc(sizeof(Tensor));
+    printf("part 1\n");
     cudaMalloc((void **) &d_tensor->size, sizeof(unsigned int));
+    printf("part 2\n");
     cudaMemcpy(d_tensor->size, tensor->size, sizeof(unsigned int), cudaMemcpyHostToDevice);
+    printf("part 3\n");
     if (tensor->type[0] == 1) {
 	cudaMalloc((void **) &d_tensor->data_short, tensor->size[0] * sizeof(short));
 	cudaMemcpy(d_tensor->data_short, tensor->data_short, tensor->size[0] * sizeof(short), cudaMemcpyHostToDevice);
@@ -215,7 +219,9 @@ void set_cpu_to_device_tensor(Tensor* tensor) {
     } else {
 	//error out
     }
+    printf("part 4\n");
     cudaDeviceSynchronize();
+    printf("part 5\n");
     free(tensor->data_short);
     free(tensor->data_int);
     free(tensor->data_float);
@@ -225,6 +231,7 @@ void set_cpu_to_device_tensor(Tensor* tensor) {
     free(tensor->dims);
     free(tensor->domains);
     free(tensor->type);
+    printf("part 6\n");
     tensor = d_tensor;
     d_tensor = NULL;
     free(d_tensor);
