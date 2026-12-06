@@ -459,9 +459,9 @@ bool check_if_cuda_tensor(Tensor* tensor) {
     tensor = NULL;
 }
 
-void save_tensor_wrapper(Tensor* tensor, char* filepath) {
+void save_tensor_wrapper(Tensor* tensor, char* filepath, unsigned int len) {
     if (tensor->type[0] == 1) {
-	save_tensor_to_tpss_short(tensor->dims, tensor->domains, tensor->size, tensor->data_short, filepath);
+	save_tensor_to_tpss_short(tensor->dims, tensor->domains, tensor->size, tensor->data_short, filepath, len);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
 	save_tensor_to_tpss_int(tensor->dims, tensor->domains, tensor->size, tensor->data_int, filepath);
     } else if (tensor->type[0] == 3) {
@@ -475,8 +475,8 @@ void save_tensor_wrapper(Tensor* tensor, char* filepath) {
     }
 }
 
-Tensor* load_tensor_wrapper(char* filepath) {
-    return read_tensor_from_tpss(filepath);
+Tensor* load_tensor_wrapper(char* filepath, unsigned int len) {
+    return read_tensor_from_tpss(filepath, len);
 }
     
 /**

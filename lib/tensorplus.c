@@ -939,7 +939,7 @@ static PyObject * save(PyObject * self, PyObject * args) {
     for (int i = 0; i < nlen + 1; i++) {
         filepath[i] = pyfilepath[i];
     }
-    save_tensor_wrapper(tensor, filepath);
+    save_tensor_wrapper(tensor, filepath, nlen);
     free(filepath);
     return Py_BuildValue("");
 }
@@ -958,7 +958,7 @@ static PyObject * load(PyObject * self, PyObject * args) {
     for (int i = 0; i < nlen + 1; i++) {
         filepath[i] = pyfilepath[i];
     }
-    Tensor* tensor = load_tensor_wrapper(filepath);
+    Tensor* tensor = load_tensor_wrapper(filepath, nlen);
     free(filepath);
     return PyCapsule_New(tensor, "Tensor", NULL);
 }
