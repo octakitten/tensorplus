@@ -933,6 +933,25 @@ static PyObject * save(PyObject * self, PyObject * args) {
     return Py_BuildValue("");
 }
 
+static PyObject * load(PyObject * self, PyObject * args) {
+    PyObject * string_obj;
+    if (!PyArg_ParseTuple(args, "s", &tensor_obj, &string_obj)) {
+        return NULL;
+    }
+
+    Py_ssize_t length = PyObject_Length(string_obj);
+    PyObject * templen = PyLong_FromSsize_t(length);
+    unsigned int nlen = PyLong_AsUnsignedLong(templen);
+    char* filepath = (char*) malloc(sizeof(char) * (1 + nlen));
+    const char* pyfilepath = PyUnicode_AsUTF8(string_obj);
+    for (int i = 0; i < nlen + 1; i++) {
+        filepath[i] = pyfilepath[i];
+    }
+    Tensor* tensor = load_tensor_wrapper(filepath);
+    free(filepath);
+    return PyCapsule_New(tensor, "Tensor", NULL);
+}
+
 static PyMethodDef tps_methods[] = {
     {"create", create, METH_VARARGS, "Creates a tensor"},
     {"destroy", destroy, METH_VARARGS, "Destroys a tensor"},
@@ -977,6 +996,7 @@ static PyMethodDef tps_methods[] = {
     {"equals", equals, METH_VARARGS, "Returns true if source is equal to other"},
     {"randomize", randomize, METH_VARARGS, "Randomizes the tensor's values between two bounds"},
     {"save", save, METH_VARARGS, "Saves a tensor to a .tpss file at a given location"},
+    {"load", load, METH_VARARGS, "Loads a tensor from a .tpss file at a given location"},
     {NULL, NULL, 0, NULL}
 };
 
