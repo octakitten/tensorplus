@@ -21,6 +21,7 @@ jobs:
       - run: gh release delete development -y --cleanup-tag
       - run: gh release create development --prerelease --title "Development Build" --notes "Usually broken." tensorplus.zip
       - run: /venv/bin/pip3 install dist/tensorplus*.whl
+      - run: /venv/bin/pip3 install pillow
       - run: /venv/bin/pytest --maxfail=0 --junit-xml=results.xml --cov=tensorplus --cov-report=html --cov-report=term test/ | tee coverage.txt
       - uses: MishaKav/pytest-coverage-comment@main
         with:
