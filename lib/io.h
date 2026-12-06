@@ -30,15 +30,20 @@ typedef struct {
 
 int save_tensor_to_tpss_short(unsigned int* dims, unsigned int* domains, unsigned int* size, short* data, char* filepath) {
 
+    printf("save tensor pt 1\n");
     unsigned int length = (unsigned int) strlen(filepath);
+    printf("save tensor pt 2\n");
     char* filepath2 = (char*) malloc((length + 6) *  (sizeof(char)));
+    printf("save tensor pt 3\n");
     memcpy(filepath2, filepath, length);
+    printf("save tensor pt 4\n");
     filepath2[length] = '.';
     filepath2[length + 1] = 't';
     filepath2[length + 2] = 'p';
     filepath2[length + 3] = 's';
     filepath2[length + 4] = 's';
     filepath2[length + 5] = '\0';
+    printf("save tensor pt 5\n");
     FILE *tpss_file = fopen(filepath2, "wb");
     if (tpss_file == NULL) {
         //error
