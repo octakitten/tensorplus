@@ -711,24 +711,8 @@ def test_randomize():
     assert num4 != num8
     return
 
-def test_save():
-    print("Testing save...")
-    tensor_dims = 1
-    tensor_domains = (4,)
-    tensor_type = 1
-    tensor = tp.create(tensor_domains, tensor_type)
-    tp.zeros(tensor)
-    filepath = os.getcwd() + "testfile"
-    print(filepath)
-    tp.save(tensor, filepath)
-    test = False
-    for file in os.listdir():
-        if file.endswith("testfile"):
-            test = True
-    assert test == True
-
-def test_load():
-    print("Testing save...")
+def test_save_and_load():
+    print("Testing save and load...")
     tensor_dims = 1
     tensor_domains = (4,)
     tensor_type = 1
