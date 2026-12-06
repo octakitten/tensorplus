@@ -177,16 +177,32 @@ Tensor* read_tensor_from_tpss(char* filepath) {
     FILE* tpss_file = fopen(filepath2, "rb");
     if (tpss_file == NULL) {
         //error out
+        perror("fopen failed");
+        free(filepath2);
+        return NULL;
     }
     Tensor* tensor = (Tensor*) malloc(sizeof(Tensor));
     tensor->dims = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->domains = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->size = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->type = (unsigned int*) malloc(sizeof(unsigned int));
-    fread(tensor->dims, sizeof(unsigned int), 1, tpss_file);
-    fread(tensor->domains, sizeof(unsigned int), 1, tpss_file);
-    fread(tensor->size, sizeof(unsigned int), 1, tpss_file);
-    fread(tensor->type, sizeof(unsigned int), 1, tpss_file);
+    int readcheck = -1;
+    readcheck = fread(tensor->dims, sizeof(unsigned int), 1, tpss_file);
+    if (readcheck != 1) {
+        perror("fread failed");
+    }
+    readcheck = fread(tensor->domains, sizeof(unsigned int), 1, tpss_file);
+    if (readcheck != 1) {
+        perror("fread failed");
+    }
+    readcheck = fread(tensor->size, sizeof(unsigned int), 1, tpss_file);
+    if (readcheck != 1) {
+        perror("fread failed");
+    }
+    readcheck = fread(tensor->type, sizeof(unsigned int), 1, tpss_file);
+    if (readcheck != 1) {
+        perror("fread failed");
+    }
 
     if (tensor->type[0] == 1) {
         tensor->data_short = (short*) malloc(sizeof(short) * tensor->size[0]);
