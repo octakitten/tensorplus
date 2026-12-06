@@ -971,16 +971,25 @@ static PyObject * image(PyObject * self, PyObject * args) {
     if (!PyArg_ParseTuple(args, "OIII", &bytes_obj, &width, &height, &type)) {
         return NULL;
     }
+    printf("part 1\n");
     Py_ssize_t length = PyObject_Length(bytes_obj);
+    printf("part 2\n");
     PyObject * templen = PyLong_FromSsize_t(length);
+    printf("part 3\n");
     unsigned int nlen = PyLong_AsUnsignedLong(templen);
+    printf("part 4\n");
     char* bytes = (char*) malloc(sizeof(char) * (nlen));
+    printf("part 5\n");
     const char* pybytes = PyUnicode_AsUTF8(bytes_obj);
+    printf("part 6\n");
     for (int i = 0; i < nlen; i++) {
         bytes[i] = pybytes[i];
     }
+    printf("part 7\n");
     Tensor* tensor = load_image_tensor_wrapper(nlen, width, height, type, bytes);
+    printf("part 8\n");
     free(bytes);
+    printf("part 9\n");
     return PyCapsule_New(tensor, "Tensor", NULL);
 }
 
