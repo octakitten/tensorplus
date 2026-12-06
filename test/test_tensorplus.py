@@ -682,8 +682,8 @@ def test_randomize():
     tensor = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
     result2 = tp.create(tensor_domains, tensor_type)
-    lower_bound = -50
-    upper_bound = 50
+    lower_bound = -500
+    upper_bound = 500
     result2 = tp.create(tensor_domains, tensor_type)
     tp.zeros(tensor)
     tp.ones(result)
@@ -718,7 +718,7 @@ def test_save():
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     tp.zeros(tensor)
-    filepath = os.getcwd() + "testfile"
+    filepath = os.getcwd() + "testfile.tpss"
     print(filepath)
     tp.save(tensor, filepath)
     test = False
@@ -732,7 +732,7 @@ def test_load():
     tensor_dims = 1
     tensor_domains = (4,)
     tensor_type = 1
-    filepath2 = os.getcwd() + "testfile2"
+    filepath2 = os.getcwd() + "testfile2.tpss"
     tensor = tp.create(tensor_domains, tensor_type)
     test_tensor = tp.create(tensor_domains, tensor_type)
     tp.zeros(tensor)
