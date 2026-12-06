@@ -63,6 +63,7 @@ int save_tensor_to_tpss_short(unsigned int* dims, unsigned int* domains, unsigne
 
 int save_tensor_to_tpss_int(unsigned int* dims, unsigned int* domains, unsigned int* size, int* data, char* filepath) {
 
+    /*
     char* filepath2 = (char*) malloc(sizeof(filepath) + (sizeof(char) * 6));
     unsigned int length = (unsigned int) (sizeof(filepath) / sizeof(char));
     memcpy(filepath2, filepath, length);
@@ -72,7 +73,8 @@ int save_tensor_to_tpss_int(unsigned int* dims, unsigned int* domains, unsigned 
     filepath2[length + 3] = 's';
     filepath2[length + 4] = 's';
     filepath2[length + 5] = '\0';
-    FILE *tpss_file = fopen(filepath2, "wb");
+    */
+    FILE *tpss_file = fopen(filepath, "wb");
     if (tpss_file == NULL) {
         //error
         return -1;
@@ -173,20 +175,22 @@ Tensor* read_tensor_from_tpss(char* filepath, unsigned int len) {
 
     printf(filepath);
     printf("step 1\n");
-    char* filepath2 = (char*) malloc(sizeof(filepath) + (sizeof(char) * 5));
-    printf(filepath2);
+    //char* filepath2 = (char*) malloc(sizeof(filepath) + (sizeof(char) * 5));
+    //printf(filepath2);
     printf("step 2\n");
-    unsigned int length = (unsigned int) (sizeof(filepath) / sizeof(char));
+    //unsigned int length = (unsigned int) (sizeof(filepath) / sizeof(char));
     memcpy(filepath2, filepath, len);
     printf("step 3\n");
+    /*
     filepath2[length] = '.';
     filepath2[length + 1] = 't';
     filepath2[length + 2] = 'p';
     filepath2[length + 3] = 's';
     filepath2[length + 4] = 's';
     filepath2[length + 5] = '\0';
+    */
     printf("step 4\n");
-    FILE* tpss_file = fopen(filepath2, "rb");
+    FILE* tpss_file = fopen(filepath, "rb");
     if (tpss_file == NULL) {
         //error out
     }
