@@ -716,7 +716,7 @@ def test_save_and_load():
     tensor_dims = 1
     tensor_domains = (4,)
     tensor_type = 1
-    filepath2 = os.getcwd() + "testfile2"
+    filepath2 = os.getcwd() + "testfile2.tpss"
     tensor = tp.create(tensor_domains, tensor_type)
     test_tensor = tp.create(tensor_domains, tensor_type)
     tp.zeros(tensor)
