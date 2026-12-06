@@ -485,6 +485,27 @@ Tensor* load_tensor_wrapper(char* filepath, unsigned int len) {
     free(temptensor);
     return tensor;
 }
+
+Tensor* load_image_tensor_wrapper(unsigned int len, unsigned int width, unsigned int height, unsigned int type, char* bytes) {
+    unsigned int dims = 2;
+    unsigned int* domains[2] = [width * 3, height * 3];
+    Tensor* tensor = create_tensor(&dims, domains, &type);
+    if (type == 1) {
+	memcpy(tensor->data_short, load_image_data_short(bytes, tensor->size[0]), tensor->size[0]);
+    } else if (type == 2 || type == 0) {
+	memcpy(tensor->data_int, load_image_data_int(bytes, tensor->size[0]), tensor->size[0]);
+    } else if (type == 3) {
+	memcpy(tensor->data_float, load_image_data_float(bytes, tensor->size[0]), tensor->size[0]);
+    } else if (type == 4) {
+	memcpy(tensor->data_double, load_image_data_double(bytes, tensor->size[0]), tensor->size[0]);
+    } else if (type == 5) {
+	memcpy(tensor->data_long, load_image_data_long(bytes, tensor->size[0]), tensor->size[0]);
+    } else {
+	//error handling
+    }
+    set_cpu_to_device_tensor(tensor);
+    return tensor;
+}
     
 /**
 void init_cpu_tensor(Tensor* tensor, unsigned int size) {
