@@ -919,10 +919,10 @@ static PyObject * save(PyObject * self, PyObject * args) {
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
     if (tensor == NULL) return NULL;
-    unsigned long goodgrief = 4;
-    Py_ssize_t test_size = PyLong_AsSsize_t(PyLong_FromUnsignedLong(goodgrief));
-    printf("step 0.5\n");
-    PyObject * test_string = PyUnicode_New(test_size, 127);
+    //unsigned long goodgrief = 4;
+    //Py_ssize_t test_size = PyLong_AsSsize_t(PyLong_FromUnsignedLong(goodgrief));
+    //printf("step 0.5\n");
+    //PyObject * test_string = PyUnicode_New(test_size, 127);
     PyErr_Print();
     printf("step 1\n");
     if (PyUnicode_Check(string_obj)) {
