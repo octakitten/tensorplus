@@ -488,7 +488,7 @@ Tensor* load_tensor_wrapper(char* filepath, unsigned int len) {
 
 Tensor* load_image_tensor_wrapper(unsigned int len, unsigned int width, unsigned int height, unsigned int type, char* bytes) {
     unsigned int dims = 2;
-    unsigned int* domains[2] = [(width * 3), (height * 3)];
+    unsigned int* domains[2] = {(width * 3), (height * 3)};
     Tensor* tensor = create_tensor(&dims, domains, &type);
     if (type == 1) {
 	memcpy(tensor->data_short, load_image_data_short(bytes, tensor->size[0]), tensor->size[0]);
