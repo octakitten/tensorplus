@@ -170,12 +170,12 @@ Tensor* read_tensor_from_tpss(char* filepath, unsigned int len) {
     printf("step 2\n");
     memcpy(filepath2, filepath, len);
     printf("step 3\n");
-    filepath2[length] = '.';
-    filepath2[length + 1] = 't';
-    filepath2[length + 2] = 'p';
-    filepath2[length + 3] = 's';
-    filepath2[length + 4] = 's';
-    filepath2[length + 5] = '\0';
+    filepath2[len] = '.';
+    filepath2[len + 1] = 't';
+    filepath2[len + 2] = 'p';
+    filepath2[len + 3] = 's';
+    filepath2[len + 4] = 's';
+    filepath2[len + 5] = '\0';
     printf("step 4\n");
     FILE* tpss_file = fopen(filepath2, "rb");
     if (tpss_file == NULL) {
