@@ -5,13 +5,13 @@
 #include <stdlib.h>
 #include <math.h>
 #include <stdbool.h>
-#include "defines.h"
 //#include "rand.h"
 //#ifdef __cplusplus
 //extern "C" {
 //    #include "tensor.h"
 //}
 //#else
+#include "defines.h"
 #include "tensor.h"
 #include "tensor_short.h"
 #include "tensor_int.h"
@@ -20,6 +20,7 @@
 #include "tensor_long.h"
 #include "rand.h"
 #include "io.h"
+#include "img.h"
 //#endif
 #ifdef __DEBUG__
 #endif
