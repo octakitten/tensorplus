@@ -935,7 +935,7 @@ static PyObject * save(PyObject * self, PyObject * args) {
 
 static PyObject * load(PyObject * self, PyObject * args) {
     PyObject * string_obj;
-    if (!PyArg_ParseTuple(args, "s", &tensor_obj, &string_obj)) {
+    if (!PyArg_ParseTuple(args, "s", &string_obj)) {
         return NULL;
     }
 
