@@ -1,7 +1,7 @@
 from . import tps as _tp
 
-def create(size):
-    return _tp.create(size)
+def create(domains, datatype):
+    return _tp.create(domains, datatype)
 
 def destroy(tensor):
     _tp.destroy(tensor)
@@ -9,8 +9,8 @@ def destroy(tensor):
 def size(tensor, size):
     _tp.size(tensor, size)
     
-def create_ct(size):
-    return _tp.create_ct(size)
+def create_ct(domains, datatype):
+    return _tp.create_ct(domains, datatype)
 
 def destroy_ct(tensor):
     _tp.destroy_ct(tensor)
@@ -36,17 +36,17 @@ def ones(tensor):
 def fill(tensor, value):
     _tp.fill(tensor, value)
     
-def add(tensor, value, result):
-    _tp.add(tensor, value, result)
+def add(tensor, other, result):
+    _tp.add(tensor, other, result)
     
-def sub(tensor, value, result):
-    _tp.sub(tensor, value, result)
+def sub(tensor, other, result):
+    _tp.sub(tensor, other, result)
     
-def mul(tensor, value, result):
-    _tp.mul(tensor, value, result)
+def mul(tensor, other, result):
+    _tp.mul(tensor, other, result)
     
-def div(tensor, value, result):
-    _tp.div(tensor, value, result)
+def div(tensor, other, result):
+    _tp.div(tensor, other, result)
 
 def add_scalar(tensor, scalar, result):
     _tp.add_scalar(tensor, scalar, result)
@@ -63,14 +63,14 @@ def div_scalar(tensor, scalar, result):
 def transpose(tensor, result):
     _tp.transpose(tensor, result)
 
-def sum(tensor):
-    return _tp.sum(tensor)
+#def sum(tensor):
+#    return _tp.sum(tensor)
 
-def max(tensor, result):
-    return _tp.max(tensor)
+#def max(tensor, result):
+#    return _tp.max(tensor)
     
-def min(tensor, result):
-    return _tp.min(tensor)
+#def min(tensor, result):
+#    return _tp.min(tensor)
     
 def gradient(tensor, result):
     _tp.gradient(tensor, result)

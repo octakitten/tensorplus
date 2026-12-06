@@ -1,1 +1,1 @@
-from . import tps as _tps
+from . import tps

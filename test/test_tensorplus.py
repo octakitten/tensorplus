@@ -1,6 +1,6 @@
-from tensorplus import _tps as tp
-
+from tensorplus import tps as tp
 import pytest
+import os
 
 #tensor_size = 4
 #tensor = tp.create(tensor_size)
@@ -682,8 +682,8 @@ def test_randomize():
     tensor = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
     result2 = tp.create(tensor_domains, tensor_type)
-    lower_bound = -50
-    upper_bound = 50
+    lower_bound = -500
+    upper_bound = 500
     result2 = tp.create(tensor_domains, tensor_type)
     tp.zeros(tensor)
     tp.ones(result)
@@ -710,6 +710,22 @@ def test_randomize():
     assert num3 != num7
     assert num4 != num8
     return
+
+def test_save_and_load():
+    print("Testing save and load...")
+    tensor_dims = 1
+    tensor_domains = (4,)
+    tensor_type = 1
+    filepath2 = os.getcwd() + "testfile2"
+    tensor = tp.create(tensor_domains, tensor_type)
+    test_tensor = tp.create(tensor_domains, tensor_type)
+    tp.zeros(tensor)
+    tp.ones(test_tensor)
+    tp.save(tensor, filepath2)
+    test_tensor = tp.load(filepath2)
+    num = -1
+    num = tp.get(test_tensor, (0,))
+    assert num == 0
 
 
 
