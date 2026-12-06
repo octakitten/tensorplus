@@ -32,12 +32,12 @@ int save_tensor_to_tpss_short(unsigned int* dims, unsigned int* domains, unsigne
 
     char* filepath2 = (char*) malloc(sizeof(char) * (len + 6));
     memcpy(filepath2, filepath, len);
-    filepath2[length] = '.';
-    filepath2[length + 1] = 't';
-    filepath2[length + 2] = 'p';
-    filepath2[length + 3] = 's';
-    filepath2[length + 4] = 's';
-    filepath2[length + 5] = '\0';
+    filepath2[len] = '.';
+    filepath2[len + 1] = 't';
+    filepath2[len + 2] = 'p';
+    filepath2[len + 3] = 's';
+    filepath2[len + 4] = 's';
+    filepath2[len + 5] = '\0';
 
     FILE *tpss_file = fopen(filepath2, "wb");
     if (tpss_file == NULL) {
