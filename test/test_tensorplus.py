@@ -732,10 +732,11 @@ def test_save_and_load():
 def test_image():
     print("Testing image loading...")
     img = Image.open("testimg.png")
+    width, height = img.size
     img = img.convert("RGB")
     pixels = img.tobytes()
     tensor_type = 1
-    tensor = tp.image(pixels, tensor_type)
+    tensor = tp.image(pixels, width, height, tensor_type)
     num = -1
     num = tp.get(tensor, (5, 25))
     assert num < 256
