@@ -165,14 +165,24 @@ int save_tensor_to_tpss_long(unsigned int* dims, unsigned int* domains, unsigned
 
 Tensor* read_tensor_from_tpss(char* filepath) {
 
+
+    printf("step .1 in read\n");
     unsigned int length = (unsigned int) strlen(filepath);
+    printf("step .2 in read\n");
     char* filepath2 = (char*) malloc((length + 6) *  (sizeof(char)));
+    printf("step .3 in read\n");
     memcpy(filepath2, filepath, length);
+    printf("step .4 in read\n");
     filepath2[length] = '.';
+    printf("step .5 in read\n");
     filepath2[length + 1] = 't';
+    printf("step .6 in read\n");
     filepath2[length + 2] = 'p';
+    printf("step .7 in read\n");
     filepath2[length + 3] = 's';
+    printf("step .8 in read\n");
     filepath2[length + 4] = 's';
+    printf("step .9 in read\n");
     filepath2[length + 5] = '\0';
     printf("step 1 in read\n");
     FILE* tpss_file = fopen(filepath2, "rb");
