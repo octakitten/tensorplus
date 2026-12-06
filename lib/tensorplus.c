@@ -914,7 +914,7 @@ static PyObject * randomize(PyObject * self, PyObject * args) {
 static PyObject * save(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
     PyObject * string_obj;
-    if (!PyArg_ParseTuple(args, "Os", &tensor_obj, &string_obj)) {
+    if (!PyArg_ParseTuple(args, "Oz", &tensor_obj, &string_obj)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
