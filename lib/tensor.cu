@@ -204,37 +204,41 @@ void set_cpu_to_device_tensor(Tensor* tensor) {
     if (tensor->type[0] == 1) {
 	cudaMalloc((void **) &d_tensor->data_short, tensor->size[0] * sizeof(short));
 	cudaMemcpy(d_tensor->data_short, tensor->data_short, tensor->size[0] * sizeof(short), cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(tensor->data_short);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
 	cudaMalloc((void **) &d_tensor->data_int, tensor->size[0] * sizeof(int));
 	cudaMemcpy(d_tensor->data_int, tensor->data_int, tensor->size[0] * sizeof(int), cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(tensor->data_int);
     } else if (tensor->type[0] == 3) {
 	cudaMalloc((void **) &d_tensor->data_float, tensor->size[0] * sizeof(float));
 	cudaMemcpy(d_tensor->data_float, tensor->data_float, tensor->size[0] * sizeof(float), cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(tensor->data_float);
     } else if (tensor->type[0] == 4) {
 	cudaMalloc((void **) &d_tensor->data_double, tensor->size[0] * sizeof(double));
 	cudaMemcpy(d_tensor->data_double, tensor->data_double, tensor->size[0] * sizeof(double), cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(tensor->data_double);
     } else if (tensor->type[0] == 5) {
 	cudaMalloc((void **) &d_tensor->data_long, tensor->size[0] * sizeof(long));
 	cudaMemcpy(d_tensor->data_long, tensor->data_long, tensor->size[0] * sizeof(long), cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(tensor->data_long);
     } else {
 	//error out
     }
     printf("part 4\n");
-    cudaDeviceSynchronize();
-    printf("part 5\n");
-    free(tensor->data_short);
-    free(tensor->data_int);
-    free(tensor->data_float);
-    free(tensor->data_double);
-    free(tensor->data_long);
     free(tensor->size);
     free(tensor->dims);
     free(tensor->domains);
     free(tensor->type);
-    printf("part 6\n");
+    printf("part 5\n");
     tensor = d_tensor;
     d_tensor = NULL;
     free(d_tensor);
+    printf("part 6\n");
 }
 
 void set_device_to_cpu_tensor(Tensor* tensor) {
