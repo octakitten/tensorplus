@@ -980,7 +980,7 @@ static PyObject * image(PyObject * self, PyObject * args) {
     printf("part 4\n");
     char* bytes = (char*) malloc(sizeof(char) * (nlen));
     printf("part 5\n");
-    const char* pybytes = PyUnicode_AsUTF8(bytes_obj);
+    const char* pybytes = PyBytes_AsString(bytes_obj);
     printf("part 6\n");
     for (int i = 0; i < nlen; i++) {
         bytes[i] = pybytes[i];
