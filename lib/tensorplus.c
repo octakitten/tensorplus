@@ -968,10 +968,10 @@ static PyObject * image(PyObject * self, PyObject * args) {
     unsigned int width;
     unsigned int height;
     unsigned int type;
-    if (!PyArg_ParseTuple(args, "OIII", &string_obj, &width, &height, &type)) {
+    if (!PyArg_ParseTuple(args, "OIII", &bytes_obj, &width, &height, &type)) {
         return NULL;
     }
-    Py_ssize_t length = PyObject_Length(string_obj);
+    Py_ssize_t length = PyObject_Length(bytes_obj);
     PyObject * templen = PyLong_FromSsize_t(length);
     unsigned int nlen = PyLong_AsUnsignedLong(templen);
     char* bytes = (char*) malloc(sizeof(char) * (nlen));
