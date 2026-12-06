@@ -936,7 +936,7 @@ static PyObject * save(PyObject * self, PyObject * args) {
     unsigned int nlen = PyLong_AsUnsignedLong(templen);
     char* filepath = (char*) malloc(sizeof(char) * (1 + nlen));
     const char* pyfilepath = PyUnicode_AsUTF8(string_obj);
-    for (int i = 0; i < nlen + 1; i++) {
+    for (int i = 0; i < nlen; i++) {
         filepath[i] = pyfilepath[i];
     }
     save_tensor_wrapper(tensor, filepath, nlen);
@@ -953,9 +953,9 @@ static PyObject * load(PyObject * self, PyObject * args) {
     Py_ssize_t length = PyObject_Length(string_obj);
     PyObject * templen = PyLong_FromSsize_t(length);
     unsigned int nlen = PyLong_AsUnsignedLong(templen);
-    char* filepath = (char*) malloc(sizeof(char) * (1 + nlen));
+    char* filepath = (char*) malloc(sizeof(char) * (nlen));
     const char* pyfilepath = PyUnicode_AsUTF8(string_obj);
-    for (int i = 0; i < nlen + 1; i++) {
+    for (int i = 0; i < nlen; i++) {
         filepath[i] = pyfilepath[i];
     }
     Tensor* tensor = load_tensor_wrapper(filepath, nlen);
