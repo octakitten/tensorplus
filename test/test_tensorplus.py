@@ -718,12 +718,12 @@ def test_save():
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     tp.zeros(tensor)
-    filepath = os.getcwd() + "testfile.tpss"
+    filepath = os.getcwd() + "testfile"
     print(filepath)
     tp.save(tensor, filepath)
     test = False
     for file in os.listdir():
-        if file.endswith(".tpss"):
+        if file.endswith("testfile"):
             test = True
     assert test == True
 
