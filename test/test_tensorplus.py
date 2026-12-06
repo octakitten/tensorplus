@@ -718,7 +718,8 @@ def test_save():
     tensor_type = 1
     tensor = tp.create(tensor_domains, tensor_type)
     tp.zeros(tensor)
-    tp.save(tensor, "testfile")
+    filepath = "testfile"
+    tp.save(tensor, filepath)
     test = False
     for file in os.listdir():
         if file.endswith(".tpss"):
@@ -730,12 +731,13 @@ def test_load():
     tensor_dims = 1
     tensor_domains = (4,)
     tensor_type = 1
+    filepath2 = "testfile2"
     tensor = tp.create(tensor_domains, tensor_type)
     test_tensor = tp.create(tensor_domains, tensor_type)
     tp.zeros(tensor)
     tp.ones(test_tensor)
-    tp.save(tensor, "testfile2")
-    test_tensor = tp.load("testfile2")
+    tp.save(tensor, filepath2)
+    test_tensor = tp.load(filepath2)
     num = -1
     num = tp.get(test_tensor, (0,))
     assert num == 0
