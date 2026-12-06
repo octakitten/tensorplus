@@ -174,6 +174,7 @@ Tensor* read_tensor_from_tpss(char* filepath) {
     filepath2[length + 3] = 's';
     filepath2[length + 4] = 's';
     filepath2[length + 5] = '\0';
+    printf("step 1 in read\n");
     FILE* tpss_file = fopen(filepath2, "rb");
     if (tpss_file == NULL) {
         //error out
@@ -186,6 +187,7 @@ Tensor* read_tensor_from_tpss(char* filepath) {
     tensor->domains = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->size = (unsigned int*) malloc(sizeof(unsigned int));
     tensor->type = (unsigned int*) malloc(sizeof(unsigned int));
+    printf("step 2 in read\n");
     int readcheck = -1;
     readcheck = fread(tensor->dims, sizeof(unsigned int), 1, tpss_file);
     if (readcheck != 1) {
@@ -203,6 +205,7 @@ Tensor* read_tensor_from_tpss(char* filepath) {
     if (readcheck != 1) {
         perror("fread failed");
     }
+    printf("step 3 in read\n");
 
     if (tensor->type[0] == 1) {
         tensor->data_short = (short*) malloc(sizeof(short) * tensor->size[0]);
@@ -222,6 +225,7 @@ Tensor* read_tensor_from_tpss(char* filepath) {
     } else {
         //error here
     }
+    printf("step 4 in read\n");
     return tensor;
 }
 
