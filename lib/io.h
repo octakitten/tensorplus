@@ -200,13 +200,17 @@ Tensor* read_tensor_from_tpss(char* filepath, unsigned int len) {
     fread(tensor->size, sizeof(unsigned int), 1, tpss_file);
     fread(tensor->type, sizeof(unsigned int), 1, tpss_file);
     printf("step 7\n");
+    printf("dims: %d\n", tensor->dims);
+    printf("domains: %d\n", tensor->domains);
+    printf("size: %d\n", tensor->size);
+    printf("type: %d\n", tensor->type);
 
     if (tensor->type[0] == 1) {
         tensor->data_short = (short*) malloc(sizeof(short) * tensor->size[0]);
-        fread(tensor->data_short, (sizeof(short) * tensor->size[0]), tensor->size[0], tpss_file);
+        fread(tensor->data_short, sizeof(short), tensor->size[0], tpss_file);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         tensor->data_int = (int*) malloc(sizeof(int) * tensor->size[0]);
-        fread(tensor->data_int, (sizeof(int) * tensor->size[0]), tensor->size[0], tpss_file);
+        fread(tensor->data_int, sizeof(int), tensor->size[0], tpss_file);
     } else if (tensor->type[0] == 3) {
         tensor->data_float = (float*) malloc(sizeof(float)* tensor->size[0]);
         fread(tensor->data_float, (sizeof(float) * tensor->size[0]), tensor->size[0], tpss_file);
