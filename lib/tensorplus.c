@@ -274,11 +274,12 @@ static PyObject * get(PyObject * self, PyObject * args) {
     unsigned int ndims = PyLong_AsUnsignedLong(tempdims);
     tempdims = PyLong_FromUnsignedLong(ndims - 1);
     dims = PyLong_AsSsize_t(tempdims);
-    unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * dims);
+    unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * ndims);
     unsigned int index = 0;
     unsigned int size_check = 1;
     for (int i = 0; i < ndims; i++) {
         domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
+        size_check *= domains[i];
     }
     for (int i = 0; i < ndims; i++) {
         unsigned int temp = domains[ndims - i - 1];
