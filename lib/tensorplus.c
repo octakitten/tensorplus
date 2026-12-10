@@ -275,14 +275,18 @@ static PyObject * get(PyObject * self, PyObject * args) {
     tempdims = PyLong_FromUnsignedLong(ndims - 1);
     dims = PyLong_AsSsize_t(tempdims);
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * dims);
-    unsigned int size = 1;
     unsigned int index = 0;
+    unsigned int size_check = 1;
     for (int i = 0; i < ndims; i++) {
         domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
-        size *= domains[i];
-        //index += size;
     }
-    index = size;
+    for (int i = 0; i < ndims; i++) {
+        unsigned int temp = domains[ndims - i - 1];
+        for (int j = (i + 1); j < ndims; i++) {
+            temp *= tensor->domains[ndims - j - 1] + 1;
+        }
+        index += temp;
+    }
     if (tensor == NULL) return NULL;
     value->type = (unsigned int*) malloc(sizeof(unsigned int));
     value->type[0] = tensor->type[0];
@@ -963,6 +967,37 @@ static PyObject * load(PyObject * self, PyObject * args) {
     return PyCapsule_New(tensor, "Tensor", NULL);
 }
 
+static PyObject * image(PyObject * self, PyObject * args) {
+    PyObject * bytes_obj;
+    unsigned int width;
+    unsigned int height;
+    unsigned int type;
+    if (!PyArg_ParseTuple(args, "OIII", &bytes_obj, &width, &height, &type)) {
+        return NULL;
+    }
+    printf("part 1\n");
+    Py_ssize_t length = PyObject_Length(bytes_obj);
+    printf("part 2\n");
+    PyObject * templen = PyLong_FromSsize_t(length);
+    printf("part 3\n");
+    unsigned int nlen = PyLong_AsUnsignedLong(templen);
+    printf("part 4\n");
+    char* bytes = (char*) malloc(sizeof(char) * (nlen));
+    printf("part 5\n");
+    const char* pybytes = PyBytes_AsString(bytes_obj);
+    printf("part 6\n");
+    for (int i = 0; i < nlen; i++) {
+        bytes[i] = pybytes[i];
+    }
+    printf("part 7\n");
+    Tensor* tensor = load_image_tensor_wrapper(nlen, width, height, type, bytes);
+    printf("part 8\n");
+    free(bytes);
+    printf("part 9\n");
+    return PyCapsule_New(tensor, "Tensor", NULL);
+}
+
+
 static PyMethodDef tps_methods[] = {
     {"create", create, METH_VARARGS, "Creates a tensor"},
     {"destroy", destroy, METH_VARARGS, "Destroys a tensor"},
@@ -1008,6 +1043,7 @@ static PyMethodDef tps_methods[] = {
     {"randomize", randomize, METH_VARARGS, "Randomizes the tensor's values between two bounds"},
     {"save", save, METH_VARARGS, "Saves a tensor to a .tpss file at a given location"},
     {"load", load, METH_VARARGS, "Loads a tensor from a .tpss file at a given location"},
+    {"image", image, METH_VARARGS, "Loads an image from a Python bytes object into a tensor of the same size"},
     {NULL, NULL, 0, NULL}
 };
 

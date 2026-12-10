@@ -106,3 +106,4 @@ void negate_tensor_wrapper(Tensor* tensor, Tensor* result);
 void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_number* upper_bound, Tensor* result);
 void save_tensor_wrapper(Tensor* tensor, char* filepath, unsigned int len);
 Tensor* load_tensor_wrapper(char* filepath, unsigned int len);
+Tensor* load_image_tensor_wrapper(unsigned int len, unsigned int width, unsigned int height, unsigned int type, char* bytes);

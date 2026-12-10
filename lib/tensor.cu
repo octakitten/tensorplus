@@ -5,13 +5,13 @@
 #include <stdlib.h>
 #include <math.h>
 #include <stdbool.h>
-#include "defines.h"
 //#include "rand.h"
 //#ifdef __cplusplus
 //extern "C" {
 //    #include "tensor.h"
 //}
 //#else
+#include "defines.h"
 #include "tensor.h"
 #include "tensor_short.h"
 #include "tensor_int.h"
@@ -20,6 +20,7 @@
 #include "tensor_long.h"
 #include "rand.h"
 #include "io.h"
+#include "img.h"
 //#endif
 #ifdef __DEBUG__
 #endif
@@ -190,43 +191,54 @@ void get_tensor_size_wrapper(Tensor* tensor, unsigned int* size) {
 }
 
 void set_cpu_to_device_tensor(Tensor* tensor) {
+    printf("checking whats wrong with set cpu to device func\n");
     if (check_if_cuda_tensor(tensor)) {
 	//error out
     }
     Tensor* d_tensor = (Tensor*) malloc(sizeof(Tensor));
+    printf("part 1\n");
     cudaMalloc((void **) &d_tensor->size, sizeof(unsigned int));
+    printf("part 2\n");
     cudaMemcpy(d_tensor->size, tensor->size, sizeof(unsigned int), cudaMemcpyHostToDevice);
+    printf("part 3\n");
     if (tensor->type[0] == 1) {
 	cudaMalloc((void **) &d_tensor->data_short, tensor->size[0] * sizeof(short));
 	cudaMemcpy(d_tensor->data_short, tensor->data_short, tensor->size[0] * sizeof(short), cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(tensor->data_short);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
 	cudaMalloc((void **) &d_tensor->data_int, tensor->size[0] * sizeof(int));
 	cudaMemcpy(d_tensor->data_int, tensor->data_int, tensor->size[0] * sizeof(int), cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(tensor->data_int);
     } else if (tensor->type[0] == 3) {
 	cudaMalloc((void **) &d_tensor->data_float, tensor->size[0] * sizeof(float));
 	cudaMemcpy(d_tensor->data_float, tensor->data_float, tensor->size[0] * sizeof(float), cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(tensor->data_float);
     } else if (tensor->type[0] == 4) {
 	cudaMalloc((void **) &d_tensor->data_double, tensor->size[0] * sizeof(double));
 	cudaMemcpy(d_tensor->data_double, tensor->data_double, tensor->size[0] * sizeof(double), cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(tensor->data_double);
     } else if (tensor->type[0] == 5) {
 	cudaMalloc((void **) &d_tensor->data_long, tensor->size[0] * sizeof(long));
 	cudaMemcpy(d_tensor->data_long, tensor->data_long, tensor->size[0] * sizeof(long), cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(tensor->data_long);
     } else {
 	//error out
     }
-    cudaDeviceSynchronize();
-    free(tensor->data_short);
-    free(tensor->data_int);
-    free(tensor->data_float);
-    free(tensor->data_double);
-    free(tensor->data_long);
+    printf("part 4\n");
     free(tensor->size);
     free(tensor->dims);
     free(tensor->domains);
     free(tensor->type);
+    printf("part 5\n");
     tensor = d_tensor;
     d_tensor = NULL;
     free(d_tensor);
+    printf("part 6\n");
 }
 
 void set_device_to_cpu_tensor(Tensor* tensor) {
@@ -482,6 +494,29 @@ Tensor* load_tensor_wrapper(char* filepath, unsigned int len) {
     Tensor* tensor = create_device_tensor(temptensor->dims, temptensor->domains, temptensor->type);
     copy_cpu_to_device_tensor(temptensor, tensor);
     free(temptensor);
+    return tensor;
+}
+
+Tensor* load_image_tensor_wrapper(unsigned int len, unsigned int width, unsigned int height, unsigned int type, char* bytes) {
+    unsigned int dims = 2;
+    unsigned int domains[2];
+    domains[0] = width;
+    domains[1] = height;
+    Tensor* tensor = create_tensor(&dims, domains, &type);
+    if (type == 1) {
+	memcpy(tensor->data_short, load_image_data_short(bytes, tensor->size[0]), tensor->size[0]);
+    } else if (type == 2 || type == 0) {
+	memcpy(tensor->data_int, load_image_data_int(bytes, tensor->size[0]), tensor->size[0]);
+    } else if (type == 3) {
+	memcpy(tensor->data_float, load_image_data_float(bytes, tensor->size[0]), tensor->size[0]);
+    } else if (type == 4) {
+	memcpy(tensor->data_double, load_image_data_double(bytes, tensor->size[0]), tensor->size[0]);
+    } else if (type == 5) {
+	memcpy(tensor->data_long, load_image_data_long(bytes, tensor->size[0]), tensor->size[0]);
+    } else {
+	//error handling
+    }
+    set_cpu_to_device_tensor(tensor);
     return tensor;
 }
     

@@ -1,6 +1,7 @@
 from tensorplus import tps as tp
 import pytest
 import os
+from PIL import Image
 
 #tensor_size = 4
 #tensor = tp.create(tensor_size)
@@ -726,7 +727,21 @@ def test_save_and_load():
     num = -1
     num = tp.get(test_tensor, (0,))
     assert num == 0
+    return
 
+def test_image():
+    print("Testing image loading...")
+    img = Image.open("testimg.png")
+    width, height = img.size
+    img = img.convert("RGB")
+    pixels = img.tobytes()
+    tensor_type = 1
+    tensor = tp.image(pixels, width, height, tensor_type)
+    num = -1
+    num = tp.get(tensor, (5, 5))
+    assert num < 256
+    assert num > -128
+    return
 
 
 #tp.destroy(tensor)
