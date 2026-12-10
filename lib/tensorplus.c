@@ -275,14 +275,18 @@ static PyObject * get(PyObject * self, PyObject * args) {
     tempdims = PyLong_FromUnsignedLong(ndims - 1);
     dims = PyLong_AsSsize_t(tempdims);
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * dims);
-    unsigned int size = 1;
     unsigned int index = 0;
+    unsigned int size_check = 1;
     for (int i = 0; i < ndims; i++) {
         domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
-        size *= domains[i];
-        //index += size;
     }
-    index = size;
+    for (int i = 0; i < ndims; i++) {
+        unsigned int temp = domains[ndims - i - 1];
+        for (int j = (i + 1); j < ndims; i++) {
+            temp *= tensor->domains[ndims - j - 1] + 1;
+        }
+        index += temp;
+    }
     if (tensor == NULL) return NULL;
     value->type = (unsigned int*) malloc(sizeof(unsigned int));
     value->type[0] = tensor->type[0];
