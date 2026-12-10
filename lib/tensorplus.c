@@ -284,7 +284,7 @@ static PyObject * get(PyObject * self, PyObject * args) {
     for (int i = 0; i < ndims; i++) {
         unsigned int temp = domains[ndims - i - 1];
         for (int j = (i + 1); j < ndims; i++) {
-            temp *= tensor->domains[ndims - j - 1] + 1;
+            temp *= tensor->domains[ndims - j - 1];
         }
         index += temp;
     }
