@@ -579,10 +579,10 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	printf("Tensor size mismatch error.\n");
 	return;
     }
-    if (!(lower_bound->type == upper_bound->type)) {
+    if (!(lower_bound->type[0] == upper_bound->type[0])) {
 	printf("Error: randomize bounds are not same type\n");
-	printf("lower bound was: %d\n", lower_bound);
-	printf("upper bound was: %d\n", upper_bound);
+	printf("lower bounds type was: %d\n", lower_bound->type[0]);
+	printf("upper bounds type was: %d\n", upper_bound->type[0]);
 	return;
     }
     unsigned int* tmpsize = (unsigned int*) malloc(sizeof(unsigned int));
