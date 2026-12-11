@@ -31,36 +31,6 @@ typedef struct {
     long* nlong;
 } Tps_number;
 
-/**
-typedef struct {
-    short* data;
-} Tensor_short;
-
-typedef struct {
-    int* data;
-} Tensor_int;
-
-typedef struct {
-    float* data;
-} Tensor_float;
-
-typedef struct {
-    double* data;
-} Tensor_double;
-
-typedef struct {
-    long* data;
-} Tensor_long;
-
-typedef struct {
-    unsigned int* type;
-    unsigned int* dims;
-    unsigned int* domains;
-    void* data;
-} Tensor_multi;
-**/
-
-
 Tensor* create_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type);
 void destroy_tensor(Tensor* tensor);
 Tensor* create_device_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type);
