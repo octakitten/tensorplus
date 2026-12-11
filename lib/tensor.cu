@@ -519,6 +519,47 @@ Tensor* load_image_tensor_wrapper(unsigned int len, unsigned int width, unsigned
     set_cpu_to_device_tensor(tensor);
     return tensor;
 }
+
+bool check_tensor_size(Tensor* tensor, Tensor* other) {
+    if (tensor->dims[0] == other->dims[0]) {
+	unsigned int size1 =  1;
+	unsigned int size2 =  1;
+	for (int i = 0; i < tensor->dims[0]; i++) {
+	    size1 *= tensor->domains[i];
+	    size2 *= other->domains[i];
+	}
+	if (size1 == size2) {
+	    return true;
+	}
+    } else {
+	return false;
+    }
+    return false;
+}
+
+bool check_tensor_dims(Tensor* tensor, Tensor* other) {
+    if (tensor->dims[0] == other->dims[0]) {
+	bool check = true;
+	for (int i = 0; i < tensor->dims[0]; i++) {
+	    if (tensor->domains[i] != other->domains[i]) {
+		check = false;
+	    }
+	}
+        return check;
+    } else {
+	return false;
+    }
+    return false;
+}
+
+bool check_tensor_type(Tensor* tensor, Tensor* other) {
+    if (tensor->type[0] == other->type[0]) {
+	return true;
+    } else {
+	return false;
+    }
+    return false;
+}
     
 /**
 void init_cpu_tensor(Tensor* tensor, unsigned int size) {
@@ -530,11 +571,17 @@ void init_cpu_tensor(Tensor* tensor, unsigned int size) {
 **/
 
 void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_number* upper_bound, Tensor* result) {
-    if (tensor->type[0] != result->type[0]) {
-	//error handling
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     if (!(lower_bound->type == upper_bound->type)) {
-	//error handling
+	printf("Error: randomize bounds are not same type\n");
+	return;
     }
     unsigned int* tmpsize = (unsigned int*) malloc(sizeof(unsigned int));
     cudaMemcpy(tmpsize, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -582,8 +629,13 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void negate_tensor_wrapper(Tensor* tensor, Tensor* result) {
-    if (tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size = 0;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -644,8 +696,29 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void vector_add_wrapper( Tensor* tensor,  Tensor* other,  Tensor* vectors,  Tensor* result) {
-    if (tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, other)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, vectors)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, other)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, vectors)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size = 0;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -706,8 +779,29 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void vector_sub_wrapper( Tensor* tensor,  Tensor* other,  Tensor* vectors,  Tensor* result) {
-    if (tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, other)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, vectors)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, other)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, vectors)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size = 0;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -768,10 +862,31 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void vector_mul_wrapper( Tensor* tensor,  Tensor* other,  Tensor* vectors,  Tensor* result) {
-    if (tensor->type[0] != result->type[0]) {
-	//throw an error and quit
-    }
     unsigned int size = 0;
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, other)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, vectors)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, other)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, vectors)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
@@ -830,10 +945,31 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void vector_div_wrapper( Tensor* tensor,  Tensor* other,  Tensor* vectors,  Tensor* result) {
-    if (tensor->type[0] != result->type[0]) {
-	//throw an error and quit
-    }
     unsigned int size = 0;
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, other)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, vectors)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, other)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, vectors)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
@@ -892,8 +1028,29 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void vector_gate_wrapper( Tensor* tensor,  Tensor* other,  Tensor* vectors,  Tensor* result) {
-    if (tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, other)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, vectors)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, other)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, vectors)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size = 0;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -1072,8 +1229,21 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void vector_sort_tensor_wrapper( Tensor* tensor, Tensor* vectors,  Tensor* result)  {
-    if (tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, vectors)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, vectors)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size = 0;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -1421,8 +1591,21 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void add_tensor_wrapper( Tensor* tensor,  Tensor* other,  Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, other)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, other)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
 
     unsigned int size = 0;
@@ -1483,8 +1666,21 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void sub_tensor_wrapper( Tensor* tensor,  Tensor* other,  Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, other)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, other)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size = 0;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -1544,8 +1740,21 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void mul_tensor_wrapper( Tensor* tensor,  Tensor* other,  Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, other)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, other)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size = 0;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -1604,10 +1813,23 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
     }
 }
 /** extern "C" **/ void div_tensor_wrapper( Tensor* tensor,  Tensor* other,  Tensor* result) {
-
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
     }
+    if (!check_tensor_type(tensor, other)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, other)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+
     unsigned int size = 0;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
@@ -1665,8 +1887,13 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
     }
 }
 /** extern "C" **/ void add_scalar_tensor_wrapper(Tensor* tensor, Tps_number* value, Tensor* result) {
-    if (tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
 
     unsigned int size;
@@ -1743,8 +1970,13 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void sub_scalar_tensor_wrapper(Tensor* tensor, Tps_number* value, Tensor* result) {
-    if (tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
 
     unsigned int size;
@@ -1821,8 +2053,13 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void mul_scalar_tensor_wrapper(Tensor* tensor, Tps_number* value, Tensor* result) {
-    if (tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
 
     unsigned int size;
@@ -1899,8 +2136,13 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void div_scalar_tensor_wrapper(Tensor* tensor, Tps_number* value, Tensor* result) {
-    if (tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
 
     unsigned int size;
@@ -1977,8 +2219,13 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void transpose_tensor_wrapper(Tensor* tensor, Tensor* result) {
-    if (tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -2105,8 +2352,13 @@ void min_tensor_wrapper(Tensor* tensor, short* result) {
 **/
 
 void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
-    if (tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -2166,8 +2418,21 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 }
 
 /** extern "C" **/ void gate_tensor_wrapper(Tensor* tensor, Tensor* booleans, Tensor* result) {
-    if (tensor->type[0] != booleans->type[0] || tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, booleans)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, booleans)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -2227,8 +2492,21 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 }
 
 /** extern "C" **/ void vector_resize_tensor_wrapper(Tensor* tensor, Tensor* vectors, Tensor* result) {
-    if (tensor->type[0] != vectors->type[0] || tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, vectors)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, vectors)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -2288,8 +2566,21 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 }
 
 /** extern "C" **/ void lesser_tensor_wrapper(Tensor* tensor, Tensor* other, Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, other)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, other)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -2349,8 +2640,21 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 }
 
 /** extern "C" **/ void greater_tensor_wrapper(Tensor* tensor, Tensor* other, Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, other)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, other)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -2410,8 +2714,21 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 }
 
 /** extern "C" **/ void lesser_equals_tensor_wrapper(Tensor* tensor, Tensor* other, Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, other)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, other)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -2471,8 +2788,21 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 }
 
 /** extern "C" **/ void greater_equals_tensor_wrapper(Tensor* tensor, Tensor* other, Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, other)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, other)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -2532,8 +2862,21 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 }
 
 /** extern "C" **/ void equals_tensor_wrapper(Tensor* tensor, Tensor* other, Tensor* result) {
-    if (tensor->type[0] != other->type[0] || tensor->type[0] != result->type[0]) {
-	//throw an error and quit
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_type(tensor, other)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, other)) {
+	printf("Tensor size mismatch error.\n");
+	return;
     }
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
@@ -2593,6 +2936,14 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 }
 
 /** extern "C" **/ void tensor_enlarge_wrapper(Tensor* tensor, unsigned int* scale_factor, Tensor* result) {
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     unsigned int* device_scale = NULL;
