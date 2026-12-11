@@ -289,7 +289,7 @@ static PyObject * get(PyObject * self, PyObject * args) {
             temp *= tensor->domains[ndims - j - 1];
         }
         index += temp;
-        printf("index is now...  %d\n", index);
+        printf("index is now...  %u\n", index);
     }
     if (tensor == NULL) return NULL;
     value->type = (unsigned int*) malloc(sizeof(unsigned int));
