@@ -1,10 +1,10 @@
 #pragma once
-//#include <math.h>
+#include <math.h>
 #include <stdio.h>
-//#include <stdlib.h>
-//#include <string.h>
-//#include <errno.h>
-//#include <fcntl.h>
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
+#include <fcntl.h>
 #include <unistd.h>
 
 //void randomize_short(short*& value, short* lower_bound, short* upper_bound);
