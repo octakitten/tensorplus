@@ -1,4 +1,4 @@
-from tensorplus import tps as tp
+import tensorplus as tp
 import pytest
 import os
 from PIL import Image
