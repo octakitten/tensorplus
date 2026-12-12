@@ -405,6 +405,7 @@ void gradient_tensor_short(unsigned int* size, unsigned int* dims, unsigned int*
     unsigned int temp2 = 1;
     unsigned int get_index[dims[0]];
     for (int i = dims[0]; i > 0; i--) {
+        unsigned int count = 0;
         temp = 0;
         temp2 = 1;
         for (int j = i - 1; j > 0; j--) {
@@ -412,12 +413,15 @@ void gradient_tensor_short(unsigned int* size, unsigned int* dims, unsigned int*
             count++;
         }
         //temp *= temp2;
-        while (temp < index) {
+        while (temp <= index) {
             temp += temp2;
             count++;
         }
         //temp = temp / temp2;
-        count--;
+        if (temp > index) {
+            count--;
+        }
+        //count--;
         get_index[i - 1] = count;
     }
 
@@ -427,7 +431,7 @@ void gradient_tensor_short(unsigned int* size, unsigned int* dims, unsigned int*
         temp2 = 0;
         for (int i = 0; i < dims[0]; i++) {
             temp = get_index[dims[0] - i - 1];
-            for (int j = (i + 1); j < ndims; j++) {
+            for (int j = (i + 1); j < dims; j++) {
                 temp *= domains[dims[0] - j - 1];
             }
             temp2 += temp;
