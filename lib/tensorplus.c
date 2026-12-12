@@ -591,7 +591,7 @@ static PyObject * min(PyObject * self, PyObject * args) {
 static PyObject * gradient(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
     PyObject * result_obj;
-    unsigned in* dimension = (unsigned int*) malloc(sizeof(unsigned int));
+    unsigned int* dimension = (unsigned int*) malloc(sizeof(unsigned int));
     if (!PyArg_ParseTuple(args, "OIO", &tensor_obj, dimension, &result_obj)) {
         return NULL;
     }
