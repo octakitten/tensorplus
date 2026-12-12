@@ -54,7 +54,7 @@ void transpose_tensor_wrapper( Tensor* tensor,  Tensor* result);
 void sum_tensor_wrapper( Tensor* tensor,  Tps_number* result);
 void max_tensor_wrapper( Tensor* tensor,  Tps_number* result);
 void min_tensor_wrapper( Tensor* tensor,  Tps_number* result);
-void gradient_tensor_wrapper( Tensor* tensor,  Tensor* result);
+void gradient_tensor_wrapper( Tensor* tensor, unsigned int* gradient_dim,  Tensor* result);
 void gate_tensor_wrapper( Tensor* tensor,  Tensor* booleans,  Tensor* result);
 void vector_sort_tensor_wrapper( Tensor* tensor,  Tensor* vectors,  Tensor* result);
 void vector_add_wrapper( Tensor* tensor, Tensor* other, Tensor* vectors, Tensor* result);
