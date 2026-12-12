@@ -431,7 +431,7 @@ void gradient_tensor_short(unsigned int* size, unsigned int* dims, unsigned int*
         temp2 = 0;
         for (int i = 0; i < dims[0]; i++) {
             temp = get_index[dims[0] - i - 1];
-            for (int j = (i + 1); j < dims; j++) {
+            for (int j = (i + 1); j < dims[0]; j++) {
                 temp *= domains[dims[0] - j - 1];
             }
             temp2 += temp;
