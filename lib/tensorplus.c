@@ -591,14 +591,15 @@ static PyObject * min(PyObject * self, PyObject * args) {
 static PyObject * gradient(PyObject * self, PyObject * args) {
     PyObject * tensor_obj;
     PyObject * result_obj;
-    if (!PyArg_ParseTuple(args, "OO", &tensor_obj, &result_obj)) {
+    unsigned in* dimension = (unsigned int*) malloc(sizeof(unsigned int));
+    if (!PyArg_ParseTuple(args, "OIO", &tensor_obj, dimension, &result_obj)) {
         return NULL;
     }
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
     Tensor* result = (Tensor*) PyCapsule_GetPointer(result_obj, "Tensor");
     if (tensor == NULL) return NULL;
     if (result == NULL) return NULL;
-    gradient_tensor_wrapper(tensor, result);
+    gradient_tensor_wrapper(tensor, dimension, result);
     return Py_BuildValue("");
 }
 

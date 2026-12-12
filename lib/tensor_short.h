@@ -396,15 +396,51 @@ void min_tensor(unsigned int* size, short* src, short* result) {
 **/
 
 __global__
-void gradient_tensor_short(unsigned int* size, short* src, short* result) {
+void gradient_tensor_short(unsigned int* size, unsigned int* dims, unsigned int* domains, unsigned int* get_dim, short* src, short* result) {
     extern __shared__ short tmp[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
-    if (index < size[0] - 1) {
-        tmp[block_index] = src[index + 1] - src[index];
-    } else if (index == size[0] - 1) {
-        tmp[block_index] = src[0] - src[index];
+    //unsigned int tmp_index = 0;
+    unsigned int temp = 0;
+    unsigned int temp2 = 1;
+    unsigned int get_index[dims[0]];
+    for (int i = dims[0]; i > 0; i--) {
+        temp = 0;
+        temp2 = 1;
+        for (int j = i - 1; j > 0; j--) {
+            temp2 *= domains[j];
+            count++;
+        }
+        //temp *= temp2;
+        while (temp < index) {
+            temp += temp2;
+            count++;
+        }
+        //temp = temp / temp2;
+        count--;
+        get_index[i - 1] = count;
     }
+
+    get_index[get_dim[0]] += 1;
+
+    if (get_index[get_dim[0]] <= domains[get_dim[0]]) {
+        temp2 = 0;
+        for (int i = 0; i < dims[0]; i++) {
+            temp = get_index[dims[0] - i - 1];
+            for (int j = (i + 1); j < ndims; j++) {
+                temp *= domains[dims[0] - j - 1];
+            }
+            temp2 += temp;
+        }
+        if (index < size[0] - 1) {
+            tmp[block_index] = src[temp2] - src[index];
+        } else if (index == size[0] - 1) {
+            tmp[block_index] = 0;
+        }
+    } else {
+        tmp[block_index] = 0;
+    }
+
     __syncthreads();
     result[index] = tmp[block_index];
 }

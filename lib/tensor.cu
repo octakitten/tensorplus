@@ -2353,7 +2353,7 @@ void min_tensor_wrapper(Tensor* tensor, short* result) {
 }
 **/
 
-void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
+void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor* result) {
     if (!check_tensor_type(tensor, result)) {
 	printf("Tensor type mismatch error.\n");
 	return;
@@ -2362,16 +2362,22 @@ void gradient_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
+    unsigned int device_dims;
+    cudaError_t err = cudaMemcpy(&device_dims, tensor->dims, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    unsigned int device_domains;
+    cudaError_t err = cudaMemcpy(&device_domains, tensor->domains, (sizeof(unsigned int) * tensor->size[0]), cudaMemcpyDeviceToHost);
+    unsigned int device_gradient_dim;
+    cudaError_t err = cudaMemcpy(&device_gradient_dim, gradient_dim, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     if (tensor->type[0] == 1) {
 	if (size < THREADS_PER_BLOCK) {
-	    gradient_tensor_short<<<1, size>>>(tensor->size, tensor->data_short, result->data_short);
+	    gradient_tensor_short<<<1, size>>>(tensor->size, device_dims, device_domains, device_gradient_dim, tensor->data_short, result->data_short);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
-	    gradient_tensor_short<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, result->data_short);
+	    gradient_tensor_short<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, device_dims, device_domains, device_gradient_dim,  tensor->data_short, result->data_short);
 	} else {
-	    gradient_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, result->data_short);
+	    gradient_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, device_dims, device_domains, device_gradient_dim,  tensor->data_short, result->data_short);
 	}
 	err = cudaDeviceSynchronize();
 	//case int includes case default
