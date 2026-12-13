@@ -1355,7 +1355,8 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
     
     if (tensor->type[0] == 1) {
 	short* data_temp = (short*) malloc(sizeof(short) * tensor->size[0]);
-	err = cudaMemcpy(data_temp, tensor->data_short, sizeof(unsigned int) * tensor->size[0], cudaMemcpyDeviceToHost);
+	printf("got through data_temp malloc\n");
+	err = cudaMemcpy(data_temp, tensor->data_short, sizeof(short) * tensor->size[0], cudaMemcpyDeviceToHost);
 	printf("Error 2 maybe: %s\n", cudaGetErrorString(err));
 	err = cudaDeviceSynchronize();
 	printf("Error 3 maybe: %s\n", cudaGetErrorString(err));
