@@ -282,6 +282,7 @@ def test_gradient():
     num6 = -1
     num5 = tp.get(result, (1,1,1))
     num6 = tp.get(result, (2,1,1))
+    tp.print(result2)
     assert num == 1
     assert num2 == 1
     assert num3 == 1
