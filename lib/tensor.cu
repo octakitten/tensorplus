@@ -2393,6 +2393,7 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
                 count--;
             }
 	    leftover -= temp - temp2;
+	    printf("the leftovers are now %u\n", leftover);
             indices[(index * tensor->dims[0]) + i - 1] = count;
         }
         indices[(index * tensor->dims[0]) + gradient_dim[0]] += 1;
