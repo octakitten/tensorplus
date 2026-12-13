@@ -1312,23 +1312,23 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
     //printf("Error: %s\n", cudaGetErrorString(err));
     //printf("Tensor size: %d\n", size);
     if (tensor->type[0] == 1) {
-	print_tensor_short<<<1, 4>>>(tensor->size, tensor->data_short);
+	print_tensor_short<<<1, size>>>(tensor->size, tensor->data_short);
 	err = cudaDeviceSynchronize();
     }
     if (tensor->type[0] == 2 || tensor->type[0] == 0) {
-	print_tensor_int<<<1, 4>>>(tensor->size, tensor->data_int);
+	print_tensor_int<<<1, size>>>(tensor->size, tensor->data_int);
 	err = cudaDeviceSynchronize();
     }
     if (tensor->type[0] == 3) {
-	print_tensor_float<<<1, 4>>>(tensor->size, tensor->data_float);
+	print_tensor_float<<<1, size>>>(tensor->size, tensor->data_float);
 	err = cudaDeviceSynchronize();
     }
     if (tensor->type[0] == 4) {
-	print_tensor_double<<<1, 4>>>(tensor->size, tensor->data_double);
+	print_tensor_double<<<1, size>>>(tensor->size, tensor->data_double);
 	err = cudaDeviceSynchronize();
     }
     if (tensor->type[0] == 5) {
-	print_tensor_long<<<1, 4>>>(tensor->size, tensor->data_long);
+	print_tensor_long<<<1, size>>>(tensor->size, tensor->data_long);
 	err = cudaDeviceSynchronize();
     }
 }
