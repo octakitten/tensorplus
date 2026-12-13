@@ -397,13 +397,15 @@ void min_tensor(unsigned int* size, short* src, short* result) {
 
 __global__
 void gradient_tensor_short(unsigned int* size, unsigned int* dims, unsigned int* domains, unsigned int* get_dim, short* src, short* result) {
-    extern __shared__ short tmp[];
+    extern __shared__ char memory[];
+    short* tmp = (short*)memory;
+    unsigned int* get_index = (unsigned int*)(memory + sizeof(short) * size[0];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     //unsigned int tmp_index = 0;
     unsigned int temp = 0;
     unsigned int temp2 = 1;
-    extern __shared__ unsigned int get_index[];
+    //extern __shared__ unsigned int get_index[];
     if (index < size[0]) {
         for (int i = dims[0]; i > 0; i--) {
             unsigned int count = 0;
