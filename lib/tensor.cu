@@ -2373,8 +2373,8 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     //, (sizeof(unsigned int) * (10 + tensor->dims[0] + (size * tensor->dims[0]))) + (sizeof(short) * 2 * tensor->size[0])
-    unsigned int* indices = (unsigned int*) malloc(sizeof(unsigned int) * size[0]);
-    for (int index = 0; index < size[0]; index++) {
+    unsigned int* indices = (unsigned int*) malloc(sizeof(unsigned int) * size);
+    for (int index = 0; index < size; index++) {
         for (int i = tensor->dims[0]; i > 0; i--) {
             unsigned int count = 0;
             unsigned int temp = 0;
@@ -2401,8 +2401,8 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
 	}
     }
     unsigned int* device_indices = NULL;
-    err = cudaMalloc((void**) &device_indices, sizeof(unsigned int) * size[0]);
-    err = cudaMemcpy(device_indices, indices, sizeof(unsigned int * size[0], cudaMemcpyHostToDevice);
+    err = cudaMalloc((void**) &device_indices, sizeof(unsigned int) * size);
+    err = cudaMemcpy(device_indices, indices, sizeof(unsigned int * size, cudaMemcpyHostToDevice);
 
     //unsigned int* device_scale = NULL;
     //cudaMalloc((void**) &device_scale, sizeof(unsigned int));
