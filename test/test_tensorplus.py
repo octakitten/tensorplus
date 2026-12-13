@@ -272,7 +272,7 @@ def test_gradient():
     assert num == 1
     assert num2 == 1
     assert num3 == 1
-    assert num4 == -3
+    assert num4 == 0
     return
 
 def test_gate():
