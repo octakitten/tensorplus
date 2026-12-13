@@ -1348,7 +1348,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
     
     unsigned int size = 0;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
-    printf("Error 1 maybe: %s\n", cudaGetErrorString(err));
+    //printf("Error 1 maybe: %s\n", cudaGetErrorString(err));
     
     //printf("Error: %s\n", cudaGetErrorString(err));
     //printf("Tensor size: %d\n", size);
