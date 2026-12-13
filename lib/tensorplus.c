@@ -215,16 +215,18 @@ static PyObject * set(PyObject * self, PyObject * args) {
     tempdims = PyLong_FromUnsignedLong(ndims - 1);
     dims = PyLong_AsSsize_t(tempdims);
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * ndims);
-    unsigned int size = 1;
     unsigned int index = 0;
     for (int i = 0; i < ndims; i++) {
         domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
-        //printf("domains right now is: %d\n", domains[i]);
-        size *= domains[i];
-        //index += size;
+    }
+    for (int i = 0; i < ndims; i++) {
+        unsigned int temp = domains[ndims - i - 1];
+        for (int j = (i + 1); j < ndims; j++) {
+            temp *= tensor->domains[ndims - j - 1];
+        }
+        index += temp;
     }
     //printf("index its going to iiiis... %d\n", size);
-    index = size;
     if (tensor == NULL) return NULL;
     Tps_number* nset = (Tps_number*) malloc(sizeof(Tps_number));
     nset->type = (unsigned int*) malloc(sizeof(unsigned int));
