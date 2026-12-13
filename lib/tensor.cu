@@ -1354,13 +1354,13 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
     //printf("Tensor size: %d\n", size);
     
     if (tensor->type[0] == 1) {
-	short* data_temp = (short*) malloc(sizeof(short) * tensor->size[0]);
+	short* data_temp = (short*) malloc(sizeof(short) * size);
 	printf("got through data_temp malloc\n");
-	err = cudaMemcpy(data_temp, tensor->data_short, sizeof(short) * tensor->size[0], cudaMemcpyDeviceToHost);
+	err = cudaMemcpy(data_temp, tensor->data_short, sizeof(short) * size, cudaMemcpyDeviceToHost);
 	printf("Error 2 maybe: %s\n", cudaGetErrorString(err));
 	err = cudaDeviceSynchronize();
 	printf("Error 3 maybe: %s\n", cudaGetErrorString(err));
-	for (int i = 0; i < tensor->size[0]; i++) {
+	for (int i = 0; i < size; i++) {
 	    printf("Index: %i, value: %s\n", i, data_temp[i]);
 	}
 	free(data_temp);
