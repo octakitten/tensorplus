@@ -1348,17 +1348,22 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
     
     unsigned int size = 0;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    printf("Error 1 maybe: %s\n", cudaGetErrorString(err));
+    
     //printf("Error: %s\n", cudaGetErrorString(err));
     //printf("Tensor size: %d\n", size);
     
     if (tensor->type[0] == 1) {
 	short* data_temp = (short*) malloc(sizeof(short) * tensor->size[0]);
 	err = cudaMemcpy(tensor->data_short, data_temp, sizeof(unsigned int) * tensor->size[0], cudaMemcpyDeviceToHost);
+	printf("Error 2 maybe: %s\n", cudaGetErrorString(err));
 	err = cudaDeviceSynchronize();
+	printf("Error 3 maybe: %s\n", cudaGetErrorString(err));
 	for (int i = 0; i < tensor->size[0]; i++) {
 	    printf("Index: %i, value: %s\n", i, data_temp[i]);
 	}
 	free(data_temp);
+	printf("made it to the end\n");
 
 
 	//print_tensor_short<<<1, size>>>(tensor->size, tensor->data_short);
