@@ -2369,11 +2369,10 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
     //err = cudaMemcpy(&device_domains, tensor->domains, (sizeof(unsigned int) * tensor->dims[0]), cudaMemcpyDeviceToHost);
     //unsigned int device_gradient_dim;
     //err = cudaMemcpy(&device_gradient_dim, gradient_dim, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    //, (sizeof(unsigned int) * (10 + tensor->dims[0] + (size * tensor->dims[0]))) + (sizeof(short) * 2 * tensor->size[0])
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
-    //case short
-    //, (sizeof(unsigned int) * (10 + tensor->dims[0] + (size * tensor->dims[0]))) + (sizeof(short) * 2 * tensor->size[0])
-    unsigned int* indices = (unsigned int*) malloc(sizeof(unsigned int) * size);
+    unsigned int* indices = (unsigned int*) malloc(sizeof(unsigned int) * size * tensor->dims[0]);
     for (int index = 0; index < size; index++) {
 	printf("index %u\n", index);
         for (int i = tensor->dims[0]; i > 0; i--) {
@@ -2394,21 +2393,34 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
                 count--;
             }
             //count--;
-            indices[(index * (i - 1)) + i - 1] = count;
+            indices[(index * tensor->dims[0]) + i - 1] = count;
         }
-        //indices[index * gradient_dim[0]] += 1;
+        indices[(index * tensor->dim[0]) + gradient_dim[0]] += 1;
 	//if (indices[index * gradient_dim[0]] > gradient_dim[0]) {
 	//    indices[index * gradient_dim[0]] = 0;
 	//}
-	printf("indices at index %u is set to %u\n", index, indices[index * gradient_dim[0]]);
+	printf("indices at index %u is set to %u\n", index, indices[index * tensor->dim[0] + gradient_dim[0]]);
+    }
+    unsigned int* ready_indices = (unsigned int*) malloc(sizeof(unsigned int) * size);
+    for (int index = 0; index < size; index++) {
+	int temp2 = 0;
+	for (int i = 0; i < tensor->dims[0]; i++) {
+	    int temp = indices[(index * tensor->dims[0]) + (tensor->dims[0] - i - 1)];
+	    for (int j = (i + 1); j < dims[0]; j++) {
+		temp *= tensor->domains[tensor->dims[0] - j - 1];
+	    }
+	    temp2 += temp;
+	}
+	ready_indices[i] = temp2;
     }
     unsigned int* device_indices = NULL;
     err = cudaMalloc((void**) &device_indices, sizeof(unsigned int) * size);
-    err = cudaMemcpy(device_indices, indices, sizeof(unsigned int) * size, cudaMemcpyHostToDevice);
+    err = cudaMemcpy(device_indices, ready_indices, sizeof(unsigned int) * size, cudaMemcpyHostToDevice);
 
     //unsigned int* device_scale = NULL;
     //cudaMalloc((void**) &device_scale, sizeof(unsigned int));
     //cudaMemcpy(device_scale, scale_factor, sizeof(unsigned int), cudaMemcpyHostToDevice);
+    //case short
     if (tensor->type[0] == 1) {
 	if (size < THREADS_PER_BLOCK) {
 	    gradient_tensor_short<<<1, size>>>(tensor->size, device_indices, tensor->data_short, result->data_short);
