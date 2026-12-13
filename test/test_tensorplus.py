@@ -269,10 +269,25 @@ def test_gradient():
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
     num4 = tp.get(result, (3,))
+    tensor_dims = 3
+    tensor_domains = (3, 4, 5)
+    tensor2 = tp.create(tensor_domains,  tensor_type)
+    result2 = tp.create(tensor_domains,  tensor_type)
+    tp.zeros(tensor2)
+    tp.set((1,1,1), 1)
+    tp.set((2,1,1), 2)
+    tp.set((3,1,1), 3)
+    tp.gradient(tensor2, gradient_dimension, result)
+    num5 = -1
+    num6 = -1
+    num5 = tp.get(result, (1,1,1))
+    num6 = tp.get(result, (2,1,1))
     assert num == 1
     assert num2 == 1
     assert num3 == 1
     assert num4 == -3
+    assert num5 == 1
+    assert num6 == 1
     return
 
 def test_gate():

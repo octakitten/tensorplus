@@ -398,10 +398,17 @@ void min_tensor(unsigned int* size, short* src, short* result) {
 __global__
 void gradient_tensor_short(unsigned int* size, unsigned int* indices, short* src, short* result) {
     extern __shared__ short tmp[];
-    //short* tmp = (short*)memory;
-    //unsigned int* get_index = (unsigned int*)(memory + sizeof(short) * size[0]);
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
+    if (index < size[0]) {
+        tmp[block_index] = src[indices[index]] - src[index];
+    }
+    __syncthreads();
+    result[index] = tmp[block_index];
+}
+
+    //short* tmp = (short*)memory;
+    //unsigned int* get_index = (unsigned int*)(memory + sizeof(short) * size[0]);
     //unsigned int tmp_index = 0;
     //unsigned int temp = 0;
     //unsigned int temp2 = 1;
@@ -432,12 +439,6 @@ void gradient_tensor_short(unsigned int* size, unsigned int* indices, short* src
         get_index[index * get_dim[0]] += 1;
         */
 
-    if (index < size[0]) {
-        tmp[block_index] = src[indices[index]] - src[index];
-    }
-    __syncthreads();
-    result[index] = tmp[block_index];
-}
 
 __global__
 void gate_tensor_short(unsigned int* size, short* src, short* bools, short* result) {

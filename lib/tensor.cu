@@ -2374,7 +2374,7 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     unsigned int* indices = (unsigned int*) malloc(sizeof(unsigned int) * size * tensor->dims[0]);
     for (int index = 0; index < size; index++) {
-	printf("index %u\n", index);
+	//printf("index %u\n", index);
 	unsigned int leftover = index;
         for (int i = tensor->dims[0]; i > 0; i--) {
             unsigned int count = 0;
@@ -2393,31 +2393,31 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
                 count--;
             }
 	    leftover -= temp - temp2;
-	    printf("the leftovers are now %u\n", leftover);
-	    printf("but the count is at %u\n", count);
+	    //printf("the leftovers are now %u\n", leftover);
+	    //printf("but the count is at %u\n", count);
             indices[(index * tensor->dims[0]) + i - 1] = count;
-	    printf("and indices at the value we want ends up as %u\n", indices[(index * tensor->dims[0]) + i - 1]);
+	    //printf("and indices at the value we want ends up as %u\n", indices[(index * tensor->dims[0]) + i - 1]);
         }
-	printf("next the indices at index %u is set to %u\n", index, indices[(index * tensor->dims[0]) + gradient_dim[0] - 1]);
+	//printf("next the indices at index %u is set to %u\n", index, indices[(index * tensor->dims[0]) + gradient_dim[0] - 1]);
         indices[(index * tensor->dims[0]) + gradient_dim[0] - 1] += 1;
 	//if (indices[index * gradient_dim[0]] > gradient_dim[0]) {
 	//    indices[index * gradient_dim[0]] = 0;
 	//}
-	printf("then the indices at index %u is set to %u\n", index, indices[index * tensor->dims[0] + gradient_dim[0] - 1]);
+	//printf("then the indices at index %u is set to %u\n", index, indices[index * tensor->dims[0] + gradient_dim[0] - 1]);
     }
     unsigned int* ready_indices = (unsigned int*) malloc(sizeof(unsigned int) * size);
     for (int index = 0; index < size; index++) {
 	int temp2 = 0;
 	for (int i = 0; i < tensor->dims[0]; i++) {
 	    unsigned int temp = indices[(index * tensor->dims[0]) + (tensor->dims[0] - i - 1)];
-	    printf("got a %u out of indices here at i = %i\n", temp, i);
+	    //printf("got a %u out of indices here at i = %i\n", temp, i);
 	    for (int j = (i + 1); j < tensor->dims[0]; j++) {
 		temp *= tensor->domains[tensor->dims[0] - j - 1];
 	    }
 	    temp2 += temp;
 	}
 	ready_indices[index] = temp2;
-	printf("ready_indices at index %u is set to %u\n", index, ready_indices[index]);
+	//printf("ready_indices at index %u is set to %u\n", index, ready_indices[index]);
     }
     unsigned int* device_indices = NULL;
     err = cudaMalloc((void**) &device_indices, sizeof(unsigned int) * size);
