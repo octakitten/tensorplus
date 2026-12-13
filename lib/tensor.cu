@@ -1334,9 +1334,10 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 }
 
 /** extern "C" **/ void print_tensor_wrapper( Tensor* tensor) {
-    set_device_to_cpu_tensor(tensor);
-    print_tensor_ct_wrapper(tensor);
-    set_cpu_to_device_tensor(tensor);
+    Tensor* result = NULL;
+    copy_device_to_cpu_tensor(tensor, result);
+    print_tensor_ct_wrapper(result);
+    destroy_tensor(result);
     //printf("printing from within print_tensor_wrapper\n");
     /*
     unsigned int size = 0;
