@@ -2390,7 +2390,7 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
                 count++;
             }
             //temp = temp / temp2;
-            if (temp > dims[i - 1]) {
+            if (temp > tensor->dims[i - 1]) {
                 count--;
             }
             //count--;
