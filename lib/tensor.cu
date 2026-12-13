@@ -1306,7 +1306,11 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 }
 
 /** extern "C" **/ void print_tensor_wrapper( Tensor* tensor) {
+    set_device_to_cpu_tensor(tensor);
+    print_tensor_ct_wrapper(tensor);
+    set_cpu_to_device_tensor(tensor);
     //printf("printing from within print_tensor_wrapper\n");
+    /*
     unsigned int size = 0;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //printf("Error: %s\n", cudaGetErrorString(err));
@@ -1331,11 +1335,12 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	print_tensor_long<<<1, size>>>(tensor->size, tensor->data_long);
 	err = cudaDeviceSynchronize();
     }
+    */
 }
 
 void print_tensor_ct_wrapper(Tensor* tensor) {
     if (check_if_cuda_tensor(tensor)) {
-	printf("Error: tensor type mismatch in print_tensor_ct_wrapper.\n");
+	printf("Error: tensor device mismatch in print_tensor_ct_wrapper.\n");
     }
     if (tensor->type[0] == 1) {
 	for (int i = 0; i < tensor->size[0]; i++) {
@@ -2264,8 +2269,8 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
     //case short
     if (tensor->type[0] == 1) {
 	if (size < THREADS_PER_BLOCK) {
-	    print_tensor_wrapper(tensor);
-	    print_tensor_wrapper(result);
+	    //print_tensor_wrapper(tensor);
+	    //print_tensor_wrapper(result);
 	    transpose_tensor_short<<<1, size>>>(tensor->size, tensor->data_short, result->data_short);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
 	    transpose_tensor_short<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, result->data_short);
@@ -2273,8 +2278,8 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	    transpose_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, result->data_short);
 	}
 	err = cudaDeviceSynchronize();
-	print_tensor_wrapper(tensor);
-	print_tensor_wrapper(result);
+	//print_tensor_wrapper(tensor);
+	//print_tensor_wrapper(result);
 	//printf("Error: %s\n", cudaGetErrorString(err));
 	//case int includes case default
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
