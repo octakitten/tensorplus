@@ -1305,6 +1305,34 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
     cudaDeviceSynchronize();
 }
 
+void print_tensor_ct_wrapper(Tensor* tensor) {
+    if (check_if_cuda_tensor(tensor)) {
+	printf("Error: tensor device mismatch in print_tensor_ct_wrapper.\n");
+    }
+    if (tensor->type[0] == 1) {
+	for (int i = 0; i < tensor->size[0]; i++) {
+	    printf("Index: %u, value: %s\n", i, tensor->data_short[i]);
+	}
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+	for (int i = 0; i < tensor->size[0]; i++) {
+	    printf("Index: %u, value: %i\n", i, tensor->data_int[i]);
+	}
+    } else if (tensor->type[0] == 3) {
+	for (int i = 0; i < tensor->size[0]; i++) {
+	    printf("Index: %u, value: %f\n", i, tensor->data_float[i]);
+	}
+    } else if (tensor->type[0] == 4) {
+	for (int i = 0; i < tensor->size[0]; i++) {
+	    printf("Index: %u, value: %f\n", i, tensor->data_double[i]);
+	}
+    } else if (tensor->type[0] == 5) {
+	for (int i = 0; i < tensor->size[0]; i++) {
+	    printf("Index: %u, value: %i\n", i, tensor->data_long[i]);
+	}
+    } else {
+    }
+}
+
 /** extern "C" **/ void print_tensor_wrapper( Tensor* tensor) {
     set_device_to_cpu_tensor(tensor);
     print_tensor_ct_wrapper(tensor);
@@ -1336,34 +1364,6 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	err = cudaDeviceSynchronize();
     }
     */
-}
-
-void print_tensor_ct_wrapper(Tensor* tensor) {
-    if (check_if_cuda_tensor(tensor)) {
-	printf("Error: tensor device mismatch in print_tensor_ct_wrapper.\n");
-    }
-    if (tensor->type[0] == 1) {
-	for (int i = 0; i < tensor->size[0]; i++) {
-	    printf("Index: %u, value: %s\n", i, tensor->data_short[i]);
-	}
-    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
-	for (int i = 0; i < tensor->size[0]; i++) {
-	    printf("Index: %u, value: %i\n", i, tensor->data_int[i]);
-	}
-    } else if (tensor->type[0] == 3) {
-	for (int i = 0; i < tensor->size[0]; i++) {
-	    printf("Index: %u, value: %f\n", i, tensor->data_float[i]);
-	}
-    } else if (tensor->type[0] == 4) {
-	for (int i = 0; i < tensor->size[0]; i++) {
-	    printf("Index: %u, value: %f\n", i, tensor->data_double[i]);
-	}
-    } else if (tensor->type[0] == 5) {
-	for (int i = 0; i < tensor->size[0]; i++) {
-	    printf("Index: %u, value: %i\n", i, tensor->data_long[i]);
-	}
-    } else {
-    }
 }
 
 
