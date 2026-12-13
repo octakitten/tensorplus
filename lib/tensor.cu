@@ -28,8 +28,8 @@
 #define THREADS_PER_BLOCK 256
 #define BLOCKS_MAXIMUM  65536
 
-void set_cpu_to_device_tensor(Tensor* tensor);
-void set_device_to_cpu_tensor(Tensor* tensor);
+Tensor* set_cpu_to_device_tensor(Tensor* tensor);
+Tensor* set_device_to_cpu_tensor(Tensor* tensor);
 void get_tensor_size_wrapper(Tensor* tensor, unsigned int size);
 void copy_device_to_device_tensor(Tensor* tensor, Tensor* result);
 void copy_device_to_cpu_tensor(Tensor* tensor, Tensor* result);
