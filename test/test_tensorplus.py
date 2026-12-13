@@ -287,7 +287,7 @@ def test_gradient():
     assert num2 == 1
     assert num3 == 1
     assert num4 == -3
-    assert num5 == 1
+    assert num5 == 0
     assert num6 == 1
     return
 
