@@ -2399,6 +2399,7 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
 	if (indices[index * gradient_dim[0]] > gradient_dim[0]) {
 	    indices[index * gradient_dim[0]] = 0;
 	}
+	printf("indices at index %u is set to %u\n", index, indices[index * gradient_dim[0]]);
     }
     unsigned int* device_indices = NULL;
     err = cudaMalloc((void**) &device_indices, sizeof(unsigned int) * size);
