@@ -2412,6 +2412,7 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
 	    temp2 += temp;
 	}
 	ready_indices[index] = temp2;
+	printf("ready_indices at index %u is set to %u\n", index, ready_indices[index]);
     }
     unsigned int* device_indices = NULL;
     err = cudaMalloc((void**) &device_indices, sizeof(unsigned int) * size);
