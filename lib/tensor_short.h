@@ -399,7 +399,7 @@ __global__
 void gradient_tensor_short(unsigned int* size, unsigned int* dims, unsigned int* domains, unsigned int* get_dim, short* src, short* result) {
     extern __shared__ char memory[];
     short* tmp = (short*)memory;
-    unsigned int* get_index = (unsigned int*)(memory + sizeof(short) * size[0];
+    unsigned int* get_index = (unsigned int*)(memory + sizeof(short) * size[0]);
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     //unsigned int tmp_index = 0;
