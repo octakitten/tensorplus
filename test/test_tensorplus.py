@@ -277,7 +277,7 @@ def test_gradient():
     tp.set(tensor2, (1,1,1), 1)
     tp.set(tensor2, (2,1,1), 2)
     tp.set(tensor2, (3,1,1), 3)
-    tp.gradient(tensor2, gradient_dimension, result)
+    tp.gradient(tensor2, gradient_dimension, result2)
     num5 = -1
     num6 = -1
     num5 = tp.get(result, (1,1,1))
