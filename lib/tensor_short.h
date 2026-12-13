@@ -404,45 +404,47 @@ void gradient_tensor_short(unsigned int* size, unsigned int* dims, unsigned int*
     unsigned int temp = 0;
     unsigned int temp2 = 1;
     extern __shared__ unsigned int get_index[];
-    for (int i = dims[0]; i > 0; i--) {
-        unsigned int count = 0;
-        temp = 0;
-        temp2 = 1;
-        for (int j = i - 1; j > 0; j--) {
-            temp2 *= domains[j];
-            count++;
-        }
-        //temp *= temp2;
-        while (temp <= index) {
-            temp += temp2;
-            count++;
-        }
-        //temp = temp / temp2;
-        if (temp > index) {
-            count--;
-        }
-        //count--;
-        get_index[index * (i - 1)] = count;
-    }
-
-    get_index[index * get_dim[0]] += 1;
-
-    if (get_index[index * get_dim[0]] <= domains[get_dim[0]]) {
-        temp2 = 0;
-        for (int i = 0; i < dims[0]; i++) {
-            temp = get_index[index * (dims[0] - i - 1)];
-            for (int j = (i + 1); j < dims[0]; j++) {
-                temp *= domains[dims[0] - j - 1];
+    if (index < size[0]) {
+        for (int i = dims[0]; i > 0; i--) {
+            unsigned int count = 0;
+            temp = 0;
+            temp2 = 1;
+            for (int j = i - 1; j > 0; j--) {
+                temp2 *= domains[j];
+                count++;
             }
-            temp2 += temp;
+            //temp *= temp2;
+            while (temp <= index) {
+                temp += temp2;
+                count++;
+            }
+            //temp = temp / temp2;
+            if (temp > index) {
+                count--;
+            }
+            //count--;
+            get_index[index * (i - 1)] = count;
         }
-        if (index < size[0] - 1) {
-            tmp[block_index] = src[temp2] - src[index];
-        } else if (index == size[0] - 1) {
+
+        get_index[index * get_dim[0]] += 1;
+
+        if (get_index[index * get_dim[0]] <= domains[get_dim[0]]) {
+            temp2 = 0;
+            for (int i = 0; i < dims[0]; i++) {
+                temp = get_index[index * (dims[0] - i - 1)];
+                for (int j = (i + 1); j < dims[0]; j++) {
+                    temp *= domains[dims[0] - j - 1];
+                }
+                temp2 += temp;
+            }
+            if (index < size[0] - 1) {
+                tmp[block_index] = src[temp2] - src[index];
+            } else if (index == size[0] - 1) {
+                tmp[block_index] = 0;
+            }
+        } else {
             tmp[block_index] = 0;
         }
-    } else {
-        tmp[block_index] = 0;
     }
 
     __syncthreads();
