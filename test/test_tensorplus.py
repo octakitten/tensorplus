@@ -263,7 +263,8 @@ def test_gradient():
     num2 = -1
     num3 = -1
     num4 = -1
-    tp.gradient(tensor, result)
+    gradient_dimension = 1
+    tp.gradient(tensor, gradient_dimension, result)
     num = tp.get(result, (0,))
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
