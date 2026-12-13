@@ -161,7 +161,7 @@ int get_device_dim_remainder(unsigned int size) {
     } else if (is_type_long(type)) {
 	tensor->data_long = (long*) malloc(tensor->size[0] * sizeof(long));
     } else if (is_type_default(type)) {
-	tensor->data_long = (long*) malloc(tensor->size[0] * sizeof(long));
+	tensor->data_int = (int*) malloc(tensor->size[0] * sizeof(int));
     }
 
     return tensor;
@@ -201,6 +201,7 @@ void set_cpu_to_device_tensor(Tensor* tensor) {
     printf("part 2\n");
     cudaMemcpy(d_tensor->size, tensor->size, sizeof(unsigned int), cudaMemcpyHostToDevice);
     printf("part 3\n");
+
     if (tensor->type[0] == 1) {
 	cudaMalloc((void **) &d_tensor->data_short, tensor->size[0] * sizeof(short));
 	cudaMemcpy(d_tensor->data_short, tensor->data_short, tensor->size[0] * sizeof(short), cudaMemcpyHostToDevice);
@@ -229,6 +230,10 @@ void set_cpu_to_device_tensor(Tensor* tensor) {
     } else {
 	//error out
     }
+    d_tensor->dims[0] = tensor->dims[0];
+    for (int i = 0; i < d_tensor->dims[0]; i++) {
+	d_tensor->domains[i] = tensor->domains[i];
+    }
     printf("part 4\n");
     free(tensor->size);
     free(tensor->dims);
@@ -254,7 +259,7 @@ void set_device_to_cpu_tensor(Tensor* tensor) {
     c_tensor->dims[0] = tensor->dims[0];
     c_tensor->domains = (unsigned int*) malloc(c_tensor->dims[0] * sizeof(unsigned int));
     for (int i = 0; i < c_tensor->dims[0]; i++) {
-	c_tensor->type[i] = tensor->type[i];
+	c_tensor->domains[i] = tensor->domains[i];
     }
 
     if (tensor->type[0] == 1) {
@@ -1334,10 +1339,9 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 }
 
 /** extern "C" **/ void print_tensor_wrapper( Tensor* tensor) {
-    Tensor* result = create_tensor(tensor->dims, tensor->domains, tensor->type);
-    copy_device_to_cpu_tensor(tensor, result);
+    set_device_to_cpu_tensor(tensor);
     print_tensor_ct_wrapper(result);
-    destroy_tensor(result);
+    set_cpu_to_device_tensor(tensor);
     //printf("printing from within print_tensor_wrapper\n");
     /*
     unsigned int size = 0;
