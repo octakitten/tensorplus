@@ -1334,7 +1334,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 }
 
 /** extern "C" **/ void print_tensor_wrapper( Tensor* tensor) {
-    Tensor* result = NULL;
+    Tensor* result = create_tensor(tensor->dims, tensor->domains, tensor->type);
     copy_device_to_cpu_tensor(tensor, result);
     print_tensor_ct_wrapper(result);
     destroy_tensor(result);
