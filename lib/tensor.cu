@@ -2395,23 +2395,23 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
             //count--;
             indices[(index * tensor->dims[0]) + i - 1] = count;
         }
-        indices[(index * tensor->dim[0]) + gradient_dim[0]] += 1;
+        indices[(index * tensor->dims[0]) + gradient_dim[0]] += 1;
 	//if (indices[index * gradient_dim[0]] > gradient_dim[0]) {
 	//    indices[index * gradient_dim[0]] = 0;
 	//}
-	printf("indices at index %u is set to %u\n", index, indices[index * tensor->dim[0] + gradient_dim[0]]);
+	printf("indices at index %u is set to %u\n", index, indices[index * tensor->dims[0] + gradient_dim[0]]);
     }
     unsigned int* ready_indices = (unsigned int*) malloc(sizeof(unsigned int) * size);
     for (int index = 0; index < size; index++) {
 	int temp2 = 0;
 	for (int i = 0; i < tensor->dims[0]; i++) {
 	    int temp = indices[(index * tensor->dims[0]) + (tensor->dims[0] - i - 1)];
-	    for (int j = (i + 1); j < dims[0]; j++) {
+	    for (int j = (i + 1); j < tensor->dims[0]; j++) {
 		temp *= tensor->domains[tensor->dims[0] - j - 1];
 	    }
 	    temp2 += temp;
 	}
-	ready_indices[i] = temp2;
+	ready_indices[index] = temp2;
     }
     unsigned int* device_indices = NULL;
     err = cudaMalloc((void**) &device_indices, sizeof(unsigned int) * size);
