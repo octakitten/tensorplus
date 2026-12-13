@@ -2365,7 +2365,7 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
     unsigned int device_dims;
     cudaError_t err = cudaMemcpy(&device_dims, tensor->dims, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     unsigned int device_domains;
-    err = cudaMemcpy(&device_domains, tensor->domains, (sizeof(unsigned int) * tensor->size[0]), cudaMemcpyDeviceToHost);
+    err = cudaMemcpy(&device_domains, tensor->domains, (sizeof(unsigned int) * tensor->dims[0]), cudaMemcpyDeviceToHost);
     unsigned int device_gradient_dim;
     err = cudaMemcpy(&device_gradient_dim, gradient_dim, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     unsigned int size;
