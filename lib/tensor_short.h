@@ -396,16 +396,17 @@ void min_tensor(unsigned int* size, short* src, short* result) {
 **/
 
 __global__
-void gradient_tensor_short(unsigned int* size, unsigned int* dims, unsigned int* domains, unsigned int* get_dim, short* src, short* result) {
-    extern __shared__ char memory[];
-    short* tmp = (short*)memory;
-    unsigned int* get_index = (unsigned int*)(memory + sizeof(short) * size[0]);
+void gradient_tensor_short(unsigned int* size, unsigned int* indices, short* src, short* result) {
+    extern __shared__ short tmp[];
+    //short* tmp = (short*)memory;
+    //unsigned int* get_index = (unsigned int*)(memory + sizeof(short) * size[0]);
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     //unsigned int tmp_index = 0;
-    unsigned int temp = 0;
-    unsigned int temp2 = 1;
+    //unsigned int temp = 0;
+    //unsigned int temp2 = 1;
     //extern __shared__ unsigned int get_index[];
+    /*
     if (index < size[0]) {
         for (int i = dims[0]; i > 0; i--) {
             unsigned int count = 0;
@@ -429,26 +430,11 @@ void gradient_tensor_short(unsigned int* size, unsigned int* dims, unsigned int*
         }
 
         get_index[index * get_dim[0]] += 1;
+        */
 
-        if (get_index[index * get_dim[0]] <= domains[get_dim[0]]) {
-            temp2 = 0;
-            for (int i = 0; i < dims[0]; i++) {
-                temp = get_index[index * (dims[0] - i - 1)];
-                for (int j = (i + 1); j < dims[0]; j++) {
-                    temp *= domains[dims[0] - j - 1];
-                }
-                temp2 += temp;
-            }
-            if (index < size[0] - 1) {
-                tmp[block_index] = src[temp2] - src[index];
-            } else if (index == size[0] - 1) {
-                tmp[block_index] = 0;
-            }
-        } else {
-            tmp[block_index] = 0;
-        }
+    if (index < size[0]) {
+        tmp[block_index] = src[indices[index]] - src[index];
     }
-
     __syncthreads();
     result[index] = tmp[block_index];
 }

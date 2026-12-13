@@ -2362,23 +2362,58 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
 	printf("Tensor size mismatch error.\n");
 	return;
     }
-    unsigned int device_dims;
-    cudaError_t err = cudaMemcpy(&device_dims, tensor->dims, sizeof(unsigned int), cudaMemcpyDeviceToHost);
-    unsigned int device_domains;
-    err = cudaMemcpy(&device_domains, tensor->domains, (sizeof(unsigned int) * tensor->dims[0]), cudaMemcpyDeviceToHost);
-    unsigned int device_gradient_dim;
-    err = cudaMemcpy(&device_gradient_dim, gradient_dim, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    //unsigned int index = 0;
+    //unsigned int device_dims;
+    //cudaError_t err = cudaMemcpy(&device_dims, tensor->dims, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    //unsigned int device_domains;
+    //err = cudaMemcpy(&device_domains, tensor->domains, (sizeof(unsigned int) * tensor->dims[0]), cudaMemcpyDeviceToHost);
+    //unsigned int device_gradient_dim;
+    //err = cudaMemcpy(&device_gradient_dim, gradient_dim, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     unsigned int size;
-    err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     //case short
     //, (sizeof(unsigned int) * (10 + tensor->dims[0] + (size * tensor->dims[0]))) + (sizeof(short) * 2 * tensor->size[0])
+    unsigned int* indices = (unsigned int*) malloc(sizeof(unsigned int) * size[0]);
+    for (int index = 0; index < size[0]; index++) {
+        for (int i = tensor->dims[0]; i > 0; i--) {
+            unsigned int count = 0;
+            unsigned int temp = 0;
+            unsigned int temp2 = 1;
+            for (int j = i - 1; j > 0; j--) {
+                temp2 *= tensor->domains[j];
+                count++;
+            }
+            //temp *= temp2;
+            while (temp <= index) {
+                temp += temp2;
+                count++;
+            }
+            //temp = temp / temp2;
+            if (temp > index) {
+                count--;
+            }
+            //count--;
+            indices[index * (i - 1)] = count;
+        }
+        indices[index * gradient_dim[0]] += 1;
+	if (indices[index * gradient_dim[0]] > gradient_dim[0]) {
+	    indices[index * gradient_dim[0]] = 0;
+	}
+    }
+    unsigned int* device_indices = NULL;
+    err = cudaMalloc((void**) &device_indices, sizeof(unsigned int) * size[0]);
+    err = cudaMemcpy(device_indices, indices, sizeof(unsigned int * size[0], cudaMemcpyHostToDevice);
+
+    //unsigned int* device_scale = NULL;
+    //cudaMalloc((void**) &device_scale, sizeof(unsigned int));
+    //cudaMemcpy(device_scale, scale_factor, sizeof(unsigned int), cudaMemcpyHostToDevice);
     if (tensor->type[0] == 1) {
 	if (size < THREADS_PER_BLOCK) {
-	    gradient_tensor_short<<<1, size>>>(tensor->size, &device_dims, &device_domains, &device_gradient_dim, tensor->data_short, result->data_short);
+	    gradient_tensor_short<<<1, size>>>(tensor->size, device_indices, tensor->data_short, result->data_short);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
-	    gradient_tensor_short<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, &device_dims, &device_domains, &device_gradient_dim,  tensor->data_short, result->data_short);
+	    gradient_tensor_short<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, device_indices, tensor->data_short, result->data_short);
 	} else {
-	    gradient_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, &device_dims, &device_domains, &device_gradient_dim,  tensor->data_short, result->data_short);
+	    gradient_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, device_indices, tensor->data_short, result->data_short);
 	}
 	err = cudaDeviceSynchronize();
 	//case int includes case default
