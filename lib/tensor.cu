@@ -548,15 +548,25 @@ Tensor* load_image_tensor_wrapper(unsigned int len, unsigned int width, unsigned
     domains[1] = height;
     Tensor* tensor = create_tensor(&dims, domains, &type);
     if (type == 1) {
-	memcpy(tensor->data_short, load_image_data_short(bytes, tensor->size[0]), tensor->size[0]);
+	for (int i = 0; i < len; i++) {
+	    memcpy(&bytes[i], &tensor->data_short[i], sizeof(char));
+	}
     } else if (type == 2 || type == 0) {
-	memcpy(tensor->data_int, load_image_data_int(bytes, tensor->size[0]), tensor->size[0]);
+	for (int i = 0; i < len; i++) {
+	    memcpy(&bytes[i], &tensor->data_int[i], sizeof(char));
+	}
     } else if (type == 3) {
-	memcpy(tensor->data_float, load_image_data_float(bytes, tensor->size[0]), tensor->size[0]);
+	for (int i = 0; i < len; i++) {
+	    memcpy(&bytes[i], &tensor->data_float[i], sizeof(char));
+	}
     } else if (type == 4) {
-	memcpy(tensor->data_double, load_image_data_double(bytes, tensor->size[0]), tensor->size[0]);
+	for (int i = 0; i < len; i++) {
+	    memcpy(&bytes[i], &tensor->data_double[i], sizeof(char));
+	}
     } else if (type == 5) {
-	memcpy(tensor->data_long, load_image_data_long(bytes, tensor->size[0]), tensor->size[0]);
+	for (int i = 0; i < len; i++) {
+	    memcpy(&bytes[i], &tensor->data_long[i], sizeof(char));
+	}
     } else {
 	//error handling
     }
