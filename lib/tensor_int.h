@@ -389,7 +389,7 @@ void gradient_tensor_int(unsigned int* size, unsigned int* indices, int* src, in
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-        tmp[block_index] = src[indices[index]] - src[index];
+        tmp20[block_index] = src[indices[index]] - src[index];
     }
     __syncthreads();
     result[index] = tmp20[block_index];
