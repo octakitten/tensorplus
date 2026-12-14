@@ -2479,7 +2479,7 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
 	    printf("the leftovers are now %u\n", leftover);
 	    printf("but the count is at %u\n", count);
             indices[(index * tensor->dims[0]) + i - 1] = count;
-	    printf("and indices at the value we want ends up as %u\n", indices[(index * tensor->dims[0]) + i - 1]);
+	    //printf("and indices at the value we want ends up as %u\n", indices[(index * tensor->dims[0]) + i - 1]);
         }
 	printf("next the indices at index %u is set to %u\n", index, indices[(index * tensor->dims[0]) + gradient_dim[0] - 1]);
         indices[(index * tensor->dims[0]) + gradient_dim[0] - 1] += 1;
