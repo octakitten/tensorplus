@@ -221,10 +221,13 @@ static PyObject * set(PyObject * self, PyObject * args) {
     }
     for (int i = 0; i < ndims; i++) {
         unsigned int temp = domains[ndims - i - 1];
+        printf("temp var starts as %u...\n", temp);
         for (int j = (i + 1); j < ndims; j++) {
             temp *= tensor->domains[ndims - j - 1];
         }
+        printf("and ends as...%u\n", temp);
         index += temp;
+        printf("current index is... %u\n", index);
     }
     printf("index its going to iiiis... %u\n", index);
     if (tensor == NULL) return NULL;
