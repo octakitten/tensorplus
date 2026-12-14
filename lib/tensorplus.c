@@ -222,7 +222,7 @@ static PyObject * set(PyObject * self, PyObject * args) {
         domains[ndims - i - 1] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
         PyErr_Print();
     }
-    unsigned int index = get_index_from_vector(tensor->dims, tensor->domains, domains);
+    unsigned int* index = get_index_from_vector(tensor->dims, tensor->domains, domains);
     printf("number of dimensions should be: %u\n", ndims);
     printf("index its going to iiiis... %u\n", index[0]);
     if (tensor == NULL) return NULL;
