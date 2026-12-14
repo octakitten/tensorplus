@@ -511,6 +511,7 @@ unsigned int* get_index_from_vector(unsigned int* dims, unsigned int* domains, u
 	}
 	index[0] += temp;
     }
+    printf("index right now is...%u\n", index);
     return index;
 }
 
