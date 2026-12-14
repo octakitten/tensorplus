@@ -2540,7 +2540,7 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
         }
 	*/
 
-	unsigned int* vector = get_vector_from_index(tensor->dims, tensor->domains, &index);
+	unsigned int* vector = get_vector_from_index(tensor->dims, tensor->domains, index&);
 	//printf("next the indices at index %u is set to %u\n", index, indices[(index * tensor->dims[0]) + gradient_dim[0] - 1]);
 	vector[gradient_dim[0] - 1] += 1;
 	if (vector[gradient_dim[0] - 1] > tensor->domains[gradient_dim[0] - 1]) {
