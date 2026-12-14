@@ -239,7 +239,7 @@ static PyObject * set(PyObject * self, PyObject * args) {
         PyErr_Print();
         set_tensor_wrapper(tensor, &index, nset);
         //printf("printing after a set operation...\n");
-        print_tensor_wrapper(tensor);
+        //print_tensor_wrapper(tensor);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         nset->nint = (int*) malloc(sizeof(int));
         nset->nint[0] = PyLong_AsInt(value_obj);
