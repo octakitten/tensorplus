@@ -481,7 +481,7 @@ bool check_if_cuda_tensor(Tensor* tensor) {
 unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, unsigned int* index) {
     unsigned int* vector = (unsigned int*) malloc(sizeof(unsigned int) * dims[0]);
     printf("inside it is...%u\n", index[0]);
-    int leftover = index[0] + 1;
+    int leftover = index[0];
     for (int i = dims[0] - 1; i >= 0; i--) {
 	unsigned int count = 0;
 	unsigned int temp = 0;
@@ -2549,8 +2549,9 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
 	printf("what vector looks like outside get_vector_from_index: %u\n", index[0]);
 	unsigned int* vector = get_vector_from_index(tensor->dims, tensor->domains, index);
 	//printf("next the indices at index %u is set to %u\n", index, indices[(index * tensor->dims[0]) + gradient_dim[0] - 1]);
+	printf("at first vector[0] is... %u\n", vector[0]);
 	vector[gradient_dim[0] - 1] += 1;
-	printf("vector @ the gradient direction is... %u\n", vector[gradient_dim[0] -1]);
+	printf("vector @ the gradient direction is... %u\n", vector[gradient_dim[0] - 1]);
 	if (vector[gradient_dim[0] - 1] > tensor->domains[gradient_dim[0] - 1]) {
 	    vector[gradient_dim[0] - 1] = 0;
 	    printf("it went higher than the size so it now is... %u\n", vector[gradient_dim[0] -1]);
