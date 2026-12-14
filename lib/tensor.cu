@@ -2512,7 +2512,9 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     unsigned int* indices = (unsigned int*) malloc(sizeof(unsigned int) * size);
-    for (unsigned int index = 0; index < size; index++) {
+    unsigned int* index = (unsigned int*) malloc(sizeof(unsigned int));
+    index[0] = 0;
+    for (int i = 0; i < size; i++) {
 	printf("index %u\n", index);
 	/*
 	unsigned int leftover = index;
@@ -2540,8 +2542,8 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
         }
 	*/
 
-	printf("what index looks like outside get_vector_from_index: %u\n", &index[0]);
-	unsigned int* vector = get_vector_from_index(tensor->dims, tensor->domains, &index);
+	printf("what index looks like outside get_vector_from_index: %u\n", index[0]);
+	unsigned int* vector = get_vector_from_index(tensor->dims, tensor->domains, index);
 	//printf("next the indices at index %u is set to %u\n", index, indices[(index * tensor->dims[0]) + gradient_dim[0] - 1]);
 	vector[gradient_dim[0] - 1] += 1;
 	if (vector[gradient_dim[0] - 1] > tensor->domains[gradient_dim[0] - 1]) {
@@ -2553,6 +2555,7 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
 	//printf("then the indices at index %u is set to %u\n", index, indices[index * tensor->dims[0] + gradient_dim[0] - 1]);
 	unsigned int* new_index = get_index_from_vector(tensor->dims, tensor->domains, vector);
 	indices[index] = new_index[0];
+	index[0] += 1;
     }
     unsigned int* device_indices = NULL;
     err = cudaMalloc((void**) &device_indices, sizeof(unsigned int) * size);
