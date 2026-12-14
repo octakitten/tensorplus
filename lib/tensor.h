@@ -77,3 +77,5 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 void save_tensor_wrapper(Tensor* tensor, char* filepath, unsigned int len);
 Tensor* load_tensor_wrapper(char* filepath, unsigned int len);
 Tensor* load_image_tensor_wrapper(unsigned int len, unsigned int width, unsigned int height, unsigned int type, char* bytes);
+unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, unsigned int* index);
+unsigned int* get_index_from_vector(unsigned int* dims, unsigned int* domains, unsigned int* vector);

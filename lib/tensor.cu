@@ -478,6 +478,43 @@ bool check_if_cuda_tensor(Tensor* tensor) {
     tensor = NULL;
 }
 
+unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, unsigned int* index) {
+    unsigned int* vector = (unsigned int*) malloc(sizeof(unsigned int) * dims[0]);
+    unsigned int leftover = index[0];
+    for (int i = dims[0] - 1; i >= 0; i--) {
+	unsigned int count = 0;
+	unsigned int temp = 0;
+	unsigned int temp2 = 1;
+	for (int j = i - 1; j >= 0; j--) {
+	    temp2 *= domains[j];
+	    count++;
+	}
+	while (temp <= leftover) {
+	    temp += temp2;
+	    count++;
+	}
+	if (temp > leftover) {
+	    count--;
+	}
+	leftover -= temp - temp2;
+	vector[dims[0] - i] = count;
+    }
+    return vector;
+}
+
+unsigned int* get_index_from_vector(unsigned int* dims, unsigned int* domains, unsigned int* vector) {
+    unsigned int* index = (unsigned int*) malloc(sizeof(unsigned int));
+    for (int i = 0; i < dims[0]; i++) {
+	unsigned int temp = vector[dims[0] - i - 1];
+	for (int j = (i + 1); j < dims[0]; j++) {
+	    temp *= domains[dims[0] - j - 1];
+	}
+	index[0] += temp;
+    }
+    return index;
+}
+
+
 void save_tensor_wrapper(Tensor* tensor, char* filepath, unsigned int len) {
     Tensor* temptensor = create_tensor(tensor->dims, tensor->domains, tensor->type);
     copy_device_to_cpu_tensor(tensor, temptensor);
@@ -2435,43 +2472,6 @@ void min_tensor_wrapper(Tensor* tensor, short* result) {
     }
 }
 **/
-
-unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, unsigned int* index) {
-    unsigned int* vector = (unsigned int*) malloc(sizeof(unsigned int) * dims[0]);
-    unsigned int leftover = index[0];
-    for (int i = dims[0] - 1; i >= 0; i--) {
-	unsigned int count = 0;
-	unsigned int temp = 0;
-	unsigned int temp2 = 1;
-	for (int j = i - 1; j >= 0; j--) {
-	    temp2 *= domains[j];
-	    count++;
-	}
-	while (temp <= leftover) {
-	    temp += temp2;
-	    count++;
-	}
-	if (temp > leftover) {
-	    count--;
-	}
-	leftover -= temp - temp2;
-	vector[dims[0] - i] = count;
-    }
-    return vector;
-}
-
-unsigned int* get_index_from_vector(unsigned int* dims, unsigned int* domains, unsigned int* vector) {
-    unsigned int* index = (unsigned int*) malloc(sizeof(unsigned int));
-    for (int i = 0; i < dims[0]; i++) {
-	unsigned int temp = vector[dims[0] - i - 1];
-	for (int j = (i + 1); j < dims[0]; j++) {
-	    temp *= domains[dims[0] - j - 1];
-	}
-	index[0] += temp;
-    }
-    return index;
-}
-
 
 void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor* result) {
     if (!check_tensor_type(tensor, result)) {

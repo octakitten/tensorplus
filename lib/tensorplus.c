@@ -217,27 +217,14 @@ static PyObject * set(PyObject * self, PyObject * args) {
     tempdims = PyLong_FromUnsignedLong(ndims - 1);
     dims = PyLong_AsSsize_t(tempdims);
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * ndims);
-    unsigned int index = 0;
     for (int i = 0; i < ndims; i++) {
         dims = PyLong_AsSsize_t(PyLong_FromUnsignedLong((ndims - i - 1)));
         domains[ndims - i - 1] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
         PyErr_Print();
     }
+    unsigned int index = get_index_from_vector(tensor->dims, tensor->domains, domains);
     printf("number of dimensions should be: %u\n", ndims);
-    for (int i = 0; i < ndims; i++) {
-        printf("i is %i\n", i);
-        unsigned int temp = domains[ndims - i - 1] ;
-        printf("temp var starts as %u...\n", temp);
-        for (int j = (i + 1); j < ndims; j++) {
-            printf("j is %i\n", j);
-            printf("it should be multiplying in this: %u\n", tensor->domains[ndims - j - 1]);
-            temp *= tensor->domains[ndims - j - 1];
-        }
-        printf("and ends as...%u\n", temp);
-        index += temp;
-        printf("current index is... %u\n", index);
-    }
-    printf("index its going to iiiis... %u\n", index);
+    printf("index its going to iiiis... %u\n", index[0]);
     if (tensor == NULL) return NULL;
     Tps_number* nset = (Tps_number*) malloc(sizeof(Tps_number));
     nset->type = (unsigned int*) malloc(sizeof(unsigned int));
@@ -248,25 +235,25 @@ static PyObject * set(PyObject * self, PyObject * args) {
         //printf("checking set for any py errors\n");
         //printf("set should be setting... %d\n", nset->nshort[0]);
         //PyErr_Print();
-        set_tensor_wrapper(tensor, &index, nset);
+        set_tensor_wrapper(tensor, index, nset);
         //printf("printing after a set operation...\n");
         //print_tensor_wrapper(tensor);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         nset->nint = (int*) malloc(sizeof(int));
         nset->nint[0] = PyLong_AsInt(value_obj);
-        set_tensor_wrapper(tensor, &index, nset);
+        set_tensor_wrapper(tensor, index, nset);
     } else if (tensor->type[0] == 3) {
         nset->nfloat = (float*) malloc(sizeof(float));
         nset->nfloat[0] = (float) PyFloat_AsDouble(value_obj);
-        set_tensor_wrapper(tensor, &index, nset);
+        set_tensor_wrapper(tensor, index, nset);
     } else if (tensor->type[0] == 4) {
         nset->ndouble = (double*) malloc(sizeof(double));
         nset->ndouble[0] = PyFloat_AsDouble(value_obj);
-        set_tensor_wrapper(tensor, &index, nset);
+        set_tensor_wrapper(tensor, index, nset);
     } else if (tensor->type[0] == 5) {
         nset->nlong = (long*) malloc(sizeof(long));
         nset->nlong[0] = PyLong_AsLong(value_obj);
-        set_tensor_wrapper(tensor, &index, nset);
+        set_tensor_wrapper(tensor, index, nset);
     } else {
         //error handling maybe
     }
@@ -288,7 +275,6 @@ static PyObject * get(PyObject * self, PyObject * args) {
     tempdims = PyLong_FromUnsignedLong(ndims - 1);
     dims = PyLong_AsSsize_t(tempdims);
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * ndims);
-    unsigned int index = 0;
     //unsigned int size_check = 1;
     for (int i = 0; i < ndims; i++) {
         dims = PyLong_AsSsize_t(PyLong_FromUnsignedLong((ndims - i - 1)));
@@ -296,38 +282,30 @@ static PyObject * get(PyObject * self, PyObject * args) {
         printf("ndims - i - 1 should be: %u\n", (ndims - i - 1));
         //size_check *= domains[i];
     }
-    for (int i = 0; i < ndims; i++) {
-        //printf("outer loop # %d\n", i);
-        unsigned int temp = domains[ndims - i - 1];
-        for (int j = (i + 1); j < ndims; j++) {
-            //printf("inner loop # %d\n", j);
-            temp *= tensor->domains[ndims - j - 1];
-        }
-        index += temp;
-        //printf("index is now...  %u\n", index);
-    }
+    
+    unsigned int* index  = get_index_from_vector(tensor->dims, tensor->domains, domains);
     if (tensor == NULL) return NULL;
     value->type = (unsigned int*) malloc(sizeof(unsigned int));
     value->type[0] = tensor->type[0];
     if (tensor->type[0] == 1) {
         value->nshort = (short*) malloc(sizeof(short));
-        get_tensor_value_wrapper(tensor, &index, value);
+        get_tensor_value_wrapper(tensor, index, value);
         return PyLong_FromInt32((int)value->nshort[0]);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
         value->nint = (int*) malloc(sizeof(int));
-        get_tensor_value_wrapper(tensor, &index, value);
+        get_tensor_value_wrapper(tensor, index, value);
         return PyLong_FromInt32(value->nint[0]);
     } else if (tensor->type[0] == 3) {
         value->nfloat = (float*) malloc(sizeof(float));
-        get_tensor_value_wrapper(tensor, &index, value);
+        get_tensor_value_wrapper(tensor, index, value);
         return PyFloat_FromDouble((double)value->nfloat[0]);
     } else if (tensor->type[0] == 4) {
         value->ndouble = (double*) malloc(sizeof(double));
-        get_tensor_value_wrapper(tensor, &index, value);
+        get_tensor_value_wrapper(tensor, index, value);
         return PyFloat_FromDouble(value->ndouble[0]);
     } else if (tensor->type[0] == 5) {
         value->nlong = (long*) malloc(sizeof(long));
-        get_tensor_value_wrapper(tensor, &index, value);
+        get_tensor_value_wrapper(tensor, index, value);
         return PyLong_FromLong(value->nlong[0]);
     } else {
         //error handling maybe
