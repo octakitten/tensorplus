@@ -481,7 +481,7 @@ bool check_if_cuda_tensor(Tensor* tensor) {
 unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, unsigned int* index) {
     unsigned int* vector = (unsigned int*) malloc(sizeof(unsigned int) * dims[0]);
     printf("inside it is...%u\n", index[0]);
-    int leftover = index[0];
+    int leftover = index[0] + 1;
     for (int i = dims[0] - 1; i >= 0; i--) {
 	unsigned int count = 0;
 	unsigned int temp = 0;
