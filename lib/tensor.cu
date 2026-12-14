@@ -587,7 +587,13 @@ Tensor* load_image_tensor_wrapper(unsigned int len, unsigned int width, unsigned
     } else {
 	//error handling
     }
+    printf("going into set_cpu dims are...%u\n", tensor->dims[0]);
     set_cpu_to_device_tensor(tensor);
+    printf("after it, set_cpu dims are...%u\n", tensor->dims[0]);
+    free(dims);
+    free(domains);
+    free(t_type);
+
     return tensor;
 }
 
