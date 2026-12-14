@@ -227,6 +227,7 @@ static PyObject * set(PyObject * self, PyObject * args) {
         printf("temp var starts as %u...\n", temp);
         for (int j = (i + 1); j < ndims; j++) {
             printf("j is %i\n", j);
+            printf("it should be multiplying in this: %u\n", tensor->domains[ndims - j - 1]);
             temp *= tensor->domains[ndims - j - 1];
         }
         printf("and ends as...%u\n", temp);
