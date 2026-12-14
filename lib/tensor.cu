@@ -509,21 +509,21 @@ unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, u
 unsigned int* get_index_from_vector(unsigned int* dims, unsigned int* domains, unsigned int* vector) {
     unsigned int* index = (unsigned int*) malloc(sizeof(unsigned int));
     index[0] = 0;
-    //printf("dims is %u\n", dims[0]);
-    //printf("domains is %u\n", domains[0]);
-    //printf("vector is %u\n", vector[0]);
+    printf("dims is %u\n", dims[0]);
+    printf("domains is %u\n", domains[0]);
+    printf("vector is %u\n", vector[0]);
     for (int i = 0; i < dims[0]; i++) {
 	unsigned int temp = vector[dims[0] - i - 1];
-	//printf("temp at first is: %u\n", temp);
+	printf("temp at first is: %u\n", temp);
 	for (int j = (i + 1); j < dims[0]; j++) {
 	    temp *= domains[dims[0] - j - 1];
-	    //printf("temp is currently at: %u\n", temp);
+	    printf("temp is currently at: %u\n", temp);
 	}
-	//printf("temp ends up as...%u\n", temp);
+	printf("temp ends up as...%u\n", temp);
 	index[0] += temp;
-	//printf("and index right now is... %u\n", index[0]);
+	printf("and index right now is... %u\n", index[0]);
     }
-    //printf("index ends up as...%u\n", index[0]);
+    printf("index ends up as...%u\n", index[0]);
     return index;
 }
 
