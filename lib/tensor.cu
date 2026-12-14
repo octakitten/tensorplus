@@ -555,11 +555,14 @@ Tensor* load_tensor_wrapper(char* filepath, unsigned int len) {
 }
 
 Tensor* load_image_tensor_wrapper(unsigned int len, unsigned int width, unsigned int height, unsigned int type, char* bytes) {
-    unsigned int dims = 2;
-    unsigned int domains[2];
+    unsigned int* dims = (unsigned int*) malloc(sizeof(unsigned int));
+    dims[0] = 2;
+    unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * dims[0]);
     domains[0] = width;
     domains[1] = height;
-    Tensor* tensor = create_tensor(&dims, domains, &type);
+    unsigned int* t_type = (unsigned int*) malloc(sizeof(unsigned int));
+    t_type[0] = type;
+    Tensor* tensor = create_tensor(dims, domains, type);
     if (type == 1) {
 	for (int i = 0; i < len; i++) {
 	    memcpy(&bytes[i], &tensor->data_short[i], sizeof(char));
