@@ -501,7 +501,7 @@ unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, u
 	leftover -= temp;
 	printf("the leftovers are %i\n", leftover);
 	printf("and the count is at %u\n", count);
-	vector[dims[0] - i] = count;
+	vector[i] = count;
     }
     return vector;
 }
