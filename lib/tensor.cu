@@ -2550,14 +2550,17 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
 	unsigned int* vector = get_vector_from_index(tensor->dims, tensor->domains, index);
 	//printf("next the indices at index %u is set to %u\n", index, indices[(index * tensor->dims[0]) + gradient_dim[0] - 1]);
 	vector[gradient_dim[0] - 1] += 1;
+	printf("vector @ the gradient direction is... %u\n", vector[gradient_dim[0] -1]);
 	if (vector[gradient_dim[0] - 1] > tensor->domains[gradient_dim[0] - 1]) {
 	    vector[gradient_dim[0] - 1] = 0;
+	    printf("it went higher than the size so it now is... %u\n", vector[gradient_dim[0] -1]);
 	}
 	//if (indices[index * gradient_dim[0]] > gradient_dim[0]) {
 	//    indices[index * gradient_dim[0]] = 0;
 	//}
 	//printf("then the indices at index %u is set to %u\n", index, indices[index * tensor->dims[0] + gradient_dim[0] - 1]);
 	unsigned int* new_index = get_index_from_vector(tensor->dims, tensor->domains, vector);
+	printf("The index we ended up with from that new vector is... %u\n", new_index[0]);
 	indices[index[0]] = new_index[0];
 	index[0] += 1;
     }
