@@ -757,7 +757,7 @@ def test_image():
     tensor_type = 1
     tensor = tp.image(pixels, width, height, tensor_type)
     num = -1
-    num = tp.get(tensor, (5, 5))
+    num = tp.get(tensor, (1, 1))
     assert num < 256
     assert num > -128
     return
