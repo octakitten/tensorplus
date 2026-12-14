@@ -199,7 +199,7 @@ Tensor* set_cpu_to_device_tensor(Tensor* tensor) {
     printf("part 1\n");
     //cudaMalloc((void **) &d_tensor->size, sizeof(unsigned int));
     printf("part 2\n");
-    cudaMemcpy(d_tensor->size, tensor->size, sizeof(unsigned int), cudaMemcpyHostToDevice);
+    //cudaMemcpy(d_tensor->size, tensor->size, sizeof(unsigned int), cudaMemcpyHostToDevice);
     printf("part 3\n");
 
     if (tensor->type[0] == 1) {
@@ -244,6 +244,7 @@ Tensor* set_cpu_to_device_tensor(Tensor* tensor) {
     d_tensor = NULL;
     free(d_tensor);
     printf("part 6\n");
+    printf("new tensor dims are %u\n", tensor->dims[0]);
     return tensor;
 }
 
