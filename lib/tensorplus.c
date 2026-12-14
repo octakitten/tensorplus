@@ -219,6 +219,7 @@ static PyObject * set(PyObject * self, PyObject * args) {
     for (int i = 0; i < ndims; i++) {
         domains[i] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
     }
+    printf("number of dimensions should be: %u\n", ndims);
     for (int i = 0; i < ndims; i++) {
         unsigned int temp = domains[ndims - i - 1];
         printf("temp var starts as %u...\n", temp);
@@ -239,7 +240,7 @@ static PyObject * set(PyObject * self, PyObject * args) {
         nset->nshort[0] = (short) PyLong_AsInt(value_obj);
         //printf("checking set for any py errors\n");
         //printf("set should be setting... %d\n", nset->nshort[0]);
-        PyErr_Print();
+        //PyErr_Print();
         set_tensor_wrapper(tensor, &index, nset);
         //printf("printing after a set operation...\n");
         //print_tensor_wrapper(tensor);
