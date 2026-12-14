@@ -237,7 +237,6 @@ static PyObject * set(PyObject * self, PyObject * args) {
         index += temp;
         printf("current index is... %u\n", index);
     }
-    index++;
     printf("index its going to iiiis... %u\n", index);
     if (tensor == NULL) return NULL;
     Tps_number* nset = (Tps_number*) malloc(sizeof(Tps_number));
@@ -307,7 +306,6 @@ static PyObject * get(PyObject * self, PyObject * args) {
         index += temp;
         //printf("index is now...  %u\n", index);
     }
-    index++;
     if (tensor == NULL) return NULL;
     value->type = (unsigned int*) malloc(sizeof(unsigned int));
     value->type[0] = tensor->type[0];
