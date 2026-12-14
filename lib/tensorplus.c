@@ -226,7 +226,7 @@ static PyObject * set(PyObject * self, PyObject * args) {
     printf("number of dimensions should be: %u\n", ndims);
     for (int i = 0; i < ndims; i++) {
         printf("i is %i\n", i);
-        unsigned int temp = domains[ndims - i - 1];
+        unsigned int temp = domains[ndims - i - 1] - 1;
         printf("temp var starts as %u...\n", temp);
         for (int j = (i + 1); j < ndims; j++) {
             printf("j is %i\n", j);
@@ -237,6 +237,7 @@ static PyObject * set(PyObject * self, PyObject * args) {
         index += temp;
         printf("current index is... %u\n", index);
     }
+    index++;
     printf("index its going to iiiis... %u\n", index);
     if (tensor == NULL) return NULL;
     Tps_number* nset = (Tps_number*) malloc(sizeof(Tps_number));
@@ -298,7 +299,7 @@ static PyObject * get(PyObject * self, PyObject * args) {
     }
     for (int i = 0; i < ndims; i++) {
         //printf("outer loop # %d\n", i);
-        unsigned int temp = domains[ndims - i - 1];
+        unsigned int temp = domains[ndims - i - 1] - 1;
         for (int j = (i + 1); j < ndims; j++) {
             //printf("inner loop # %d\n", j);
             temp *= tensor->domains[ndims - j - 1];
@@ -306,6 +307,7 @@ static PyObject * get(PyObject * self, PyObject * args) {
         index += temp;
         //printf("index is now...  %u\n", index);
     }
+    index++;
     if (tensor == NULL) return NULL;
     value->type = (unsigned int*) malloc(sizeof(unsigned int));
     value->type[0] = tensor->type[0];
