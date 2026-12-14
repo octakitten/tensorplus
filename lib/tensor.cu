@@ -2436,6 +2436,43 @@ void min_tensor_wrapper(Tensor* tensor, short* result) {
 }
 **/
 
+unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, unsigned int* index) {
+    unsigned int* vector = (unsigned int*) malloc(sizeof(unsigned int) * dims[0]);
+    unsigned int leftover = index[0];
+    for (int i = dims[0] - 1; i >= 0; i--) {
+	unsigned int count = 0;
+	unsigned int temp = 0;
+	unsigned int temp2 = 1;
+	for (int j = i - 1; j >= 0; j--) {
+	    temp2 *= domains[j];
+	    count++;
+	}
+	while (temp <= leftover) {
+	    temp += temp2;
+	    count++;
+	}
+	if (temp > leftover) {
+	    count--;
+	}
+	leftover -= temp - temp2;
+	vector[dims[0] - i] = count;
+    }
+    return vector;
+}
+
+unsigned int* get_index_from_vector(unsigned int* dims, unsigned int* domains, unsigned int* vector) {
+    unsigned int* index = (unsigned int*) malloc(sizeof(unsigned int));
+    for (int i = 0; i < dims[0]; i++) {
+	unsigned int temp = vector[dims[0] - i - 1];
+	for (int j = (i + 1); j < dims[0]; j++) {
+	    temp *= domains[dims[0] - j - 1];
+	}
+	index[0] += temp;
+    }
+    return index;
+}
+
+
 void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor* result) {
     if (!check_tensor_type(tensor, result)) {
 	printf("Tensor type mismatch error.\n");
@@ -2455,9 +2492,10 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
     //, (sizeof(unsigned int) * (10 + tensor->dims[0] + (size * tensor->dims[0]))) + (sizeof(short) * 2 * tensor->size[0])
     unsigned int size;
     cudaError_t err = cudaMemcpy(&size, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
-    unsigned int* indices = (unsigned int*) malloc(sizeof(unsigned int) * size * tensor->dims[0]);
+    unsigned int* indices = (unsigned int*) malloc(sizeof(unsigned int) * size);
     for (int index = 0; index < size; index++) {
 	printf("index %u\n", index);
+	/*
 	unsigned int leftover = index;
         for (int i = tensor->dims[0] - 1; i >= 0; i--) {
             unsigned int count = 0;
@@ -2481,29 +2519,20 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
             indices[(index * tensor->dims[0]) + i] = count;
 	    //printf("and indices at the value we want ends up as %u\n", indices[(index * tensor->dims[0]) + i - 1]);
         }
-	printf("next the indices at index %u is set to %u\n", index, indices[(index * tensor->dims[0]) + gradient_dim[0] - 1]);
-        indices[(index * tensor->dims[0]) + gradient_dim[0] - 1] += 1;
-	if (indices[(index * tensor->dims[0]) + gradient_dim[0] - 1] > tensor->domains[gradient_dim[0] - 1]) {
-	    indices[(index * tensor->dims[0]) + gradient_dim[0] - 1] = 0;
+	*/
+
+	unsigned int* vector = get_vector_from_index(tensor->dims, tensor->domains, &index);
+	//printf("next the indices at index %u is set to %u\n", index, indices[(index * tensor->dims[0]) + gradient_dim[0] - 1]);
+	vector[gradient_dim[0] - 1) += 1;
+	if (vector[gradient_dim[0] - 1] > tensor->domains[gradient_dim[0] - 1]) {
+	    vector[gradient_dim[0] - 1] = 0;
 	}
 	//if (indices[index * gradient_dim[0]] > gradient_dim[0]) {
 	//    indices[index * gradient_dim[0]] = 0;
 	//}
-	printf("then the indices at index %u is set to %u\n", index, indices[index * tensor->dims[0] + gradient_dim[0] - 1]);
-    }
-    unsigned int* ready_indices = (unsigned int*) malloc(sizeof(unsigned int) * size);
-    for (int index = 0; index < (size * tensor->dims[0]); index += tensor->dims[0]) {
-	int temp2 = 0;
-	for (int i = 0; i < tensor->dims[0]; i++) {
-	    unsigned int temp = indices[(index * tensor->dims[0]) + (tensor->dims[0] - i - 1)];
-	    printf("got a %u out of indices here at i = %i\n", temp, i);
-	    for (int j = (i + 1); j < tensor->dims[0]; j++) {
-		temp *= tensor->domains[tensor->dims[0] - j - 1];
-	    }
-	    temp2 += temp;
-	}
-	ready_indices[index] = temp2;
-	printf("ready_indices at index %u is set to %u\n", index, ready_indices[index]);
+	//printf("then the indices at index %u is set to %u\n", index, indices[index * tensor->dims[0] + gradient_dim[0] - 1]);
+	unsigned int* new_index = get_index_from_vector(tensor->dims, tensor->domains, vector);
+	indices[index] = new_index[0];
     }
     unsigned int* device_indices = NULL;
     err = cudaMalloc((void**) &device_indices, sizeof(unsigned int) * size);
