@@ -222,9 +222,11 @@ static PyObject * set(PyObject * self, PyObject * args) {
     }
     printf("number of dimensions should be: %u\n", ndims);
     for (int i = 0; i < ndims; i++) {
+        printf("i is %i\n", i);
         unsigned int temp = domains[ndims - i - 1];
         printf("temp var starts as %u...\n", temp);
         for (int j = (i + 1); j < ndims; j++) {
+            printf("j is %i\n", j);
             temp *= tensor->domains[ndims - j - 1];
         }
         printf("and ends as...%u\n", temp);
