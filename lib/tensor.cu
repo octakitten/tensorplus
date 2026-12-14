@@ -2554,7 +2554,7 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
 	//}
 	//printf("then the indices at index %u is set to %u\n", index, indices[index * tensor->dims[0] + gradient_dim[0] - 1]);
 	unsigned int* new_index = get_index_from_vector(tensor->dims, tensor->domains, vector);
-	indices[index] = new_index[0];
+	indices[index[0]] = new_index[0];
 	index[0] += 1;
     }
     unsigned int* device_indices = NULL;
