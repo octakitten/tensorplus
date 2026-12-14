@@ -219,6 +219,7 @@ static PyObject * set(PyObject * self, PyObject * args) {
     for (int i = 0; i < ndims; i++) {
         domains[ndims - i - 1] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
         dims = PyLong_AsSsize_t(PyLong_FromUnsignedLong(ndims - i - 2));
+        PyErr_Print();
     }
     printf("number of dimensions should be: %u\n", ndims);
     for (int i = 0; i < ndims; i++) {
