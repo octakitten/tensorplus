@@ -217,8 +217,8 @@ static PyObject * set(PyObject * self, PyObject * args) {
     unsigned int* domains = (unsigned int*) malloc(sizeof(unsigned int) * ndims);
     unsigned int index = 0;
     for (int i = 0; i < ndims; i++) {
+        dims = PyLong_AsSsize_t(PyLong_FromUnsignedLong((ndims - i - 1)));
         domains[ndims - i - 1] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
-        //dims = PyLong_AsSsize_t(PyLong_FromInt64((ndims - i - 1)));
         PyErr_Print();
     }
     printf("number of dimensions should be: %u\n", ndims);
@@ -289,9 +289,9 @@ static PyObject * get(PyObject * self, PyObject * args) {
     unsigned int index = 0;
     //unsigned int size_check = 1;
     for (int i = 0; i < ndims; i++) {
+        dims = PyLong_AsSsize_t(PyLong_FromUnsignedLong((ndims - i - 1)));
         domains[ndims - i - 1] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
         printf("ndims - i - 1 should be: %u\n", (ndims - i - 1));
-        //dims = PyLong_AsSsize_t(PyLong_FromInt64((ndims - i - 1)));
         //size_check *= domains[i];
     }
     for (int i = 0; i < ndims; i++) {
