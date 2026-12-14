@@ -480,7 +480,8 @@ bool check_if_cuda_tensor(Tensor* tensor) {
 
 unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, unsigned int* index) {
     unsigned int* vector = (unsigned int*) malloc(sizeof(unsigned int) * dims[0]);
-    unsigned int leftover = index[0];
+    printf("inside it is...%u\n", index[0]);
+    int leftover = index[0];
     for (int i = dims[0] - 1; i >= 0; i--) {
 	unsigned int count = 0;
 	unsigned int temp = 0;
@@ -497,6 +498,8 @@ unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, u
 	    count--;
 	}
 	leftover -= temp - temp2;
+	printf("the leftovers are %i\n", leftover);
+	printf("and the count is at %u\n", count);
 	vector[dims[0] - i] = count;
     }
     return vector;
@@ -505,21 +508,21 @@ unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, u
 unsigned int* get_index_from_vector(unsigned int* dims, unsigned int* domains, unsigned int* vector) {
     unsigned int* index = (unsigned int*) malloc(sizeof(unsigned int));
     index[0] = 0;
-    printf("dims is %u\n", dims[0]);
-    printf("domains is %u\n", domains[0]);
-    printf("vector is %u\n", vector[0]);
+    //printf("dims is %u\n", dims[0]);
+    //printf("domains is %u\n", domains[0]);
+    //printf("vector is %u\n", vector[0]);
     for (int i = 0; i < dims[0]; i++) {
 	unsigned int temp = vector[dims[0] - i - 1];
-	printf("temp at first is: %u\n", temp);
+	//printf("temp at first is: %u\n", temp);
 	for (int j = (i + 1); j < dims[0]; j++) {
 	    temp *= domains[dims[0] - j - 1];
-	    printf("temp is currently at: %u\n", temp);
+	    //printf("temp is currently at: %u\n", temp);
 	}
-	printf("temp ends up as...%u\n", temp);
+	//printf("temp ends up as...%u\n", temp);
 	index[0] += temp;
-	printf("and index right now is... %u\n", index[0]);
+	//printf("and index right now is... %u\n", index[0]);
     }
-    printf("index ends up as...%u\n", index[0]);
+    //printf("index ends up as...%u\n", index[0]);
     return index;
 }
 
@@ -2542,7 +2545,7 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
         }
 	*/
 
-	printf("what vector looks like outside get_index_from_vector: %u\n", index[0]);
+	printf("what vector looks like outside get_vector_from_index: %u\n", index[0]);
 	unsigned int* vector = get_vector_from_index(tensor->dims, tensor->domains, index);
 	//printf("next the indices at index %u is set to %u\n", index, indices[(index * tensor->dims[0]) + gradient_dim[0] - 1]);
 	vector[gradient_dim[0] - 1] += 1;
