@@ -989,6 +989,7 @@ static PyObject * image(PyObject * self, PyObject * args) {
         //printf("lets see how long this takes... %d\n", i);
     }
     //printf("part 7\n");
+    printf("nlen going into this is...%u\n", nlen);
     Tensor* tensor = load_image_tensor_wrapper(nlen, width, height, type, bytes);
     //printf("part 8\n");
     free(bytes);
