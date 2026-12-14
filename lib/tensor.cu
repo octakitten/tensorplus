@@ -2530,7 +2530,7 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
     unsigned int* index = (unsigned int*) malloc(sizeof(unsigned int));
     index[0] = 0;
     for (int i = 0; i < size; i++) {
-	printf("index %u\n", index[0]);
+	//printf("index %u\n", index[0]);
 	/*
 	unsigned int leftover = index;
         for (int i = tensor->dims[0] - 1; i >= 0; i--) {
