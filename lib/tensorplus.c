@@ -226,7 +226,7 @@ static PyObject * set(PyObject * self, PyObject * args) {
         }
         index += temp;
     }
-    printf("index its going to iiiis... %d\n", size);
+    printf("index its going to iiiis... %u\n", index);
     if (tensor == NULL) return NULL;
     Tps_number* nset = (Tps_number*) malloc(sizeof(Tps_number));
     nset->type = (unsigned int*) malloc(sizeof(unsigned int));
