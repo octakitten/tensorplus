@@ -226,7 +226,7 @@ static PyObject * set(PyObject * self, PyObject * args) {
     printf("number of dimensions should be: %u\n", ndims);
     for (int i = 0; i < ndims; i++) {
         printf("i is %i\n", i);
-        unsigned int temp = domains[ndims - i - 1] - 1;
+        unsigned int temp = domains[ndims - i - 1] ;
         printf("temp var starts as %u...\n", temp);
         for (int j = (i + 1); j < ndims; j++) {
             printf("j is %i\n", j);
@@ -298,7 +298,7 @@ static PyObject * get(PyObject * self, PyObject * args) {
     }
     for (int i = 0; i < ndims; i++) {
         //printf("outer loop # %d\n", i);
-        unsigned int temp = domains[ndims - i - 1] - 1;
+        unsigned int temp = domains[ndims - i - 1];
         for (int j = (i + 1); j < ndims; j++) {
             //printf("inner loop # %d\n", j);
             temp *= tensor->domains[ndims - j - 1];

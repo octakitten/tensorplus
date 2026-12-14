@@ -2495,7 +2495,7 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
     for (int index = 0; index < size; index++) {
 	int temp2 = 0;
 	for (int i = 0; i < tensor->dims[0]; i++) {
-	    unsigned int temp = indices[(index * tensor->dims[0]) + (tensor->dims[0] - i - 1)] - 1;
+	    unsigned int temp = indices[(index * tensor->dims[0]) + (tensor->dims[0] - i - 1)];
 	    //printf("got a %u out of indices here at i = %i\n", temp, i);
 	    for (int j = (i + 1); j < tensor->dims[0]; j++) {
 		temp *= tensor->domains[tensor->dims[0] - j - 1];
