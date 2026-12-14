@@ -386,16 +386,13 @@ void min_tensor(unsigned int* size, float* src, float* result) {
 **/
 
 __global__
-void gradient_tensor_float(unsigned int* size, float* src, float* result) {
+void gradient_tensor_float(unsigned int* size, unsigned int* indices, float* src, float* result) {
     extern __shared__ float tmp35[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
-    if (index < size[0] - 1) {
-        tmp35[block_index] = src[index + 1] - src[index];
+    if (index < size[0]) {
+        tmp35[block_index] = src[indices[index]] - src[index];
     }
-else if (index == size[0] - 1) {
-tmp35[block_index] = src[0] - src[index];
-}
     __syncthreads();
     result[index] = tmp35[block_index];
 }

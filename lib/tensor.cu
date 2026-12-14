@@ -191,16 +191,16 @@ void get_tensor_size_wrapper(Tensor* tensor, unsigned int* size) {
 }
 
 Tensor* set_cpu_to_device_tensor(Tensor* tensor) {
-    printf("checking whats wrong with set cpu to device func\n");
+    //printf("checking whats wrong with set cpu to device func\n");
     if (check_if_cuda_tensor(tensor)) {
 	//error out
     }
     Tensor* d_tensor = create_device_tensor(tensor->dims, tensor->domains, tensor->type);
-    printf("part 1\n");
+    //printf("part 1\n");
     //cudaMalloc((void **) &d_tensor->size, sizeof(unsigned int));
-    printf("part 2\n");
+    //printf("part 2\n");
     //cudaMemcpy(d_tensor->size, tensor->size, sizeof(unsigned int), cudaMemcpyHostToDevice);
-    printf("part 3\n");
+    //printf("part 3\n");
 
     if (tensor->type[0] == 1) {
 	//cudaMalloc((void **) &d_tensor->data_short, tensor->size[0] * sizeof(short));
@@ -234,17 +234,18 @@ Tensor* set_cpu_to_device_tensor(Tensor* tensor) {
     //for (int i = 0; i < d_tensor->dims[0]; i++) {
 	//d_tensor->domains[i] = tensor->domains[i];
     //}
-    printf("part 4\n");
+    //printf("part 4\n");
     free(tensor->size);
     free(tensor->dims);
     free(tensor->domains);
     free(tensor->type);
-    printf("part 5\n");
+    //printf("part 5\n");
     tensor = d_tensor;
     d_tensor = NULL;
     free(d_tensor);
-    printf("part 6\n");
-    printf("new tensor dims are %u\n", tensor->dims[0]);
+    //printf("part 6\n");
+    //printf("new tensor dims are %u\n", tensor->dims[0]);
+
     return tensor;
 }
 
@@ -481,7 +482,7 @@ bool check_if_cuda_tensor(Tensor* tensor) {
 
 unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, unsigned int* index) {
     unsigned int* vector = (unsigned int*) malloc(sizeof(unsigned int) * dims[0]);
-    printf("inside it is...%u\n", index[0]);
+    //printf("inside it is...%u\n", index[0]);
     int leftover = index[0];
     for (int i = dims[0] - 1; i >= 0; i--) {
 	unsigned int count = 0;
@@ -500,8 +501,8 @@ unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, u
 	    count--;
 	}
 	leftover -= temp;
-	printf("the leftovers are %i\n", leftover);
-	printf("and the count is at %u\n", count);
+	//printf("the leftovers are %i\n", leftover);
+	//printf("and the count is at %u\n", count);
 	vector[i] = count;
     }
     return vector;
@@ -510,21 +511,21 @@ unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, u
 unsigned int* get_index_from_vector(unsigned int* dims, unsigned int* domains, unsigned int* vector) {
     unsigned int* index = (unsigned int*) malloc(sizeof(unsigned int));
     index[0] = 0;
-    printf("dims is %u\n", dims[0]);
-    printf("domains is %u\n", domains[0]);
-    printf("vector is %u\n", vector[0]);
+    //printf("dims is %u\n", dims[0]);
+    //printf("domains is %u\n", domains[0]);
+    //printf("vector is %u\n", vector[0]);
     for (int i = 0; i < dims[0]; i++) {
 	unsigned int temp = vector[dims[0] - i - 1];
-	printf("temp at first is: %u\n", temp);
+	//printf("temp at first is: %u\n", temp);
 	for (int j = (i + 1); j < dims[0]; j++) {
 	    temp *= domains[dims[0] - j - 1];
-	    printf("temp is currently at: %u\n", temp);
+	    //printf("temp is currently at: %u\n", temp);
 	}
-	printf("temp ends up as...%u\n", temp);
+	//printf("temp ends up as...%u\n", temp);
 	index[0] += temp;
-	printf("and index right now is... %u\n", index[0]);
+	//printf("and index right now is... %u\n", index[0]);
     }
-    printf("index ends up as...%u\n", index[0]);
+    //printf("index ends up as...%u\n", index[0]);
     return index;
 }
 
@@ -587,9 +588,9 @@ Tensor* load_image_tensor_wrapper(unsigned int len, unsigned int width, unsigned
     } else {
 	//error handling
     }
-    printf("going into set_cpu dims are...%u\n", tensor->dims[0]);
+    //printf("going into set_cpu dims are...%u\n", tensor->dims[0]);
     tensor = set_cpu_to_device_tensor(tensor);
-    printf("after it, set_cpu dims are...%u\n", tensor->dims[0]);
+    //printf("after it, set_cpu dims are...%u\n", tensor->dims[0]);
     free(dims);
     free(domains);
     free(t_type);
@@ -2556,22 +2557,22 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
         }
 	*/
 
-	printf("what vector looks like outside get_vector_from_index: %u\n", index[0]);
+	//printf("what vector looks like outside get_vector_from_index: %u\n", index[0]);
 	unsigned int* vector = get_vector_from_index(tensor->dims, tensor->domains, index);
 	//printf("next the indices at index %u is set to %u\n", index, indices[(index * tensor->dims[0]) + gradient_dim[0] - 1]);
-	printf("at first vector[0] is... %u\n", vector[0]);
+	//printf("at first vector[0] is... %u\n", vector[0]);
 	vector[gradient_dim[0] - 1] += 1;
-	printf("vector @ the gradient direction is... %u\n", vector[gradient_dim[0] - 1]);
+	//printf("vector @ the gradient direction is... %u\n", vector[gradient_dim[0] - 1]);
 	if (vector[gradient_dim[0] - 1] > tensor->domains[gradient_dim[0] - 1]) {
 	    vector[gradient_dim[0] - 1] = 0;
-	    printf("it went higher than the size so it now is... %u\n", vector[gradient_dim[0] -1]);
+	    //printf("it went higher than the size so it now is... %u\n", vector[gradient_dim[0] -1]);
 	}
 	//if (indices[index * gradient_dim[0]] > gradient_dim[0]) {
 	//    indices[index * gradient_dim[0]] = 0;
 	//}
 	//printf("then the indices at index %u is set to %u\n", index, indices[index * tensor->dims[0] + gradient_dim[0] - 1]);
 	unsigned int* new_index = get_index_from_vector(tensor->dims, tensor->domains, vector);
-	printf("The index we ended up with from that new vector is... %u\n", new_index[0]);
+	//printf("The index we ended up with from that new vector is... %u\n", new_index[0]);
 	indices[index[0]] = new_index[0];
 	index[0] += 1;
     }
@@ -2595,41 +2596,41 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
 	//case int includes case default
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
 	if (size < THREADS_PER_BLOCK) {
-	    gradient_tensor_int<<<1, size>>>(tensor->size, tensor->data_int, result->data_int);
+	    gradient_tensor_int<<<1, size>>>(tensor->size, device_indices, tensor->data_int, result->data_int);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
-	    gradient_tensor_int<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, tensor->data_int, result->data_int);
+	    gradient_tensor_int<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, device_indices, tensor->data_int, result->data_int);
 	} else {
-	    gradient_tensor_int<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_int, result->data_int);
+	    gradient_tensor_int<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, device_indices, tensor->data_int, result->data_int);
 	}
 	err = cudaDeviceSynchronize();
 	//case float
     } else if (tensor->type[0] == 3) {
 	if (size < THREADS_PER_BLOCK) {
-	    gradient_tensor_float<<<1, size>>>(tensor->size, tensor->data_float, result->data_float);
+	    gradient_tensor_float<<<1, size>>>(tensor->size, device_indices, tensor->data_float, result->data_float);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
-	    gradient_tensor_float<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, tensor->data_float, result->data_float);
+	    gradient_tensor_float<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, device_indices, tensor->data_float, result->data_float);
 	} else {
-	    gradient_tensor_float<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_float, result->data_float);
+	    gradient_tensor_float<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, device_indices, tensor->data_float, result->data_float);
 	}
 	err = cudaDeviceSynchronize();
 	//case double
     } else if (tensor->type[0] == 4) {
 	if (size < THREADS_PER_BLOCK) {
-	    gradient_tensor_double<<<1, size>>>(tensor->size, tensor->data_double, result->data_double);
+	    gradient_tensor_double<<<1, size>>>(tensor->size, device_indices, tensor->data_double, result->data_double);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
-	    gradient_tensor_double<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, tensor->data_double, result->data_double);
+	    gradient_tensor_double<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, device_indices, tensor->data_double, result->data_double);
 	} else {
-	    gradient_tensor_double<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_double, result->data_double);
+	    gradient_tensor_double<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, device_indices, tensor->data_double, result->data_double);
 	}
 	err = cudaDeviceSynchronize();
 	//case long
     } else if (tensor->type[0] == 5) {
 	if (size < THREADS_PER_BLOCK) {
-	    gradient_tensor_long<<<1, size>>>(tensor->size, tensor->data_long, result->data_long);
+	    gradient_tensor_long<<<1, size>>>(tensor->size, device_indices, tensor->data_long, result->data_long);
 	} else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
-	    gradient_tensor_long<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, tensor->data_long, result->data_long);
+	    gradient_tensor_long<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, device_indices, tensor->data_long, result->data_long);
 	} else {
-	    gradient_tensor_long<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_long, result->data_long);
+	    gradient_tensor_long<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, device_indices, tensor->data_long, result->data_long);
 	}
 	err = cudaDeviceSynchronize();
     } else {

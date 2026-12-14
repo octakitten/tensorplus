@@ -223,8 +223,8 @@ static PyObject * set(PyObject * self, PyObject * args) {
         PyErr_Print();
     }
     unsigned int* index = get_index_from_vector(tensor->dims, tensor->domains, domains);
-    printf("number of dimensions should be: %u\n", ndims);
-    printf("index its going to iiiis... %u\n", index[0]);
+    //printf("number of dimensions should be: %u\n", ndims);
+    //printf("index its going to iiiis... %u\n", index[0]);
     if (tensor == NULL) return NULL;
     Tps_number* nset = (Tps_number*) malloc(sizeof(Tps_number));
     nset->type = (unsigned int*) malloc(sizeof(unsigned int));
@@ -282,7 +282,7 @@ static PyObject * get(PyObject * self, PyObject * args) {
         //printf("ndims - i - 1 should be: %u\n", (ndims - i - 1));
         //size_check *= domains[i];
     }
-    printf("we're getting a dim that looks like: %u\n", tensor->dims[0]);
+    //printf("we're getting a dim that looks like: %u\n", tensor->dims[0]);
     unsigned int* index  = get_index_from_vector(tensor->dims, tensor->domains, domains);
     if (tensor == NULL) return NULL;
     value->type = (unsigned int*) malloc(sizeof(unsigned int));
@@ -989,7 +989,7 @@ static PyObject * image(PyObject * self, PyObject * args) {
         //printf("lets see how long this takes... %d\n", i);
     }
     //printf("part 7\n");
-    printf("nlen going into this is...%u\n", nlen);
+    //printf("nlen going into this is...%u\n", nlen);
     Tensor* tensor = load_image_tensor_wrapper(nlen, width, height, type, bytes);
     //printf("part 8\n");
     free(bytes);
