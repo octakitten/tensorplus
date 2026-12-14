@@ -401,7 +401,7 @@ void gradient_tensor_short(unsigned int* size, unsigned int* indices, short* src
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-        tmp[block_index] = src[indices[index]] - src[index];
+        tmp[block_index] = src[index] - src[indices[index]];
     }
     __syncthreads();
     result[index] = tmp[block_index];
