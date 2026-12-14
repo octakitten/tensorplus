@@ -67,6 +67,7 @@ def test_print():
     tensor_dims = 1
     tensor_domains = (4,)
     tensor_type = 1
+    result_domains = (4,5,6)
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
