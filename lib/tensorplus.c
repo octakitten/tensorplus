@@ -279,10 +279,10 @@ static PyObject * get(PyObject * self, PyObject * args) {
     for (int i = 0; i < ndims; i++) {
         dims = PyLong_AsSsize_t(PyLong_FromUnsignedLong((ndims - i - 1)));
         domains[ndims - i - 1] = PyLong_AsUnsignedLong(PyTuple_GetItem(tuple_obj, dims));
-        printf("ndims - i - 1 should be: %u\n", (ndims - i - 1));
+        //printf("ndims - i - 1 should be: %u\n", (ndims - i - 1));
         //size_check *= domains[i];
     }
-    
+    printf("we're getting a dim that looks like: %u\n", tensor->dims[0]);
     unsigned int* index  = get_index_from_vector(tensor->dims, tensor->domains, domains);
     if (tensor == NULL) return NULL;
     value->type = (unsigned int*) malloc(sizeof(unsigned int));
