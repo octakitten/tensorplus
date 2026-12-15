@@ -16,7 +16,7 @@ void randomize_double(double* value);
 void randomize_long(long* value);
 **/
 
-short* randomize_short(unsigned int num) {
+short* randomize_short(unsigned int* num, short* lower_bound, short* upper_bound) {
     //printf("printing from within randomize_short\n");
     //char* seeds = (char*) malloc(sizeof(short));
     int fileopener = open("/dev/urandom", O_RDONLY);
@@ -25,9 +25,14 @@ short* randomize_short(unsigned int num) {
     }
     //printf("line 2\n");
     short* ret_val = (short*) malloc(sizeof(short) * num);
-    if (read(fileopener, ret_val, sizeof(ret_val)) != sizeof(ret_val)) {
-        printf("Failed to get random data properly\n");
-        close(fileopener);
+    for (int i = 0; i < num; i++) {
+        if (read(fileopener, ret_val[i], sizeof(short)) != sizeof(short)) {
+            printf("Failed to get random data properly\n");
+            close(fileopener);
+        }
+        if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
+            i--;
+        }
     }
     //FILE* seedfile = fopen("/dev/urandom", "r");
     //printf("line 3\n");

@@ -679,8 +679,9 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//    temp->data_short[i] = randomize_short(lower_bound->nshort, upper_bound->nshort);
 	//}
 
-	short* data_short = randomize_short(tmpsize[0]);
+	short* data_short = randomize_short(tmpsize[0], lower_bound->nshort, upper_bound->nshort);
 	cudaMemcpy(tensor->data_short, data_short, sizeof(short) * tmpsize[0], cudaMemcpyDeviceToHost);
+	/*
 	if (tmpsize[0] < THREADS_PER_BLOCK) {
 	    limit_tensor_short<<<1, tmpsize[0]>>>(tensor->size, tensor->data_short, lower_bound->nshort, upper_bound->nshort, result->data_short);
 	} else if (tmpsize[0] / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
@@ -688,6 +689,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	} else {
 	    limit_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, lower_bound->nshort, upper_bound->nshort, result->data_short);
 	}
+	*/
 	//copy_cpu_to_device_tensor(temp, result);
 	cudaDeviceSynchronize();
 	free(data_short);
