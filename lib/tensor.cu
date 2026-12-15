@@ -690,7 +690,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	    limit_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, lower_bound->nshort, upper_bound->nshort, result->data_short);
 	}
 	*/
-	//copy_cpu_to_device_tensor(temp, result);
+	copy_cpu_to_device_tensor(temp, result);
 	cudaDeviceSynchronize();
 	free(data_short);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
