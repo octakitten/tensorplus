@@ -16,7 +16,7 @@ void randomize_double(double* value);
 void randomize_long(long* value);
 **/
 
-short randomize_short(short* lower_bound, short* upper_bound) {
+short* randomize_short(unsigned int num) {
     //printf("printing from within randomize_short\n");
     //char* seeds = (char*) malloc(sizeof(short));
     int fileopener = open("/dev/urandom", O_RDONLY);
@@ -24,8 +24,8 @@ short randomize_short(short* lower_bound, short* upper_bound) {
         printf("Failed to open /dev/urandom\n");
     }
     //printf("line 2\n");
-    short ret_val;
-    if (read(fileopener, &ret_val, sizeof(ret_val)) != sizeof(ret_val)) {
+    short* ret_val = (short*) malloc(sizeof(short) * num);
+    if (read(fileopener, ret_val, sizeof(ret_val)) != sizeof(ret_val)) {
         printf("Failed to get random data properly\n");
         close(fileopener);
     }
@@ -42,7 +42,9 @@ short randomize_short(short* lower_bound, short* upper_bound) {
         //doing anything more
     //short* shortarray = (short*) malloc(sizeof(short));
     //srand(seed);
-    ret_val = ((ret_val % (upper_bound[0] - lower_bound[0])) + lower_bound[0]);
+    //
+    //ret_val = ((ret_val % (upper_bound[0] - lower_bound[0])) + lower_bound[0]);
+    //
     //printf("random short (in range) is: %d\n", ret_val);
     //printf("line 5\n");
     return ret_val;

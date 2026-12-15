@@ -535,17 +535,26 @@ void save_tensor_wrapper(Tensor* tensor, char* filepath, unsigned int len) {
     copy_device_to_cpu_tensor(tensor, temptensor);
     if (tensor->type[0] == 1) {
 	save_tensor_to_tpss_short(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_short, filepath, len);
+	free(temptensor->data_short)
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
 	save_tensor_to_tpss_int(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_int, filepath);
+	free(temptensor->data_int)
     } else if (tensor->type[0] == 3) {
 	save_tensor_to_tpss_float(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_float, filepath);
+	free(temptensor->data_float)
     } else if (tensor->type[0] == 4) {
 	save_tensor_to_tpss_double(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_double, filepath);
+	free(temptensor->data_double)
     } else if (tensor->type[0] == 5) {
 	save_tensor_to_tpss_long(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_long, filepath);
+	free(temptensor->data_long)
     } else {
 	//error
     }
+    free(temptensor->dims);
+    free(temptensor->domains);
+    free(temptensor->size);
+    free(temptensor);
 }
 
 Tensor* load_tensor_wrapper(char* filepath, unsigned int len) {
@@ -666,13 +675,24 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
     unsigned int* tmpsize = (unsigned int*) malloc(sizeof(unsigned int));
     cudaMemcpy(tmpsize, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
     if (tensor->type[0] == 1) {
-	Tensor* temp = create_tensor(tensor->dims, tensor->domains, tensor->type);
-	copy_device_to_cpu_tensor(tensor, temp);
-	for (int i = 0; i < (temp->size)[0]; i++) {
-	    temp->data_short[i] = randomize_short(lower_bound->nshort, upper_bound->nshort);
+	//Tensor* temp = create_tensor(tensor->dims, tensor->domains, tensor->type);
+	//copy_device_to_cpu_tensor(tensor, temp);
+	//for (int i = 0; i < (temp->size)[0]; i++) {
+	//    temp->data_short[i] = randomize_short(lower_bound->nshort, upper_bound->nshort);
+	//}
+
+	short* data_short = randomize_short(tmpsize[0]);
+	cudaMemcpy(tensor->data_short, data_short, sizeof(short) * tmpsize[0], cudaMemcpyDeviceToHost);
+	if (tmpsize[0] < THREADS_PER_BLOCK) {
+	    limit_tensor_short<<<1, size>>>(tensor->size, tensor->data_short, lower_bound->nshort, upper_bound->nshort, result->data_short);
+	} else if (tmpsize[0] / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
+	    limit_tensor_short<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, lower_bound->nshort, upper_bound->nshort, result->data_short);
+	} else {
+	    limit_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, lower_bound->nshort, upper_bound->nshort, result->data_short);
 	}
-	copy_cpu_to_device_tensor(temp, result);
+	//copy_cpu_to_device_tensor(temp, result);
 	cudaDeviceSynchronize();
+	free(data_short);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
 	Tensor* temp = create_tensor(tensor->dims, tensor->domains, tensor->type);
 	copy_device_to_cpu_tensor(tensor, temp);
@@ -706,6 +726,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	copy_cpu_to_device_tensor(temp, result);
 	cudaDeviceSynchronize();
     }
+    free(tmpsize);
 }
 
 /** extern "C" **/ void negate_tensor_wrapper(Tensor* tensor, Tensor* result) {
@@ -1502,6 +1523,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    fill_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, device_value);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case int includes case default
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
@@ -1516,6 +1538,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	    } else {
 		fill_tensor_int<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_int, device_value);
 	    }
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case float
     } else if (tensor->type[0] == 3) {
@@ -1530,6 +1553,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    fill_tensor_float<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_float, device_value);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case double
     } else if (tensor->type[0] == 4) {
@@ -1544,6 +1568,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    fill_tensor_double<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_double, device_value);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case long
     } else if (tensor->type[0] == 5) {
@@ -1558,6 +1583,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    fill_tensor_long<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_long, device_value);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
     } else {
 	//error out maybe
@@ -2067,6 +2093,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    add_scalar_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, device_value, result->data_short);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case int includes case default
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
@@ -2080,6 +2107,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    add_scalar_tensor_int<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_int, device_value, result->data_int);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case float
     } else if (tensor->type[0] == 3) {
@@ -2093,6 +2121,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    add_scalar_tensor_float<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_float, device_value, result->data_float);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case double
     } else if (tensor->type[0] == 4) {
@@ -2106,6 +2135,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    add_scalar_tensor_double<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_double, device_value, result->data_double);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case long
     } else if (tensor->type[0] == 5) {
@@ -2119,6 +2149,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	    } else {
 		add_scalar_tensor_long<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_long, device_value, result->data_long);
 	    }
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
     } else {
 	//error out maybe
@@ -2150,6 +2181,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    sub_scalar_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, device_value, result->data_short);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case int includes case default
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
@@ -2176,6 +2208,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    sub_scalar_tensor_float<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_float, device_value, result->data_float);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case double
     } else if (tensor->type[0] == 4) {
@@ -2189,6 +2222,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    sub_scalar_tensor_double<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_double, device_value, result->data_double);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case long
     } else if (tensor->type[0] == 5) {
@@ -2202,6 +2236,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    sub_scalar_tensor_long<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_long, device_value, result->data_long);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
     } else {
 	//error out maybe
@@ -2233,6 +2268,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    mul_scalar_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, device_value, result->data_short);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case int includes case default
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
@@ -2246,6 +2282,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    mul_scalar_tensor_int<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_int, device_value, result->data_int);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case float
     } else if (tensor->type[0] == 3) {
@@ -2259,6 +2296,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    mul_scalar_tensor_float<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_float, device_value, result->data_float);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case double
     } else if (tensor->type[0] == 4) {
@@ -2272,6 +2310,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    mul_scalar_tensor_double<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_double, device_value, result->data_double);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case long
     } else if (tensor->type[0] == 5) {
@@ -2285,6 +2324,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    mul_scalar_tensor_long<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_long, device_value, result->data_long);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
     } else {
 	//error out maybe
@@ -2316,6 +2356,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    div_scalar_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_short, device_value, result->data_short);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case int includes case default
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
@@ -2329,6 +2370,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    div_scalar_tensor_int<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_int, device_value, result->data_int);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case float
     } else if (tensor->type[0] == 3) {
@@ -2342,6 +2384,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    div_scalar_tensor_float<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_float, device_value, result->data_float);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case double
     } else if (tensor->type[0] == 4) {
@@ -2355,6 +2398,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    div_scalar_tensor_double<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_double, device_value, result->data_double);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
 	//case long
     } else if (tensor->type[0] == 5) {
@@ -2368,6 +2412,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	} else {
 	    div_scalar_tensor_long<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, tensor->data_long, device_value, result->data_long);
 	}
+	cudaFree(device_value);
 	err = cudaDeviceSynchronize();
     } else {
 	//error out maybe
@@ -2636,6 +2681,11 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
     } else {
 	//error out maybe
     }
+    cudaFree(device_index);
+    cudaFree(device_indices);
+    cudaDeviceSynchronize();
+    free(index);
+    free(indices);
 }
 
 /** extern "C" **/ void gate_tensor_wrapper(Tensor* tensor, Tensor* booleans, Tensor* result) {
@@ -3223,5 +3273,7 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
     } else {
 	//error out maybe
     }
+    cudaFree(device_scale);
+    cudaDeviceSynchronize();
 }
 
