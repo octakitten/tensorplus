@@ -535,19 +535,19 @@ void save_tensor_wrapper(Tensor* tensor, char* filepath, unsigned int len) {
     copy_device_to_cpu_tensor(tensor, temptensor);
     if (tensor->type[0] == 1) {
 	save_tensor_to_tpss_short(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_short, filepath, len);
-	free(temptensor->data_short)
+	free(temptensor->data_short);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
 	save_tensor_to_tpss_int(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_int, filepath);
-	free(temptensor->data_int)
+	free(temptensor->data_int);
     } else if (tensor->type[0] == 3) {
 	save_tensor_to_tpss_float(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_float, filepath);
-	free(temptensor->data_float)
+	free(temptensor->data_float);
     } else if (tensor->type[0] == 4) {
 	save_tensor_to_tpss_double(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_double, filepath);
-	free(temptensor->data_double)
+	free(temptensor->data_double);
     } else if (tensor->type[0] == 5) {
 	save_tensor_to_tpss_long(temptensor->dims, temptensor->domains, temptensor->size, temptensor->data_long, filepath);
-	free(temptensor->data_long)
+	free(temptensor->data_long);
     } else {
 	//error
     }
@@ -2681,7 +2681,6 @@ void gradient_tensor_wrapper(Tensor* tensor, unsigned int* gradient_dim, Tensor*
     } else {
 	//error out maybe
     }
-    cudaFree(device_index);
     cudaFree(device_indices);
     cudaDeviceSynchronize();
     free(index);

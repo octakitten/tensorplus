@@ -121,7 +121,7 @@ __global__ void get_tensor_value_float(unsigned int* size, float* src, unsigned 
     if (index[0] < size[0]) {
         result[0] = src[index[0]];
     }
-    __syncthreads;
+    __syncthreads();
     //printf("Value gotten from within the kernel: %d\n", result[0]);
 }
 

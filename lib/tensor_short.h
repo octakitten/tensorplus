@@ -4,14 +4,14 @@
 #define BLOCKS_MAXIMUM 65535
 
 __global__
-void limit_tensor_short(unsigned int* size, short* src, short* lower_bound, short* upper_bound) {
+void limit_tensor_short(unsigned int* size, short* src, short* lower_bound, short* upper_bound, short* result) {
     extern __shared__ short tmp[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
         tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) + lower_bound[0];
     }
-    __syncthreads{};
+    __syncthreads();
     result[index] = tmp[block_index];
 }
 
@@ -143,7 +143,7 @@ __global__ void get_tensor_value_short(unsigned int* size, short* src, unsigned 
     if (dindex == index[0]) {
         result[0] = src[index[0]];
     }
-    __syncthreads;
+    __syncthreads();
     //printf("Value gotten from within the kernel: %d\n", result[0]);
 }
 
