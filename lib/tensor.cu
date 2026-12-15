@@ -239,14 +239,12 @@ Tensor* set_cpu_to_device_tensor(Tensor* tensor) {
     free(tensor->dims);
     free(tensor->domains);
     free(tensor->type);
+    free(tensor);
     //printf("part 5\n");
-    tensor = d_tensor;
-    d_tensor = NULL;
-    free(d_tensor);
     //printf("part 6\n");
     //printf("new tensor dims are %u\n", tensor->dims[0]);
 
-    return tensor;
+    return d_tensor;
 }
 
 Tensor* set_device_to_cpu_tensor(Tensor* tensor) {
