@@ -143,7 +143,7 @@ __global__ void get_tensor_value_short(unsigned int* size, short* src, unsigned 
     if (dindex == index[0]) {
         result[0] = src[index[0]];
     }
-    __syncthreads();
+    //__syncthreads();
     //printf("Value gotten from within the kernel: %d\n", result[0]);
 }
 
