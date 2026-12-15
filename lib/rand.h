@@ -24,9 +24,9 @@ short* randomize_short(unsigned int* num, short* lower_bound, short* upper_bound
         printf("Failed to open /dev/urandom\n");
     }
     //printf("line 2\n");
-    short* ret_val = (short*) malloc(sizeof(short) * num);
-    for (int i = 0; i < num; i++) {
-        if (read(fileopener, ret_val[i], sizeof(short)) != sizeof(short)) {
+    short* ret_val = (short*) malloc(sizeof(short) * num[0]);
+    for (int i = 0; i < num[0]; i++) {
+        if (read(fileopener, &ret_val[i], sizeof(short)) != sizeof(short)) {
             printf("Failed to get random data properly\n");
             close(fileopener);
         }
