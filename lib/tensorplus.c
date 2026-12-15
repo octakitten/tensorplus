@@ -55,8 +55,9 @@ static PyObject * size(PyObject * self, PyObject * args) {
     Tensor* tensor = (Tensor*) PyCapsule_GetPointer(tensor_obj, "Tensor");
     if (tensor == NULL) return NULL;
     get_tensor_size_wrapper(tensor, size);
+    PyObject * retval = PyLong_FromUnsignedLong(size[0]);
     free(size);
-    return PyLong_FromUnsignedLong(size[0]);
+    return retval;
 }
 
 
