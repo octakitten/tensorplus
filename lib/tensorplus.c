@@ -275,7 +275,7 @@ static PyObject * set(PyObject * self, PyObject * args) {
     } else {
         //error handling maybe
     }
-    free_domains;
+    free(domains);
     return Py_BuildValue("");
 }
 
