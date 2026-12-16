@@ -32,6 +32,8 @@ short* randomize_short(unsigned int* num, short* lower_bound, short* upper_bound
         }
         if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
             i--;
+        } else {
+            printf("randomized to %d\n", ret_val[i]);
         }
     }
     //FILE* seedfile = fopen("/dev/urandom", "r");
