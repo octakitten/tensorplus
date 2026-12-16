@@ -31,36 +31,6 @@ typedef struct {
     long* nlong;
 } Tps_number;
 
-/**
-typedef struct {
-    short* data;
-} Tensor_short;
-
-typedef struct {
-    int* data;
-} Tensor_int;
-
-typedef struct {
-    float* data;
-} Tensor_float;
-
-typedef struct {
-    double* data;
-} Tensor_double;
-
-typedef struct {
-    long* data;
-} Tensor_long;
-
-typedef struct {
-    unsigned int* type;
-    unsigned int* dims;
-    unsigned int* domains;
-    void* data;
-} Tensor_multi;
-**/
-
-
 Tensor* create_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type);
 void destroy_tensor(Tensor* tensor);
 Tensor* create_device_tensor(unsigned int* dims, unsigned int* domains, unsigned int* type);
@@ -84,7 +54,7 @@ void transpose_tensor_wrapper( Tensor* tensor,  Tensor* result);
 void sum_tensor_wrapper( Tensor* tensor,  Tps_number* result);
 void max_tensor_wrapper( Tensor* tensor,  Tps_number* result);
 void min_tensor_wrapper( Tensor* tensor,  Tps_number* result);
-void gradient_tensor_wrapper( Tensor* tensor,  Tensor* result);
+void gradient_tensor_wrapper( Tensor* tensor, unsigned int* gradient_dim,  Tensor* result);
 void gate_tensor_wrapper( Tensor* tensor,  Tensor* booleans,  Tensor* result);
 void vector_sort_tensor_wrapper( Tensor* tensor,  Tensor* vectors,  Tensor* result);
 void vector_add_wrapper( Tensor* tensor, Tensor* other, Tensor* vectors, Tensor* result);
@@ -107,3 +77,5 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 void save_tensor_wrapper(Tensor* tensor, char* filepath, unsigned int len);
 Tensor* load_tensor_wrapper(char* filepath, unsigned int len);
 Tensor* load_image_tensor_wrapper(unsigned int len, unsigned int width, unsigned int height, unsigned int type, char* bytes);
+unsigned int* get_vector_from_index(unsigned int* dims, unsigned int* domains, unsigned int* index);
+unsigned int* get_index_from_vector(unsigned int* dims, unsigned int* domains, unsigned int* vector);

@@ -121,7 +121,7 @@ __global__ void get_tensor_value_int(unsigned int* size, int* src, unsigned int*
     if (index[0] < size[0]) {
         result[0] = src[index[0]];
     }
-    __syncthreads;
+    __syncthreads();
     //printf("Value gotten from within the kernel: %d\n", result[0]);
 }
 
@@ -384,15 +384,12 @@ void min_tensor(unsigned int* size, int* src, int* result) {
 **/
 
 __global__
-void gradient_tensor_int(unsigned int* size, int* src, int* result) {
+void gradient_tensor_int(unsigned int* size, unsigned int* indices, int* src, int* result) {
     extern __shared__ int tmp20[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
-    if (index < size[0] - 1) {
-        tmp20[block_index] = src[index + 1] - src[index];
-    }
-    else if (index == size[0] - 1) {
-        tmp20[block_index] = src[0] - src[index];
+    if (index < size[0]) {
+        tmp20[block_index] = src[indices[index]] - src[index];
     }
     __syncthreads();
     result[index] = tmp20[block_index];

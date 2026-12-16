@@ -4,6 +4,18 @@
 #define BLOCKS_MAXIMUM 65535
 
 __global__
+void limit_tensor_short(unsigned int* size, short* src, short* lower_bound, short* upper_bound, short* result) {
+    extern __shared__ short tmp[];
+    unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
+    unsigned int block_index = threadIdx.x;
+    if (index < size[0]) {
+        tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) + lower_bound[0];
+    }
+    __syncthreads();
+    result[index] = tmp[block_index];
+}
+
+__global__
 void vector_sort_tensor_short(unsigned int* size, short* src, short* vectors, short* result) {
     extern __shared__ short tmp[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
@@ -131,7 +143,7 @@ __global__ void get_tensor_value_short(unsigned int* size, short* src, unsigned 
     if (dindex == index[0]) {
         result[0] = src[index[0]];
     }
-    __syncthreads;
+    //__syncthreads();
     //printf("Value gotten from within the kernel: %d\n", result[0]);
 }
 
@@ -396,18 +408,49 @@ void min_tensor(unsigned int* size, short* src, short* result) {
 **/
 
 __global__
-void gradient_tensor_short(unsigned int* size, short* src, short* result) {
+void gradient_tensor_short(unsigned int* size, unsigned int* indices, short* src, short* result) {
     extern __shared__ short tmp[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
-    if (index < size[0] - 1) {
-        tmp[block_index] = src[index + 1] - src[index];
-    } else if (index == size[0] - 1) {
-        tmp[block_index] = src[0] - src[index];
+    if (index < size[0]) {
+        tmp[block_index] = src[indices[index]] - src[index];
     }
     __syncthreads();
     result[index] = tmp[block_index];
 }
+
+    //short* tmp = (short*)memory;
+    //unsigned int* get_index = (unsigned int*)(memory + sizeof(short) * size[0]);
+    //unsigned int tmp_index = 0;
+    //unsigned int temp = 0;
+    //unsigned int temp2 = 1;
+    //extern __shared__ unsigned int get_index[];
+    /*
+    if (index < size[0]) {
+        for (int i = dims[0]; i > 0; i--) {
+            unsigned int count = 0;
+            temp = 0;
+            temp2 = 1;
+            for (int j = i - 1; j > 0; j--) {
+                temp2 *= domains[j];
+                count++;
+            }
+            //temp *= temp2;
+            while (temp <= index) {
+                temp += temp2;
+                count++;
+            }
+            //temp = temp / temp2;
+            if (temp > index) {
+                count--;
+            }
+            //count--;
+            get_index[index * (i - 1)] = count;
+        }
+
+        get_index[index * get_dim[0]] += 1;
+        */
+
 
 __global__
 void gate_tensor_short(unsigned int* size, short* src, short* bools, short* result) {

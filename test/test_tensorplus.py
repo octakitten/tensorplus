@@ -67,6 +67,7 @@ def test_print():
     tensor_dims = 1
     tensor_domains = (4,)
     tensor_type = 1
+    result_domains = (4,5,6)
     tensor = tp.create(tensor_domains, tensor_type)
     other = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
@@ -263,15 +264,33 @@ def test_gradient():
     num2 = -1
     num3 = -1
     num4 = -1
-    tp.gradient(tensor, result)
+    gradient_dimension = 1
+    tp.gradient(tensor, gradient_dimension, result)
     num = tp.get(result, (0,))
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
     num4 = tp.get(result, (3,))
+    tensor_dims = 3
+    tensor_domains = (3, 4, 5)
+    tensor2 = tp.create(tensor_domains,  tensor_type)
+    result2 = tp.create(tensor_domains,  tensor_type)
+    tp.zeros(tensor2)
+    gradient_dimension = 2
+    tp.set(tensor2, (1,1,1), 1)
+    tp.set(tensor2, (1,2,1), 2)
+    tp.set(tensor2, (1,3,1), 3)
+    tp.gradient(tensor2, gradient_dimension, result2)
+    num5 = -1
+    num6 = -1
+    num5 = tp.get(result, (1,1,1))
+    num6 = tp.get(result, (1,2,1))
+    tp.print(result2)
     assert num == 1
     assert num2 == 1
     assert num3 == 1
     assert num4 == -3
+    assert num5 == 1
+    assert num6 == 1
     return
 
 def test_gate():
@@ -738,9 +757,9 @@ def test_image():
     tensor_type = 1
     tensor = tp.image(pixels, width, height, tensor_type)
     num = -1
-    num = tp.get(tensor, (5, 5))
+    num = tp.get(tensor, (1, 1))
     assert num < 256
-    assert num > -128
+    assert num > -1
     return
 
 
