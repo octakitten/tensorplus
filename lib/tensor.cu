@@ -681,6 +681,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//}
 
 	short* data_short = randomize_short(tmpsize, lower_bound->nshort, upper_bound->nshort);
+	printf("checking what data_short at 0 is... %d\n", data_short[0]);
 	cudaError err = cudaMemcpy(tensor->data_short, data_short, sizeof(short) * tmpsize[0], cudaMemcpyHostToDevice);
         printf("Error 1 maybe: %s\n", cudaGetErrorString(err));
 
