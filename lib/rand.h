@@ -57,7 +57,7 @@ short* randomize_short(unsigned int* num, short* lower_bound, short* upper_bound
     return ret_val;
 }
 
-int randomize_int(unsigned int* num, int* lower_bound, int* upper_bound) {
+int* randomize_int(unsigned int* num, int* lower_bound, int* upper_bound) {
     int fileopener = open("/dev/urandom", O_RDONLY);
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
@@ -77,7 +77,7 @@ int randomize_int(unsigned int* num, int* lower_bound, int* upper_bound) {
     return ret_val;
 }
 
-float randomize_float(unsigned int* num, float* lower_bound, float* upper_bound) {
+float* randomize_float(unsigned int* num, float* lower_bound, float* upper_bound) {
     int fileopener = open("/dev/urandom", O_RDONLY);
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
@@ -98,7 +98,7 @@ float randomize_float(unsigned int* num, float* lower_bound, float* upper_bound)
     return ret_val;
 }
 
-double randomize_double(unsigned int* num, double* lower_bound, double* upper_bound) {
+double* randomize_double(unsigned int* num, double* lower_bound, double* upper_bound) {
     int fileopener = open("/dev/urandom", O_RDONLY);
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
@@ -124,7 +124,7 @@ double randomize_double(unsigned int* num, double* lower_bound, double* upper_bo
     return ret_val;
 }
 
-long randomize_long(unsigned int* num, long* lower_bound, long* upper_bound) {
+long* randomize_long(unsigned int* num, long* lower_bound, long* upper_bound) {
     int fileopener = open("/dev/urandom", O_RDONLY);
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
