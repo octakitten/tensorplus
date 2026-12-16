@@ -681,7 +681,9 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//}
 
 	short* data_short = randomize_short(tmpsize, lower_bound->nshort, upper_bound->nshort);
-	cudaMemcpy(tensor->data_short, data_short, sizeof(short) * tmpsize[0], cudaMemcpyHostToDevice);
+	cudaError err = cudaMemcpy(tensor->data_short, data_short, sizeof(short) * tmpsize[0], cudaMemcpyHostToDevice);
+        printf("Error 1 maybe: %s\n", cudaGetErrorString(err));
+
 	/*
 	if (tmpsize[0] < THREADS_PER_BLOCK) {
 	    limit_tensor_short<<<1, tmpsize[0]>>>(tensor->size, tensor->data_short, lower_bound->nshort, upper_bound->nshort, result->data_short);
