@@ -33,7 +33,7 @@ short* randomize_short(unsigned int* num, short* lower_bound, short* upper_bound
         if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
             i--;
         } else {
-            printf("randomized to %d\n", ret_val[i]);
+            //printf("randomized to %d\n", ret_val[i]);
         }
     }
     //FILE* seedfile = fopen("/dev/urandom", "r");
@@ -62,13 +62,18 @@ int randomize_int(int* lower_bound, int* upper_bound) {
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
     }
-    int ret_val;
-    if (read(fileopener, &ret_val, sizeof(ret_val)) != sizeof(ret_val)) {
-        printf("Failed to get random data properly\n");
-        close(fileopener);
+    int* ret_val = (int*) malloc(sizeof(int) * num[0]);
+    for (int i = 0; i < num[0]; i++) {
+        if (read(fileopener, &ret_val[i], sizeof(int)) != sizeof(int)) {
+            printf("Failed to get random data properly\n");
+            close(fileopener);
+        }
+        if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
+            i--;
+        } else {
+        }
     }
     close(fileopener);
-    ret_val = ((ret_val % (upper_bound[0] - lower_bound[0])) + lower_bound[0]);
     return ret_val;
 }
 
@@ -77,16 +82,19 @@ float randomize_float(float* lower_bound, float* upper_bound) {
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
     }
-    float ret_val;
-    if (read(fileopener, &ret_val, sizeof(ret_val)) != sizeof(ret_val)) {
-        printf("Failed to get random data properly\n");
-        close(fileopener);
+    float* ret_val = (float*) malloc(sizeof(float) * num[0]);
+    for (int i = 0; i < num[0]; i++) {
+        if (read(fileopener, &ret_val[i], sizeof(float)) != sizeof(float)) {
+            printf("Failed to get random data properly\n");
+            close(fileopener);
+        }
+        if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
+            i--;
+        } else {
+        }
     }
     close(fileopener);
     //ret_val = ((ret_val % (upper_bound[0] - lower_bound[0])) + lower_bound[0]);
-    if (ret_val < lower_bound[0] || ret_val > upper_bound[0]) {
-        return randomize_float(lower_bound, upper_bound);
-    }
     return ret_val;
 }
 
@@ -95,6 +103,17 @@ double randomize_double(double* lower_bound, double* upper_bound) {
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
     }
+    double* ret_val = (double*) malloc(sizeof(double) * num[0]);
+    for (int i = 0; i < num[0]; i++) {
+        if (read(fileopener, &ret_val[i], sizeof(double)) != sizeof(double)) {
+            printf("Failed to get random data properly\n");
+            close(fileopener);
+        }
+        if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
+            i--;
+        } else {
+        }
+    }
     double ret_val;
     if (read(fileopener, &ret_val, sizeof(ret_val)) != sizeof(ret_val)) {
         printf("Failed to get random data properly\n");
@@ -102,9 +121,6 @@ double randomize_double(double* lower_bound, double* upper_bound) {
     }
     close(fileopener);
     //ret_val = ((ret_val % (upper_bound[0] - lower_bound[0])) + lower_bound[0]);
-    if (ret_val < lower_bound[0] || ret_val > upper_bound[0]) {
-        return randomize_double(lower_bound, upper_bound);
-    }
     return ret_val;
 }
 
@@ -113,13 +129,18 @@ long randomize_long(long* lower_bound, long* upper_bound) {
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
     }
-    long ret_val;
-    if (read(fileopener, &ret_val, sizeof(ret_val)) != sizeof(ret_val)) {
-        printf("Failed to get random data properly\n");
-        close(fileopener);
+    long* ret_val = (long*) malloc(sizeof(long) * num[0]);
+    for (int i = 0; i < num[0]; i++) {
+        if (read(fileopener, &ret_val[i], sizeof(long)) != sizeof(long)) {
+            printf("Failed to get random data properly\n");
+            close(fileopener);
+        }
+        if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
+            i--;
+        } else {
+        }
     }
     close(fileopener);
-    ret_val = ((ret_val % (upper_bound[0] - lower_bound[0])) + lower_bound[0]);
     return ret_val;
 }
 

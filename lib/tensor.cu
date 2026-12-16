@@ -680,10 +680,8 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	//    temp->data_short[i] = randomize_short(lower_bound->nshort, upper_bound->nshort);
 	//}
 
-	short* data_short = randomize_short(tmpsize, lower_bound->nshort, upper_bound->nshort);
-	printf("checking what data_short at 0 is... %d\n", data_short[0]);
-	cudaError err = cudaMemcpy(result->data_short, data_short, sizeof(short) * tmpsize[0], cudaMemcpyHostToDevice);
-        printf("Error 1 maybe: %s\n", cudaGetErrorString(err));
+	//printf("checking what data_short at 0 is... %d\n", data_short[0]);
+        //printf("Error 1 maybe: %s\n", cudaGetErrorString(err));
 
 	/*
 	if (tmpsize[0] < THREADS_PER_BLOCK) {
@@ -695,40 +693,30 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	}
 	*/
 	//copy_cpu_to_device_tensor(temp, result);
+	short* data_short = randomize_short(tmpsize, lower_bound->nshort, upper_bound->nshort);
+	cudaError err = cudaMemcpy(result->data_short, data_short, sizeof(short) * tmpsize[0], cudaMemcpyHostToDevice);
 	cudaDeviceSynchronize();
 	free(data_short);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
-	Tensor* temp = create_tensor(tensor->dims, tensor->domains, tensor->type);
-	copy_device_to_cpu_tensor(tensor, temp);
-	for (int i = 0; i < (temp->size)[0]; i++) {
-	    temp->data_int[i] = randomize_int(lower_bound->nint, upper_bound->nint);
-	}
-	copy_cpu_to_device_tensor(temp, result);
+	int* data_int= randomize_int(tmpsize, lower_bound->nint, upper_bound->nint);
+	cudaError err = cudaMemcpy(result->data_int, data_int, sizeof(int) * tmpsize[0], cudaMemcpyHostToDevice);
 	cudaDeviceSynchronize();
+	free(data_int);
     } else if (tensor->type[0] == 3) {
-	Tensor* temp = create_tensor(tensor->dims, tensor->domains, tensor->type);
-	copy_device_to_cpu_tensor(tensor, temp);
-	for (int i = 0; i < (temp->size)[0]; i++) {
-	    temp->data_float[i] = randomize_float(lower_bound->nfloat, upper_bound->nfloat);
-	}
-	copy_cpu_to_device_tensor(temp, result);
+	float* data_float= randomize_float(tmpsize, lower_bound->nfloat, upper_bound->nfloat);
+	cudaError err = cudaMemcpy(result->data_float, data_float, sizeof(float) * tmpsize[0], cudaMemcpyHostToDevice);
 	cudaDeviceSynchronize();
+	free(data_float);
     } else if (tensor->type[0] == 4) {
-	Tensor* temp = create_tensor(tensor->dims, tensor->domains, tensor->type);
-	copy_device_to_cpu_tensor(tensor, temp);
-	for (int i = 0; i < (temp->size)[0]; i++) {
-	    temp->data_double[i] = randomize_double(lower_bound->ndouble, upper_bound->ndouble);
-	}
-	copy_cpu_to_device_tensor(temp, result);
+	double* data_double= randomize_double(tmpsize, lower_bound->ndouble, upper_bound->ndouble);
+	cudaError err = cudaMemcpy(result->data_double, data_double, sizeof(double) * tmpsize[0], cudaMemcpyHostToDevice);
 	cudaDeviceSynchronize();
+	free(data_double);
     } else if (tensor->type[0] == 5) {
-	Tensor* temp = create_tensor(tensor->dims, tensor->domains, tensor->type);
-	copy_device_to_cpu_tensor(tensor, temp);
-	for (int i = 0; i < (temp->size)[0]; i++) {
-	    temp->data_long[i] = randomize_long(lower_bound->nlong, upper_bound->nlong);
-	}
-	copy_cpu_to_device_tensor(temp, result);
+	long* data_long= randomize_long(tmpsize, lower_bound->nlong, upper_bound->nlong);
+	cudaError err = cudaMemcpy(result->data_long, data_long, sizeof(long) * tmpsize[0], cudaMemcpyHostToDevice);
 	cudaDeviceSynchronize();
+	free(data_long);
     }
     free(tmpsize);
 }
