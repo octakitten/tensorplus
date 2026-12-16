@@ -572,6 +572,7 @@ Tensor* load_image_tensor_wrapper(unsigned int len, unsigned int width, unsigned
     unsigned int* t_type = (unsigned int*) malloc(sizeof(unsigned int));
     t_type[0] = type;
     Tensor* tensor = create_tensor(dims, domains, t_type);
+
     if (type == 1) {
 	for (int i = 0; i < len; i++) {
 	    memcpy(&bytes[i], &tensor->data_short[i], sizeof(char));
