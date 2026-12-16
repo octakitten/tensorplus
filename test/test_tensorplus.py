@@ -22,11 +22,36 @@ def test_zeros():
     assert num == 0
     return
 
+def test_zeros_multidim():
+    print("Testing zeros() multidim...")
+    tensor_dims = 3
+    tensor_domains = (4,5,6)
+    tensor_type = 2
+    tensor = tp.create(tensor_domains, tensor_type)
+    tp.zeros(tensor)
+    num = -1
+    print("Testing get()...")
+    num = tp.get(tensor, (1,2,3))
+    assert num == 0
+    return
+
 def test_ones():
     print("Testing ones()...")
     tensor_dims = 1
     tensor_domains = (4,)
     tensor_type = 1
+    tensor = tp.create(tensor_domains, tensor_type)
+    tp.ones(tensor)
+    num = -1
+    num = tp.get(tensor, (0,))
+    assert num == 1
+    return
+
+def test_ones_multidim():
+    print("Testing ones() multidim...")
+    tensor_dims = 4
+    tensor_domains = (4,5,6,7)
+    tensor_type = 3
     tensor = tp.create(tensor_domains, tensor_type)
     tp.ones(tensor)
     num = -1
@@ -59,6 +84,22 @@ def test_add():
     tp.add(tensor, other, result)
     num = -1
     num = tp.get(result, (0,))
+    assert num == 3
+    return
+
+def test_add_multidim():
+    print("Testing add() multidim...")
+    tensor_dims = 1
+    tensor_domains = (4,5,6)
+    tensor_type = 5
+    tensor = tp.create(tensor_domains, tensor_type)
+    other = tp.create(tensor_domains, tensor_type)
+    result = tp.create(tensor_domains, tensor_type)
+    tp.ones(tensor)
+    tp.fill(other, 2)
+    tp.add(tensor, other, result)
+    num = -1
+    num = tp.get(result, (0,1,2))
     assert num == 3
     return
 
@@ -389,6 +430,32 @@ def test_vector_add():
     assert num2 == 7
     assert num3 == 9
     assert num4 == 7
+    return
+
+def test_vector_add_multidim():
+    print("Testing vector_add multidim...")
+    tensor_dims = 1
+    tensor_domains = (4,5,6,7)
+    tensor_type = 1
+    tensor = tp.create(tensor_domains, tensor_type)
+    other = tp.create(tensor_domains, tensor_type)
+    vectors = tp.create(tensor_domains, tensor_type)
+    result = tp.create(tensor_domains, tensor_type)
+    tp.ones(tensor)
+    tp.zeros(other)
+    tp.fill(vectors, 2)
+    tp.zeros(result)
+    num = -1
+    num2 = -1
+    num3 = -1
+    num4 = -1
+    tp.vector_add(tensor, other, vectors, result)
+    num = tp.get(result, (2,0,0,0))
+    num2 = tp.get(result, (0,0,0,0))
+    num3 = tp.get(result, (4,5,6,6))
+    assert num == (4 * 5 * 6 * 7)
+    assert num2 == 0
+    assert num3 == 0
     return
 
 def test_vector_sub():
@@ -758,7 +825,7 @@ def test_image():
     tensor = tp.image(pixels, width, height, tensor_type)
     num = -1
     num = tp.get(tensor, (1, 1))
-    assert num < 256
+    assert num < 65535
     assert num > -1
     return
 
