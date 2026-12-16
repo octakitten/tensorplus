@@ -55,7 +55,7 @@ def test_ones_multidim():
     tensor = tp.create(tensor_domains, tensor_type)
     tp.ones(tensor)
     num = -1
-    num = tp.get(tensor, (0,))
+    num = tp.get(tensor, (0,0,0,0))
     assert num == 1
     return
 
