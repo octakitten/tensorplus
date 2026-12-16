@@ -114,11 +114,6 @@ double* randomize_double(unsigned int* num, double* lower_bound, double* upper_b
         } else {
         }
     }
-    double ret_val;
-    if (read(fileopener, &ret_val, sizeof(ret_val)) != sizeof(ret_val)) {
-        printf("Failed to get random data properly\n");
-        close(fileopener);
-    }
     close(fileopener);
     //ret_val = ((ret_val % (upper_bound[0] - lower_bound[0])) + lower_bound[0]);
     return ret_val;
