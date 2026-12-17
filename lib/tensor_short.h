@@ -38,13 +38,11 @@ void vector_add_tensor_short(unsigned int* size, short* src, short* other, short
     extern __shared__ short tmp_result[];
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
-    tmp_result[block_index] = 0;
-    __syncthreads();
     if (index < size[0]) {
 	if (vectors[index] < size[0]) {
-            tmp_result[block_index] += src[index] + other[vectors[index]];
+            tmp_result[block_index] = src[index] + other[vectors[index]];
 	} else {
-            tmp_result[block_index] += src[index] + other[(vectors[index] % size[0])];
+            tmp_result[block_index] = src[index] + other[(vectors[index] % size[0])];
 	}
         __syncthreads();
         result[index] = tmp_result[block_index];
