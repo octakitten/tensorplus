@@ -739,7 +739,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	    elements[i] = i;
 	}
 	for (int i = 0; i < tmpsize[0]; i++) {
-	    data_short[i] = elements[randomize_short((unsigned int)1, 0, (unsigned int)(tmpsize[0] - 1 - i))];
+	    data_short[i] = elements[randomize_short((unsigned int)&1, &0, (unsigned int)&(tmpsize[0] - 1 - i))];
 	    elements[data_short[i]] = elements[tmpsize[0] - 1 - i];
 	}
 	cudaError err = cudaMemcpy(result->data_short, data_short, sizeof(short) * tmpsize[0], cudaMemcpyHostToDevice);
