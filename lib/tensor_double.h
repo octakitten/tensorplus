@@ -99,9 +99,9 @@ void vector_gate_tensor_double(unsigned int* size, double* src, double* booleans
 	    }
 	} else {
             if (booleans[block_index] >= 1) {
-                tmp40_result[(long)(vectors[block_index] % size[0])] = src[(int)((int)vectors[index] % size[0])];
+                tmp40_result[(long)vectors[block_index] % size[0]] = src[(int)((int)vectors[index] % size[0])];
             } else {
-		tmp40_result[(long)(vectors[block_index] % size[0])] = 0;
+		tmp40_result[(long)vectors[block_index] % size[0]] = 0;
 	    }
 	}
         __syncthreads();

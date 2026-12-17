@@ -99,9 +99,9 @@ void vector_gate_tensor_float(unsigned int* size, float* src, float* booleans, f
 	    }
 	} else {
             if (booleans[block_index] >= 1) {
-                tmp35_result[(int)(vectors[block_index] % size[0])] = src[(int)((int)vectors[index] % size[0])];
+                tmp35_result[(int)vectors[block_index] % size[0]] = src[(int)((int)vectors[index] % size[0])];
             } else {
-		tmp35_result[(int)(vectors[block_index] % size[0])] = 0;
+		tmp35_result[(int)vectors[block_index] % size[0]] = 0;
 	    }
 	}
         __syncthreads();
