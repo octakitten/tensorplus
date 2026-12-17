@@ -759,6 +759,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	for (int i = 0; i < tmpsize[0]; i++) {
 	    printf("part 4.1\n");
 	    upper_bound[0] = tmpsize[0] - 1 - i;
+	    printf("upper bound: %d\n", upper_bound[0]);
 	    printf("part 4.2\n");
 	    short* get = randomize_short(step, lower_bound, upper_bound);
 	    printf("part 4.3\n");
