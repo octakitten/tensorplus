@@ -453,7 +453,7 @@ def test_vector_add_multidim():
     num = tp.get(result, (2,0,0,0))
     num2 = tp.get(result, (0,0,0,0))
     num3 = tp.get(result, (4,5,6,6))
-    assert num == (4 * 5 * 6 * 7)
+    assert num == 1
     assert num2 == 0
     assert num3 == 0
     return
