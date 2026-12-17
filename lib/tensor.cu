@@ -732,14 +732,20 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
     }
     unsigned int* tmpsize = (unsigned int*) malloc(sizeof(unsigned int));
     cudaMemcpy(tmpsize, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    unsigned int* step = (unsigned int*) malloc(sizeof(unsigned int));
+    step[0] = 1;
     if (tensor->type[0] == 1) {
 	short* elements = (short*) malloc(sizeof(short) * tmpsize[0]);
 	short* data_short = (short*) malloc(sizeof(short) * tmpsize[0]);
+	short* lower_bound = (short*) malloc(sizeof(short));
+	short* upper_bound = (short*) malloc(sizeof(short));
+	lower_bound[0] = 0;
 	for (int i = 0; i < tmpsize[0]; i++) {
 	    elements[i] = i;
 	}
 	for (int i = 0; i < tmpsize[0]; i++) {
-	    data_short[i] = elements[randomize_short((unsigned int)&1, &0, (unsigned int)&(tmpsize[0] - 1 - i))];
+	    upper_bound[0] = tmpsize[0] - 1 - i;
+	    data_short[i] = elements[randomize_short(step, lower_bound, upper_bound)];
 	    elements[data_short[i]] = elements[tmpsize[0] - 1 - i];
 	}
 	cudaError err = cudaMemcpy(result->data_short, data_short, sizeof(short) * tmpsize[0], cudaMemcpyHostToDevice);
@@ -748,12 +754,15 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	free(elements);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
 	int* elements = (int*) malloc(sizeof(int) * tmpsize[0]);
-	short* data_int= (int*) malloc(sizeof(int) * tmpsize[0]);
+	int* data_int= (int*) malloc(sizeof(int) * tmpsize[0]);
+	int* lower_bound = (int*) malloc(sizeof(int));
+	int* upper_bound = (int*) malloc(sizeof(int));
 	for (int i = 0; i < tmpsize[0]; i++) {
 	    elements[i] = i;
 	}
 	for (int i = 0; i < tmpsize[0]; i++) {
-	    data_int[i] = elements[randomize_int((unsigned int)1, 0, (unsigned int)(tmpsize[0] - 1 - i))];
+	    upper_bound[0] = tmpsize[0] - 1 - i;
+	    data_int[i] = elements[randomize_int(step, lower_bound, upper_bound)];
 	    elements[data_int[i]] = elements[tmpsize[0] - 1 - i];
 	}
 	cudaError err = cudaMemcpy(result->data_int, data_int, sizeof(int) * tmpsize[0], cudaMemcpyHostToDevice);
@@ -763,11 +772,14 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
     } else if (tensor->type[0] == 3) {
 	float* elements = (float*) malloc(sizeof(float) * tmpsize[0]);
 	float* data_float= (float*) malloc(sizeof(float) * tmpsize[0]);
+	float* lower_bound = (float*) malloc(sizeof(float));
+	float* upper_bound = (float*) malloc(sizeof(float));
 	for (int i = 0; i < tmpsize[0]; i++) {
 	    elements[i] = i;
 	}
 	for (int i = 0; i < tmpsize[0]; i++) {
-	    data_float[i] = elements[((int)randomize_float((unsigned int)1, 0, (unsigned int)(tmpsize[0] - 1 - i)))];
+	    upper_bound[0] = tmpsize[0] - 1 - i;
+	    data_float[i] = elements[((int)randomize_float(step, lower_bound, upper_bound))];
 	    elements[data_float[i]] = elements[tmpsize[0] - 1 - i];
 	}
 	cudaError err = cudaMemcpy(result->data_float, data_float, sizeof(float) * tmpsize[0], cudaMemcpyHostToDevice);
@@ -777,11 +789,14 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
     } else if (tensor->type[0] == 4) {
 	double* elements = (double*) malloc(sizeof(double) * tmpsize[0]);
 	double* data_short = (double*) malloc(sizeof(double) * tmpsize[0]);
+	double* lower_bound = (double*) malloc(sizeof(double));
+	double* upper_bound = (double*) malloc(sizeof(double));
 	for (int i = 0; i < tmpsize[0]; i++) {
 	    elements[i] = i;
 	}
 	for (int i = 0; i < tmpsize[0]; i++) {
-	    data_double[i] = elements[((long)randomize_double((unsigned int)1, 0, (unsigned int)(tmpsize[0] - 1 - i)))];
+	    upper_bound[0] = tmpsize[0] - 1 - i;
+	    data_double[i] = elements[((long)randomize_double(step, lower_bound, upper_bound))];
 	    elements[data_double[i]] = elements[tmpsize[0] - 1 - i];
 	}
 	cudaError err = cudaMemcpy(result->data_double, data_double, sizeof(double) * tmpsize[0], cudaMemcpyHostToDevice);
@@ -791,11 +806,14 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
     } else if (tensor->type[0] == 5) {
 	long* elements = (long*) malloc(sizeof(long) * tmpsize[0]);
 	long* data_short = (long*) malloc(sizeof(long) * tmpsize[0]);
+	long* lower_bound = (long*) malloc(sizeof(long));
+	long* upper_bound = (long*) malloc(sizeof(long));
 	for (int i = 0; i < tmpsize[0]; i++) {
 	    elements[i] = i;
 	}
 	for (int i = 0; i < tmpsize[0]; i++) {
-	    data_long[i] = elements[randomize_long((unsigned int)1, 0, (unsigned int)(tmpsize[0] - 1 - i))];
+	    upper_bound[0] = tmpsize[0] - 1 - i;
+	    data_long[i] = elements[randomize_long(step, lower_bound, upper_bound)];
 	    elements[data_long[i]] = elements[tmpsize[0] - 1 - i];
 	}
 	cudaError err = cudaMemcpy(result->data_long, data_long, sizeof(long) * tmpsize[0], cudaMemcpyHostToDevice);
