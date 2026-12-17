@@ -809,6 +809,7 @@ def test_rand_range():
     tp.rand_range(result, result)
     for i in range (0, 3):
         for j in range (0 , 4):
+            print(f"test rand_range get {i}, {j}")
             assert tp.get(result, (i, j)) < 21
             assert tp.get(result, (i, j)) >= 0
 
