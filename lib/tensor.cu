@@ -721,6 +721,91 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
     free(tmpsize);
 }
 
+void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
+    if (!check_tensor_type(tensor, result)) {
+	printf("Tensor type mismatch error.\n");
+	return;
+    }
+    if (!check_tensor_size(tensor, result)) {
+	printf("Tensor size mismatch error.\n");
+	return;
+    }
+    unsigned int* tmpsize = (unsigned int*) malloc(sizeof(unsigned int));
+    cudaMemcpy(tmpsize, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
+    if (tensor->type[0] == 1) {
+	short* elements = (short*) malloc(sizeof(short) * tmpsize);
+	short* data_short = (short*) malloc(sizeof(short) * tmpsize);
+	for (int i = 0; i < tmpsize; i++) {
+	    elements[i] = i;
+	}
+	for (int i = 0; i < tmpsize; i++) {
+	    data_short[i] = elements[randomize_short(1, 0, (tmpsize - 1 - i))];
+	    elements[data_short[i]] = elements[tmpsize - 1 - i];
+	}
+	cudaError err = cudaMemcpy(result->data_short, data_short, sizeof(short) * tmpsize[0], cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(data_short);
+	free(elements);
+    } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
+	int* elements = (int*) malloc(sizeof(int) * tmpsize);
+	short* data_int= (int*) malloc(sizeof(int) * tmpsize);
+	for (int i = 0; i < tmpsize; i++) {
+	    elements[i] = i;
+	}
+	for (int i = 0; i < tmpsize; i++) {
+	    data_int[i] = elements[randomize_int(1, 0, (tmpsize - 1 - i))];
+	    elements[data_int[i]] = elements[tmpsize - 1 - i];
+	}
+	cudaError err = cudaMemcpy(result->data_int, data_int, sizeof(int) * tmpsize[0], cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(data_int);
+	free(elements);
+    } else if (tensor->type[0] == 3) {
+	float* elements = (float*) malloc(sizeof(float) * tmpsize);
+	float* data_float= (float*) malloc(sizeof(float) * tmpsize);
+	for (int i = 0; i < tmpsize; i++) {
+	    elements[i] = i;
+	}
+	for (int i = 0; i < tmpsize; i++) {
+	    data_float[i] = elements[((int)randomize_float(1, 0, (tmpsize - 1 - i))];
+	    elements[data_float[i]] = elements[tmpsize - 1 - i];
+	}
+	cudaError err = cudaMemcpy(result->data_float, data_float, sizeof(float) * tmpsize[0], cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(data_float);
+	free(elements);
+    } else if (tensor->type[0] == 4) {
+	double* elements = (double*) malloc(sizeof(double) * tmpsize);
+	double* data_short = (double*) malloc(sizeof(double) * tmpsize);
+	for (int i = 0; i < tmpsize; i++) {
+	    elements[i] = i;
+	}
+	for (int i = 0; i < tmpsize; i++) {
+	    data_double[i] = elements[(long)randomize_double(1, 0, (tmpsize - 1 - i))];
+	    elements[data_double[i]] = elements[tmpsize - 1 - i];
+	}
+	cudaError err = cudaMemcpy(result->data_double, data_double, sizeof(double) * tmpsize[0], cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(data_double);
+	free(elements);
+    } else if (tensor->type[0] == 5) {
+	long* elements = (long*) malloc(sizeof(long) * tmpsize);
+	long* data_short = (long*) malloc(sizeof(long) * tmpsize);
+	for (int i = 0; i < tmpsize; i++) {
+	    elements[i] = i;
+	}
+	for (int i = 0; i < tmpsize; i++) {
+	    data_long[i] = elements[randomize_long(1, 0, (tmpsize - 1 - i))];
+	    elements[data_long[i]] = elements[tmpsize - 1 - i];
+	}
+	cudaError err = cudaMemcpy(result->data_long, data_long, sizeof(long) * tmpsize[0], cudaMemcpyHostToDevice);
+	cudaDeviceSynchronize();
+	free(data_long);
+	free(elements);
+    }
+    free(tmpsize);
+}
+
 /** extern "C" **/ void negate_tensor_wrapper(Tensor* tensor, Tensor* result) {
     if (!check_tensor_type(tensor, result)) {
 	printf("Tensor type mismatch error.\n");
