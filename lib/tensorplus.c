@@ -1210,7 +1210,7 @@ static PyMethodDef tps_methods[] = {
     {"lesser_equals", lesser_equals, METH_VARARGS, "Returns true if source is less than or equal to other"},
     {"greater_equals", greater_equals, METH_VARARGS, "Returns true if source is greater than or equal to other"},
     {"equals", equals, METH_VARARGS, "Returns true if source is equal to other"},
-    {"randomize", randomize, METH_VARARGS, "Randomizes the tensor's values between two bounds"},
+    {"rand", randomize, METH_VARARGS, "Randomizes the tensor's values between two bounds"},
     {"rand_range", rand_range, METH_VARARGS, "Randomizes a tensor's values from 0 to it's size - 1, uniquely"},
     {"save", save, METH_VARARGS, "Saves a tensor to a .tpss file at a given location"},
     {"load", load, METH_VARARGS, "Loads a tensor from a .tpss file at a given location"},

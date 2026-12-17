@@ -834,7 +834,7 @@ def test_image():
     print("Testing image loading...")
     img = Image.open("testimg.png")
     width, height = img.size
-    img = img.convert("RGB")
+    img = img.convert("RGB", colors=256)
     pixels = img.tobytes()
     tensor_type = 1
     tensor = tp.image(pixels, width, height, tensor_type)
