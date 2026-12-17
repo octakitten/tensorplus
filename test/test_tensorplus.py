@@ -807,8 +807,8 @@ def test_rand_range():
     result = tp.create(tensor_domains, tensor_type)
     tp.rand_range(tensor)
     tp.fill(-1, result)
-    for i in range 0, 4:
-        for j in range 0 , 5:
+    for i in range (0, 4):
+        for j in range (0 , 5):
             assert tp.get(result, (i, j)) < 21
             assert tp.get(result, (i, j)) >= 0
 
