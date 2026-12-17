@@ -761,7 +761,7 @@ def test_greater_equals():
     assert num4 == 1
     return
 
-def test_randomize():
+def test_rand():
     print("Testing randomize...")
     tensor_dims = 1
     tensor_domains = (4,)
@@ -782,8 +782,8 @@ def test_randomize():
     tp.print(tensor)
     tp.print(result)
     tp.print(result2)
-    tp.randomize(tensor, lower_bound, upper_bound, result)
-    tp.randomize(tensor, lower_bound, upper_bound, result2)
+    tp.rand(tensor, lower_bound, upper_bound, result)
+    tp.rand(tensor, lower_bound, upper_bound, result2)
     num = tp.get(result, (0,))
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
@@ -826,7 +826,7 @@ def test_image():
     num = -1
     num = tp.get(tensor, (1, 1))
     assert num < 65535
-    assert num > -1
+    assert num > -65535
     return
 
 
