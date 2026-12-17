@@ -783,7 +783,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	    upper_bound[0] = tmpsize[0] - 1 - i;
 	    float* get = randomize_float(step, lower_bound, upper_bound);
 	    data_float[i] = elements[(int)get[0]];
-	    elements[data_float[i]] = elements[tmpsize[0] - 1 - i];
+	    elements[(int)data_float[i]] = elements[tmpsize[0] - 1 - i];
 	}
 	cudaError err = cudaMemcpy(result->data_float, data_float, sizeof(float) * tmpsize[0], cudaMemcpyHostToDevice);
 	cudaDeviceSynchronize();
@@ -791,7 +791,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	free(elements);
     } else if (tensor->type[0] == 4) {
 	double* elements = (double*) malloc(sizeof(double) * tmpsize[0]);
-	double* data_short = (double*) malloc(sizeof(double) * tmpsize[0]);
+	double* data_double = (double*) malloc(sizeof(double) * tmpsize[0]);
 	double* lower_bound = (double*) malloc(sizeof(double));
 	double* upper_bound = (double*) malloc(sizeof(double));
 	for (int i = 0; i < tmpsize[0]; i++) {
@@ -801,7 +801,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	    upper_bound[0] = tmpsize[0] - 1 - i;
 	    double* get = randomize_double(step, lower_bound, upper_bound);
 	    data_double[i] = elements[(long)get[0]];
-	    elements[data_double[i]] = elements[tmpsize[0] - 1 - i];
+	    elements[(long)data_double[i]] = elements[tmpsize[0] - 1 - i];
 	}
 	cudaError err = cudaMemcpy(result->data_double, data_double, sizeof(double) * tmpsize[0], cudaMemcpyHostToDevice);
 	cudaDeviceSynchronize();
@@ -809,7 +809,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	free(elements);
     } else if (tensor->type[0] == 5) {
 	long* elements = (long*) malloc(sizeof(long) * tmpsize[0]);
-	long* data_short = (long*) malloc(sizeof(long) * tmpsize[0]);
+	long* data_long= (long*) malloc(sizeof(long) * tmpsize[0]);
 	long* lower_bound = (long*) malloc(sizeof(long));
 	long* upper_bound = (long*) malloc(sizeof(long));
 	for (int i = 0; i < tmpsize[0]; i++) {
