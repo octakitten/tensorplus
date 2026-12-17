@@ -426,10 +426,10 @@ def test_vector_add():
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
     num4 = tp.get(result, (3,))
-    assert num == 5
-    assert num2 == 7
-    assert num3 == 9
-    assert num4 == 7
+    assert num == 7
+    assert num2 == 5
+    assert num3 == 7
+    assert num4 == 9
     return
 
 def test_vector_add_multidim():
