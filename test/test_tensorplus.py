@@ -798,6 +798,20 @@ def test_rand():
     assert num4 != num8
     return
 
+def test_rand_range():
+    print("testing rand_range...")
+    tensor_dims = 2
+    tensor_domains = (4, 5)
+    tensor_type = 1
+    tensor = tp.create(tensor_domains, tensor_type)
+    result = tp.create(tensor_domains, tensor_type)
+    tp.rand_range(tensor)
+    tp.fill(-1, result)
+    for i in range 0, 4:
+        for j in range 0 , 5:
+            assert tp.get(result, (i, j)) < 21
+            assert tp.get(result, (i, j)) >= 0
+
 def test_save_and_load():
     print("Testing save and load...")
     tensor_dims = 1
