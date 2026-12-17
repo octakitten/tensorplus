@@ -107,13 +107,13 @@ void vector_gate_tensor_short(unsigned int* size, short* src, short* booleans, s
             if (booleans[index] >= 1) {
                 tmp_result[vectors[block_index]] = src[vectors[index]];
             } else {
-		tmp_result[block_index] = 0;
+		tmp_result[vectors[block_index]] = 0;
 	    }
 	} else {
             if (booleans[block_index] >= 1) {
-                tmp_result[vectors[block_index]] = src[(vectors[index] % size[0])];
+                tmp_result[vectors[block_index] % size[0]] = src[(vectors[index] % size[0])];
             } else {
-		tmp_result[vectors[block_index]] = 0;
+		tmp_result[vectors[block_index] % size[0]] = 0;
 	    }
 	}
         __syncthreads();
