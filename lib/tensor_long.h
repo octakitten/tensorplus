@@ -100,9 +100,9 @@ void vector_gate_tensor_long(unsigned int* size, long* src, long* booleans, long
 	    }
 	} else {
             if (booleans[block_index] >= 1) {
-                tmp50_result[vectors[block_index]] = src[(vectors[index] % size[0])];
+                tmp50_result[vectors[block_index] % size[0]] = src[(vectors[index] % size[0])];
             } else {
-		tmp50_result[vectors[block_index]] = 0;
+		tmp50_result[vectors[block_index] % size[0]] = 0;
 	    }
 	}
         __syncthreads();
