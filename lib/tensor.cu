@@ -730,56 +730,35 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
-    printf("wrapper function, part 1\n");
     unsigned int* tmpsize = (unsigned int*) malloc(sizeof(unsigned int));
-    printf("part 1.1\n");
     cudaMemcpy(tmpsize, tensor->size, sizeof(unsigned int), cudaMemcpyDeviceToHost);
-    printf("part 1.2\n");
     unsigned int* step = (unsigned int*) malloc(sizeof(unsigned int));
-    printf("part 1.3\n");
     step[0] = 1;
-    printf("wrapper function, part 2\n");
     if (tensor->type[0] == 1) {
-	printf("part 2.2\n");
 	short* elements = (short*) malloc(sizeof(short) * tmpsize[0]);
-	printf("part 2.3\n");
 	short* data_short = (short*) malloc(sizeof(short) * tmpsize[0]);
-	printf("part 2.4\n");
 	short* lower_bound = (short*) malloc(sizeof(short));
-	printf("part 2.5\n");
 	short* upper_bound = (short*) malloc(sizeof(short));
-	printf("part 2.6\n");
 	lower_bound[0] = 0;
-	printf("wrapper function, part 3\n");
 	for (int i = 0; i < tmpsize[0]; i++) {
-	    printf("part 3.x\n");
 	    elements[i] = i;
 	}
-	printf("wrapper function, part 4\n");
 	for (int i = 0; i < tmpsize[0]; i++) {
-	    printf("part 4.1\n");
 	    upper_bound[0] = tmpsize[0] - 1 - i;
-	    printf("upper bound: %d\n", upper_bound[0]);
-	    printf("part 4.2\n");
 	    short* get = randomize_short(step, lower_bound, upper_bound);
-	    printf("part 4.3\n");
 	    data_short[i] = elements[(int)get[0]];
-	    printf("part 4.4\n");
 	    elements[data_short[i]] = elements[tmpsize[0] - 1 - i];
-	    printf("part 4.5\n");
 	}
-	printf("wrapper function, part 5\n");
 	cudaError err = cudaMemcpy(result->data_short, data_short, sizeof(short) * tmpsize[0], cudaMemcpyHostToDevice);
 	cudaDeviceSynchronize();
-	printf("wrapper function, part 6\n");
 	free(data_short);
 	free(elements);
-	printf("wrapper function, part 7\n");
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {
 	int* elements = (int*) malloc(sizeof(int) * tmpsize[0]);
 	int* data_int= (int*) malloc(sizeof(int) * tmpsize[0]);
 	int* lower_bound = (int*) malloc(sizeof(int));
 	int* upper_bound = (int*) malloc(sizeof(int));
+	lower_bound[0] = 0;
 	for (int i = 0; i < tmpsize[0]; i++) {
 	    elements[i] = i;
 	}
@@ -798,6 +777,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	float* data_float= (float*) malloc(sizeof(float) * tmpsize[0]);
 	float* lower_bound = (float*) malloc(sizeof(float));
 	float* upper_bound = (float*) malloc(sizeof(float));
+	lower_bound[0] = 0;
 	for (int i = 0; i < tmpsize[0]; i++) {
 	    elements[i] = i;
 	}
@@ -816,6 +796,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	double* data_double = (double*) malloc(sizeof(double) * tmpsize[0]);
 	double* lower_bound = (double*) malloc(sizeof(double));
 	double* upper_bound = (double*) malloc(sizeof(double));
+	lower_bound[0] = 0;
 	for (int i = 0; i < tmpsize[0]; i++) {
 	    elements[i] = i;
 	}
@@ -834,6 +815,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	long* data_long= (long*) malloc(sizeof(long) * tmpsize[0]);
 	long* lower_bound = (long*) malloc(sizeof(long));
 	long* upper_bound = (long*) malloc(sizeof(long));
+	lower_bound[0] = 0;
 	for (int i = 0; i < tmpsize[0]; i++) {
 	    elements[i] = i;
 	}
