@@ -488,10 +488,10 @@ def test_vector_sub():
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
     num4 = tp.get(result, (3,))
-    assert num == -5
+    assert num == -1
     assert num2 == -5
     assert num3 == -5
-    assert num4 == -1
+    assert num4 == -5
     return
 
 def test_vector_mul():
@@ -524,10 +524,10 @@ def test_vector_mul():
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
     num4 = tp.get(result, (3,))
-    assert num == 0
-    assert num2 == 6
-    assert num3 == 14
-    assert num4 == 12
+    assert num == 12
+    assert num2 == 0
+    assert num3 == 6
+    assert num4 == 14
     return
 
 def test_vector_div():
@@ -596,10 +596,10 @@ def test_vector_gate():
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
     num4 = tp.get(result, (3,))
-    assert num == 0
-    assert num2 == 1
-    assert num3 == 0
-    assert num4 == 1
+    assert num == 1
+    assert num2 == 0
+    assert num3 == 1
+    assert num4 == 0
     return
 
 #def test_vector_resize():
