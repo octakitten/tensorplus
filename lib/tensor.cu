@@ -830,7 +830,6 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	free(data_long);
 	free(elements);
     }
-    printf("wrapper function, part 8\n");
     free(tmpsize);
 }
 

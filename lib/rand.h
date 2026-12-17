@@ -33,7 +33,7 @@ short* randomize_short(unsigned int* num, short* lower_bound, short* upper_bound
     }
     //printf("line 2\n");
     short* ret_val = (short*) malloc(sizeof(short) * num[0]);
-    printf("entering rejection sampling loop...\n");
+    //printf("entering rejection sampling loop...\n");
     for (int i = 0; i < num[0]; i++) {
         if (read(fileopener, &ret_val[i], sizeof(short)) != sizeof(short)) {
             printf("Failed to get random data properly\n");
