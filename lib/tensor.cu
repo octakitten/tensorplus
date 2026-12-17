@@ -739,7 +739,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	    elements[i] = i;
 	}
 	for (int i = 0; i < tmpsize[0]; i++) {
-	    data_short[i] = elements[randomize_short(1, 0, (tmpsize[0] - 1 - i))];
+	    data_short[i] = elements[randomize_short((unsigned int)1, 0, (unsigned int)(tmpsize[0] - 1 - i))];
 	    elements[data_short[i]] = elements[tmpsize[0] - 1 - i];
 	}
 	cudaError err = cudaMemcpy(result->data_short, data_short, sizeof(short) * tmpsize[0], cudaMemcpyHostToDevice);
@@ -753,7 +753,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	    elements[i] = i;
 	}
 	for (int i = 0; i < tmpsize[0]; i++) {
-	    data_int[i] = elements[randomize_int(1, 0, (tmpsize[0] - 1 - i))];
+	    data_int[i] = elements[randomize_int((unsigned int)1, 0, (unsigned int)(tmpsize[0] - 1 - i))];
 	    elements[data_int[i]] = elements[tmpsize[0] - 1 - i];
 	}
 	cudaError err = cudaMemcpy(result->data_int, data_int, sizeof(int) * tmpsize[0], cudaMemcpyHostToDevice);
@@ -767,7 +767,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	    elements[i] = i;
 	}
 	for (int i = 0; i < tmpsize[0]; i++) {
-	    data_float[i] = elements[((int)randomize_float(1, 0, (tmpsize[0] - 1 - i))];
+	    data_float[i] = elements[((int)randomize_float((unsigned int)1, 0, (unsigned int)(tmpsize[0] - 1 - i)))];
 	    elements[data_float[i]] = elements[tmpsize[0] - 1 - i];
 	}
 	cudaError err = cudaMemcpy(result->data_float, data_float, sizeof(float) * tmpsize[0], cudaMemcpyHostToDevice);
@@ -781,7 +781,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	    elements[i] = i;
 	}
 	for (int i = 0; i < tmpsize[0]; i++) {
-	    data_double[i] = elements[(long)randomize_double(1, 0, (tmpsize[0] - 1 - i))];
+	    data_double[i] = elements[((long)randomize_double((unsigned int)1, 0, (unsigned int)(tmpsize[0] - 1 - i)))];
 	    elements[data_double[i]] = elements[tmpsize[0] - 1 - i];
 	}
 	cudaError err = cudaMemcpy(result->data_double, data_double, sizeof(double) * tmpsize[0], cudaMemcpyHostToDevice);
@@ -795,7 +795,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	    elements[i] = i;
 	}
 	for (int i = 0; i < tmpsize[0]; i++) {
-	    data_long[i] = elements[randomize_long(1, 0, (tmpsize[0] - 1 - i))];
+	    data_long[i] = elements[randomize_long((unsigned int)1, 0, (unsigned int)(tmpsize[0] - 1 - i))];
 	    elements[data_long[i]] = elements[tmpsize[0] - 1 - i];
 	}
 	cudaError err = cudaMemcpy(result->data_long, data_long, sizeof(long) * tmpsize[0], cudaMemcpyHostToDevice);
