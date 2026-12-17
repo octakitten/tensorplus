@@ -3,17 +3,6 @@
 #define THREADS_PER_BLOCK 256
 #define BLOCKS_MAXIMUM 65535
 
-__global__
-void limit_tensor_long(unsigned int* size, long* src, long* lower_bound, long* upper_bound, long* result) {
-    extern __shared__ long tmp[];
-    unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
-    unsigned int block_index = threadIdx.x;
-    if (index < size[0]) {
-        tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) + lower_bound[0];
-    }
-    __syncthreads();
-    result[index] = tmp[block_index];
-}
 
 __global__
 void vector_sort_tensor_long(unsigned int* size, long* src, long* vectors, long* result) {
