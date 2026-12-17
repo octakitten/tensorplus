@@ -416,7 +416,7 @@ def test_vector_add():
     tp.set(vectors, (0,), 1)
     tp.set(vectors, (1,), 2)
     tp.set(vectors, (2,), 3)
-    tp.set(vectors, (3,), 4)
+    tp.set(vectors, (3,), 0)
     num = -1
     num2 = -1
     num3 = -1
@@ -478,7 +478,7 @@ def test_vector_sub():
     tp.set(vectors, (0,), 1)
     tp.set(vectors, (1,), 2)
     tp.set(vectors, (2,), 3)
-    tp.set(vectors, (3,), 4)
+    tp.set(vectors, (3,), 0)
     num = -2
     num2 = -2
     num3 = -2
@@ -514,7 +514,7 @@ def test_vector_mul():
     tp.set(vectors, (0,), 1)
     tp.set(vectors, (1,), 2)
     tp.set(vectors, (2,), 3)
-    tp.set(vectors, (3,), 4)
+    tp.set(vectors, (3,), 0)
     num = -1
     num2 = -1
     num3 = -1
@@ -550,7 +550,7 @@ def test_vector_div():
     tp.set(vectors, (0,), 1)
     tp.set(vectors, (1,), 2)
     tp.set(vectors, (2,), 3)
-    tp.set(vectors, (3,), 4)
+    tp.set(vectors, (3,), 0)
     num = -1
     num2 = -1
     num3 = -1
@@ -586,7 +586,7 @@ def test_vector_gate():
     tp.set(vectors, (0,), 1)
     tp.set(vectors, (1,), 2)
     tp.set(vectors, (2,), 3)
-    tp.set(vectors, (3,), 4)
+    tp.set(vectors, (3,), 0)
     num = -1
     num2 = -1
     num3 = -1
@@ -840,7 +840,7 @@ def test_image():
     num = -1
     num = tp.get(tensor, (1, 1))
     assert num < 65535
-    assert num > -65535
+    assert num > -1
     return
 
 
