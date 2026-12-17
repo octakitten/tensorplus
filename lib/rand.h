@@ -19,6 +19,14 @@ void randomize_long(long* value);
 short* randomize_short(unsigned int* num, short* lower_bound, short* upper_bound) {
     //printf("printing from within randomize_short\n");
     //char* seeds = (char*) malloc(sizeof(short));
+    if (lower_bound[0] == upper_bound[0]) {
+        printf("error in randomization: lower bound equals upper bound. returning upper bound.\n");
+        return upper_bound[0];
+    }
+    if (lower_bound[0] > upper_bound[0]) {
+        printf("error in randomization: lower bound is higher than upper bound\n");
+        return 0;
+    }
     int fileopener = open("/dev/urandom", O_RDONLY);
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
@@ -58,6 +66,13 @@ short* randomize_short(unsigned int* num, short* lower_bound, short* upper_bound
 }
 
 int* randomize_int(unsigned int* num, int* lower_bound, int* upper_bound) {
+    if (lower_bound[0] == upper_bound[0]) {
+        return upper_bound[0];
+    }
+    if (lower_bound[0] > upper_bound[0]) {
+        printf("error in randomization: lower bound is higher than upper bound\n");
+        return 0;
+    }
     int fileopener = open("/dev/urandom", O_RDONLY);
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
@@ -78,6 +93,13 @@ int* randomize_int(unsigned int* num, int* lower_bound, int* upper_bound) {
 }
 
 float* randomize_float(unsigned int* num, float* lower_bound, float* upper_bound) {
+    if (lower_bound[0] == upper_bound[0]) {
+        return upper_bound[0];
+    }
+    if (lower_bound[0] > upper_bound[0]) {
+        printf("error in randomization: lower bound is higher than upper bound\n");
+        return 0;
+    }
     int fileopener = open("/dev/urandom", O_RDONLY);
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
@@ -99,6 +121,13 @@ float* randomize_float(unsigned int* num, float* lower_bound, float* upper_bound
 }
 
 double* randomize_double(unsigned int* num, double* lower_bound, double* upper_bound) {
+    if (lower_bound[0] == upper_bound[0]) {
+        return upper_bound[0];
+    }
+    if (lower_bound[0] > upper_bound[0]) {
+        printf("error in randomization: lower bound is higher than upper bound\n");
+        return 0;
+    }
     int fileopener = open("/dev/urandom", O_RDONLY);
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
@@ -120,6 +149,13 @@ double* randomize_double(unsigned int* num, double* lower_bound, double* upper_b
 }
 
 long* randomize_long(unsigned int* num, long* lower_bound, long* upper_bound) {
+    if (lower_bound[0] == upper_bound[0]) {
+        return upper_bound[0];
+    }
+    if (lower_bound[0] > upper_bound[0]) {
+        printf("error in randomization: lower bound is higher than upper bound\n");
+        return 0;
+    }
     int fileopener = open("/dev/urandom", O_RDONLY);
     if (fileopener < 0) {
         printf("Failed to open /dev/urandom\n");
