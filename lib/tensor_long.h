@@ -3,6 +3,7 @@
 #define THREADS_PER_BLOCK 256
 #define BLOCKS_MAXIMUM 65535
 
+
 __global__
 void vector_sort_tensor_long(unsigned int* size, long* src, long* vectors, long* result) {
     extern __shared__ long tmp50[];
@@ -28,9 +29,9 @@ void vector_add_tensor_long(unsigned int* size, long* src, long* other, long* ve
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
 	if (vectors[index] < size[0]) {
-            tmp50_result[block_index] = src[index] + other[vectors[index]];
+            tmp50_result[vectors[block_index]] = src[index] + other[vectors[index]];
 	} else {
-            tmp50_result[block_index] = src[index] + other[(vectors[index] % size[0])];
+            tmp50_result[vectors[block_index]] = src[index] + other[(vectors[index] % size[0])];
 	}
         __syncthreads();
         result[index] = tmp50_result[block_index];
@@ -44,9 +45,9 @@ void vector_sub_tensor_long(unsigned int* size, long* src, long* other, long* ve
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
 	if (vectors[index] < size[0]) {
-            tmp50_result[block_index] = src[index] - other[vectors[index]];
+            tmp50_result[vectors[block_index]] = src[index] - other[vectors[index]];
 	} else {
-            tmp50_result[block_index] = src[index] - other[(vectors[index] % size[0])];
+            tmp50_result[vectors[block_index]] = src[index] - other[(vectors[index] % size[0])];
 	}
         __syncthreads();
         result[index] = tmp50_result[block_index];
@@ -60,9 +61,9 @@ void vector_mul_tensor_long(unsigned int* size, long* src, long* other, long* ve
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
 	if (vectors[index] < size[0]) {
-            tmp50_result[block_index] = src[index] * other[vectors[index]];
+            tmp50_result[vectors[block_index]] = src[index] * other[vectors[index]];
 	} else {
-            tmp50_result[block_index] = src[index] * other[(vectors[index] % size[0])];
+            tmp50_result[vectors[block_index]] = src[index] * other[(vectors[index] % size[0])];
 	}
         __syncthreads();
         result[index] = tmp50_result[block_index];
@@ -76,9 +77,9 @@ void vector_div_tensor_long(unsigned int* size, long* src, long* other, long* ve
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
 	if (vectors[index] < size[0]) {
-            tmp50_result[block_index] = src[index] / other[vectors[index]];
+            tmp50_result[vectors[block_index]] = src[index] / other[vectors[index]];
 	} else {
-            tmp50_result[block_index] = src[index] / other[(vectors[index] % size[0])];
+            tmp50_result[vectors[block_index]] = src[index] / other[(vectors[index] % size[0])];
 	}
         __syncthreads();
         result[index] = tmp50_result[block_index];
@@ -93,15 +94,15 @@ void vector_gate_tensor_long(unsigned int* size, long* src, long* booleans, long
     if (index < size[0]) {
 	if (vectors[index] < size[0]) {
             if (booleans[index] >= 1) {
-                tmp50_result[block_index] = src[vectors[index]];
+                tmp50_result[vectors[block_index]] = src[vectors[index]];
             } else {
-		tmp50_result[block_index] = 0;
+		tmp50_result[vectors[block_index]] = 0;
 	    }
 	} else {
             if (booleans[block_index] >= 1) {
-                tmp50_result[block_index] = src[(vectors[index] % size[0])];
+                tmp50_result[vectors[block_index] % size[0]] = src[(vectors[index] % size[0])];
             } else {
-		tmp50_result[block_index] = 0;
+		tmp50_result[vectors[block_index] % size[0]] = 0;
 	    }
 	}
         __syncthreads();

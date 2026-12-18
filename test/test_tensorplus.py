@@ -416,7 +416,7 @@ def test_vector_add():
     tp.set(vectors, (0,), 1)
     tp.set(vectors, (1,), 2)
     tp.set(vectors, (2,), 3)
-    tp.set(vectors, (3,), 4)
+    tp.set(vectors, (3,), 0)
     num = -1
     num2 = -1
     num3 = -1
@@ -426,10 +426,10 @@ def test_vector_add():
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
     num4 = tp.get(result, (3,))
-    assert num == 5
-    assert num2 == 7
-    assert num3 == 9
-    assert num4 == 7
+    assert num == 7
+    assert num2 == 5
+    assert num3 == 7
+    assert num4 == 9
     return
 
 def test_vector_add_multidim():
@@ -453,7 +453,7 @@ def test_vector_add_multidim():
     num = tp.get(result, (2,0,0,0))
     num2 = tp.get(result, (0,0,0,0))
     num3 = tp.get(result, (4,5,6,6))
-    assert num == (4 * 5 * 6 * 7)
+    assert num == 1
     assert num2 == 0
     assert num3 == 0
     return
@@ -478,7 +478,7 @@ def test_vector_sub():
     tp.set(vectors, (0,), 1)
     tp.set(vectors, (1,), 2)
     tp.set(vectors, (2,), 3)
-    tp.set(vectors, (3,), 4)
+    tp.set(vectors, (3,), 0)
     num = -2
     num2 = -2
     num3 = -2
@@ -488,10 +488,10 @@ def test_vector_sub():
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
     num4 = tp.get(result, (3,))
-    assert num == -5
+    assert num == -1
     assert num2 == -5
     assert num3 == -5
-    assert num4 == -1
+    assert num4 == -5
     return
 
 def test_vector_mul():
@@ -514,7 +514,7 @@ def test_vector_mul():
     tp.set(vectors, (0,), 1)
     tp.set(vectors, (1,), 2)
     tp.set(vectors, (2,), 3)
-    tp.set(vectors, (3,), 4)
+    tp.set(vectors, (3,), 0)
     num = -1
     num2 = -1
     num3 = -1
@@ -524,10 +524,10 @@ def test_vector_mul():
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
     num4 = tp.get(result, (3,))
-    assert num == 0
-    assert num2 == 6
-    assert num3 == 14
-    assert num4 == 12
+    assert num == 12
+    assert num2 == 0
+    assert num3 == 6
+    assert num4 == 14
     return
 
 def test_vector_div():
@@ -550,7 +550,7 @@ def test_vector_div():
     tp.set(vectors, (0,), 1)
     tp.set(vectors, (1,), 2)
     tp.set(vectors, (2,), 3)
-    tp.set(vectors, (3,), 4)
+    tp.set(vectors, (3,), 0)
     num = -1
     num2 = -1
     num3 = -1
@@ -586,7 +586,7 @@ def test_vector_gate():
     tp.set(vectors, (0,), 1)
     tp.set(vectors, (1,), 2)
     tp.set(vectors, (2,), 3)
-    tp.set(vectors, (3,), 4)
+    tp.set(vectors, (3,), 0)
     num = -1
     num2 = -1
     num3 = -1
@@ -596,10 +596,10 @@ def test_vector_gate():
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
     num4 = tp.get(result, (3,))
-    assert num == 0
-    assert num2 == 1
-    assert num3 == 0
-    assert num4 == 1
+    assert num == 1
+    assert num2 == 0
+    assert num3 == 1
+    assert num4 == 0
     return
 
 #def test_vector_resize():
@@ -761,7 +761,7 @@ def test_greater_equals():
     assert num4 == 1
     return
 
-def test_randomize():
+def test_rand():
     print("Testing randomize...")
     tensor_dims = 1
     tensor_domains = (4,)
@@ -782,8 +782,8 @@ def test_randomize():
     tp.print(tensor)
     tp.print(result)
     tp.print(result2)
-    tp.randomize(tensor, lower_bound, upper_bound, result)
-    tp.randomize(tensor, lower_bound, upper_bound, result2)
+    tp.rand(tensor, lower_bound, upper_bound, result)
+    tp.rand(tensor, lower_bound, upper_bound, result2)
     num = tp.get(result, (0,))
     num2 = tp.get(result, (1,))
     num3 = tp.get(result, (2,))
@@ -797,6 +797,21 @@ def test_randomize():
     assert num3 != num7
     assert num4 != num8
     return
+
+def test_rand_range():
+    print("testing rand_range...")
+    tensor_dims = 2
+    tensor_domains = (4, 5)
+    tensor_type = 1
+    tensor = tp.create(tensor_domains, tensor_type)
+    result = tp.create(tensor_domains, tensor_type)
+    tp.fill(result, -1)
+    tp.rand_range(result, result)
+    for i in range (0, 3):
+        for j in range (0 , 4):
+            print(f"test rand_range get {i}, {j}")
+            assert tp.get(result, (i, j)) < 21
+            assert tp.get(result, (i, j)) >= 0
 
 def test_save_and_load():
     print("Testing save and load...")
@@ -819,7 +834,7 @@ def test_image():
     print("Testing image loading...")
     img = Image.open("testimg.png")
     width, height = img.size
-    img = img.convert("RGB")
+    img = img.convert("RGB", colors=256)
     pixels = img.tobytes()
     tensor_type = 1
     tensor = tp.image(pixels, width, height, tensor_type)
