@@ -180,8 +180,6 @@ long* randomize_long(unsigned int* num, long* lower_bound, long* upper_bound) {
         if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
             ret_val[i] = (ret_val[i] % (upper_bound[i] - lower_bound[i])) + lower_bound[i];
             if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
-                printf("rerolling... %i\n", i);
-                printf("ret_val[i] was: %i\n", ret_val[i]);
                 i--;
             }
         } else {

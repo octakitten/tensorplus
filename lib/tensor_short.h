@@ -342,7 +342,7 @@ void transpose_tensor_short(unsigned int* size, short* src, short* result) {
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
         result[index] = src[size[0] - index - 1];
-        printf("transposing... index %d, result %d\n", index, result[index]);
+        //printf("transposing... index %d, result %d\n", index, result[index]);
         //printf("Printing from thread %d with value %d\n", index, result[index]);
     }
     __syncthreads();
