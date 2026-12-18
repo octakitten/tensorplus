@@ -848,6 +848,7 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	free(elements);
     }
     free(tmpsize);
+    free(step);
 }
 
 /** extern "C" **/ void negate_tensor_wrapper(Tensor* tensor, Tensor* result) {

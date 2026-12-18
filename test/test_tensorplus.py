@@ -325,7 +325,7 @@ def test_gradient():
     num6 = -1
     num5 = tp.get(result, (1,1,1))
     num6 = tp.get(result, (1,2,1))
-    tp.print(result2)
+    #tp.print(result2)
     assert num == 1
     assert num2 == 1
     assert num3 == 1
@@ -779,9 +779,9 @@ def test_rand():
     num2 = -1
     num3 = -1
     num4 = -1
-    tp.print(tensor)
-    tp.print(result)
-    tp.print(result2)
+    #tp.print(tensor)
+    #tp.print(result)
+    #tp.print(result2)
     tp.rand(tensor, lower_bound, upper_bound, result)
     tp.rand(tensor, lower_bound, upper_bound, result2)
     num = tp.get(result, (0,))
@@ -801,17 +801,18 @@ def test_rand():
 def test_rand_range():
     print("testing rand_range...")
     tensor_dims = 2
-    tensor_domains = (4, 5)
-    tensor_type = 1
+    tensor_domains = (4, 5, 6)
+    tensor_type = 5
     tensor = tp.create(tensor_domains, tensor_type)
     result = tp.create(tensor_domains, tensor_type)
     tp.fill(result, -1)
     tp.rand_range(result, result)
     for i in range (0, 3):
         for j in range (0 , 4):
-            print(f"test rand_range get {i}, {j}")
-            assert tp.get(result, (i, j)) < 21
-            assert tp.get(result, (i, j)) >= 0
+            for k in range(0, 6):
+                #print(f"test rand_range get {i}, {j}")
+                assert tp.get(result, (i, j, k)) < (4 * 5 * 6)
+                assert tp.get(result, (i, j, k)) >= 0
 
 def test_save_and_load():
     print("Testing save and load...")

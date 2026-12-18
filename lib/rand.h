@@ -172,6 +172,7 @@ long* randomize_long(unsigned int* num, long* lower_bound, long* upper_bound) {
             close(fileopener);
         }
         if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
+            printf("rerolling... %i\n", i);
             i--;
         } else {
         }
