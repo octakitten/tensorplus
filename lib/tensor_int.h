@@ -35,7 +35,7 @@ void limit_tensor_int(unsigned int* size, int* src, int* lower_bound, int* upper
                 tmp3[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) - lower_bound[0];
             }
         } else {
-            printf("warning: unhandled int limiting operation\n");
+            //printf("warning: unhandled int limiting operation\n");
         }
     }
     __syncthreads();

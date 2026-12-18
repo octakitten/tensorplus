@@ -35,7 +35,7 @@ void limit_tensor_double(unsigned int* size, double* src, double* lower_bound, d
                 tmp40[block_index] = (((int)src[index]) % (int)((upper_bound[0] - lower_bound[0])) - lower_bound[0]);
             }
         } else {
-            printf("warning: unhandled double limiting operation\n");
+            //printf("warning: unhandled double limiting operation\n");
         }
     }
     __syncthreads();

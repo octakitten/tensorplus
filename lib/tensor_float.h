@@ -35,7 +35,7 @@ void limit_tensor_float(unsigned int* size, float* src, float* lower_bound, floa
                 tmp35[block_index] = (((int)src[index]) % (int)((upper_bound[0] - lower_bound[0])) - lower_bound[0]);
             }
         } else {
-            printf("warning: unhandled float limiting operation\n");
+            //printf("warning: unhandled float limiting operation\n");
         }
     }
     __syncthreads();

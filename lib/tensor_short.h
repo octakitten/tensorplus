@@ -34,7 +34,7 @@ void limit_tensor_short(unsigned int* size, short* src, short* lower_bound, shor
                 tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) - lower_bound[0];
             }
         } else {
-            printf("warning: unhandled short int limiting operation\n");
+            //printf("warning: unhandled short int limiting operation\n");
         }
     }
     __syncthreads();
