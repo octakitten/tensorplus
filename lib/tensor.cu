@@ -710,8 +710,17 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	}
 	*/
 	//copy_cpu_to_device_tensor(temp, result);
-	short* data_short = randomize_short(tmpsize, lower_bound->nshort, upper_bound->nshort);
-	cudaError err = cudaMemcpy(result->data_short, data_short, sizeof(short) * tmpsize[0], cudaMemcpyHostToDevice);
+	short* data_short = randomize_block_short(tmpsize);
+	if (tensor->type[0] == 1) {
+	    if (size < THREADS_PER_BLOCK) {
+		limit_tensor_short<<<1, size>>>(tensor->size, data_short, lower_bound, upper_bound, result->data_short);
+	    } else if (size / THREADS_PER_BLOCK < BLOCKS_MAXIMUM) {
+		limit_tensor_short<<<get_device_dim(size), THREADS_PER_BLOCK>>>(tensor->size, data_short, lower_bound, upper_bound, result->data_short);
+	    } else {
+		limit_tensor_short<<<BLOCKS_MAXIMUM, THREADS_PER_BLOCK>>>(tensor->size, data_short, lower_bound, upper_bound, result->data_short);
+	    }
+	err = cudaDeviceSynchronize();
+	//cudaError err = cudaMemcpy(result->data_short, data_short, sizeof(short) * tmpsize[0], cudaMemcpyHostToDevice);
 	cudaDeviceSynchronize();
 	free(data_short);
     } else if (tensor->type[0] == 2 || tensor->type[0] == 0) {

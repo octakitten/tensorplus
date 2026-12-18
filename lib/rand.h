@@ -16,6 +16,84 @@ void randomize_double(double* value);
 void randomize_long(long* value);
 **/
 
+short* randomize_block_short(unsigned int* num) {
+    int fileopener = open("/dev/urandom", O_RDONLY);
+    if (fileopener < 0) {
+        printf("Failed to open /dev/urandom\n");
+    }
+    //printf("line 2\n");
+    short* ret_val = (short*) malloc(sizeof(short) * num[0]);
+    //printf("entering rejection sampling loop...\n");
+    if (read(fileopener, &ret_val, sizeof(short) * num[0]) != (sizeof(short) * num[0])) {
+        printf("Failed to get random data properly\n");
+        close(fileopener);
+    }
+    return ret_val;
+}
+
+int* randomize_block_int(unsigned int* num) {
+    int fileopener = open("/dev/urandom", O_RDONLY);
+    if (fileopener < 0) {
+        printf("Failed to open /dev/urandom\n");
+    }
+    //printf("line 2\n");
+    int* ret_val = (int*) malloc(sizeof(int) * num[0]);
+    //printf("entering rejection sampling loop...\n");
+    if (read(fileopener, &ret_val, sizeof(int) * num[0]) != (sizeof(int) * num[0])) {
+        printf("Failed to get random data properly\n");
+        close(fileopener);
+    }
+    return ret_val;
+}
+
+float* randomize_block_float(unsigned int* num) {
+    int fileopener = open("/dev/urandom", O_RDONLY);
+    if (fileopener < 0) {
+        printf("Failed to open /dev/urandom\n");
+    }
+    //printf("line 2\n");
+    float* ret_val = (float*) malloc(sizeof(float) * num[0]);
+    //printf("entering rejection sampling loop...\n");
+    if (read(fileopener, &ret_val, sizeof(float) * num[0]) != (sizeof(float) * num[0])) {
+        printf("Failed to get random data properly\n");
+        close(fileopener);
+    }
+    return ret_val;
+}
+
+double* randomize_block_double(unsigned int* num) {
+    int fileopener = open("/dev/urandom", O_RDONLY);
+    if (fileopener < 0) {
+        printf("Failed to open /dev/urandom\n");
+    }
+    //printf("line 2\n");
+    double* ret_val = (double*) malloc(sizeof(double) * num[0]);
+    //printf("entering rejection sampling loop...\n");
+    if (read(fileopener, &ret_val, sizeof(double) * num[0]) != (sizeof(double) * num[0])) {
+        printf("Failed to get random data properly\n");
+        close(fileopener);
+    }
+    return ret_val;
+}
+
+long* randomize_block_long(unsigned int* num) {
+    int fileopener = open("/dev/urandom", O_RDONLY);
+    if (fileopener < 0) {
+        printf("Failed to open /dev/urandom\n");
+    }
+    //printf("line 2\n");
+    long* ret_val = (long*) malloc(sizeof(long) * num[0]);
+    //printf("entering rejection sampling loop...\n");
+    if (read(fileopener, &ret_val, sizeof(long) * num[0]) != (sizeof(long) * num[0])) {
+        printf("Failed to get random data properly\n");
+        close(fileopener);
+    }
+    return ret_val;
+}
+
+
+
+
 short* randomize_short(unsigned int* num, short* lower_bound, short* upper_bound) {
     //printf("printing from within randomize_short\n");
     //char* seeds = (char*) malloc(sizeof(short));

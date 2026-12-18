@@ -9,7 +9,24 @@ void limit_tensor_short(unsigned int* size, short* src, short* lower_bound, shor
     unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (index < size[0]) {
-        tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) + lower_bound[0];
+        if (src[index] > upper_bound[0] && src[index] > (upper_bound[0] + (upper_bound[0] - lower_bound[0]))) {
+            //do the normal mod thing
+            tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) + lower_bound[0];
+        } else if (src[index] > upper_bound[0] && src[index] <= (upper_bound[0] + (upper_bound[0] - lower_bound[0])) {
+            //do a shift downwards by upperbound - lowerbound
+            tmp[block_index] = src[index] - (upper_bound[0] - lower_bound[0]);
+        }
+        if (src[index] <= upper_bound[0] && src[index] >= lower_bound[0]) {
+            //do nothing
+        } else if (src[index] < lower_bound[0] && src[index] >= (lower_bound[0] - (upper_bound[0] - lower_bound[0]))) {
+            //do a shift upwards by upperbound - lowerbound
+            tmp[block_index] = src[index] + (upper_bound[0] - lower_bound[0]);
+        } else if (src[index] < lower_bound[0] && src[index] < (lower_bound[0] - (upper_bound[0] - lower_bound[0]))) {
+            //do the normal mod thing
+            tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) + lower_bound[0];
+        } else {
+            printf("unhandled short int limiting operation\n");
+        }
     }
     __syncthreads();
     result[index] = tmp[block_index];
