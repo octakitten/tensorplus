@@ -40,7 +40,10 @@ short* randomize_short(unsigned int* num, short* lower_bound, short* upper_bound
             close(fileopener);
         }
         if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
-            i--;
+            ret_val[i] = (ret_val[i] % (upper_bound[i] - lower_bound[i])) + lower_bound[i];
+            if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
+                i--;
+            }
         } else {
             //printf("randomized to %d\n", ret_val[i]);
         }
@@ -86,7 +89,10 @@ int* randomize_int(unsigned int* num, int* lower_bound, int* upper_bound) {
             close(fileopener);
         }
         if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
-            i--;
+            ret_val[i] = (ret_val[i] % (upper_bound[i] - lower_bound[i])) + lower_bound[i];
+            if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
+                i--;
+            }
         } else {
         }
     }
@@ -114,7 +120,10 @@ float* randomize_float(unsigned int* num, float* lower_bound, float* upper_bound
             close(fileopener);
         }
         if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
-            i--;
+            ret_val[i] = (ret_val[i] % (upper_bound[i] - lower_bound[i])) + lower_bound[i];
+            if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
+                i--;
+            }
         } else {
         }
     }
@@ -143,7 +152,10 @@ double* randomize_double(unsigned int* num, double* lower_bound, double* upper_b
             close(fileopener);
         }
         if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
-            i--;
+            ret_val[i] = (ret_val[i] % (upper_bound[i] - lower_bound[i])) + lower_bound[i];
+            if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
+                i--;
+            }
         } else {
         }
     }
@@ -172,9 +184,12 @@ long* randomize_long(unsigned int* num, long* lower_bound, long* upper_bound) {
             close(fileopener);
         }
         if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
-            printf("rerolling... %i\n", i);
-            printf("ret_val[i] was: %i\n", ret_val[i]);
-            i--;
+            ret_val[i] = (ret_val[i] % (upper_bound[i] - lower_bound[i])) + lower_bound[i];
+            if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
+                printf("rerolling... %i\n", i);
+                printf("ret_val[i] was: %i\n", ret_val[i]);
+                i--;
+            }
         } else {
         }
     }
