@@ -40,7 +40,7 @@ short* randomize_short(unsigned int* num, short* lower_bound, short* upper_bound
             close(fileopener);
         }
         if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
-            if (ret_val[i] > (upper_bound[0] - lower_bound[0]) {
+            if (ret_val[i] > (upper_bound[0] - lower_bound[0])) {
                 ret_val[i] = (ret_val[i] % (upper_bound[0] - lower_bound[0])) + lower_bound[i];
             }
             if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
@@ -91,7 +91,7 @@ int* randomize_int(unsigned int* num, int* lower_bound, int* upper_bound) {
             close(fileopener);
         }
         if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
-            if (ret_val[i] > (upper_bound[0] - lower_bound[0]) {
+            if (ret_val[i] > (upper_bound[0] - lower_bound[0])) {
                 ret_val[i] = (ret_val[i] % (upper_bound[0] - lower_bound[0])) + lower_bound[i];
             }
             if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
@@ -182,7 +182,7 @@ long* randomize_long(unsigned int* num, long* lower_bound, long* upper_bound) {
             close(fileopener);
         }
         if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
-            if (ret_val[i] > (upper_bound[0] - lower_bound[0]) {
+            if (ret_val[i] > (upper_bound[0] - lower_bound[0])) {
                 ret_val[i] = (ret_val[i] % (upper_bound[0] - lower_bound[0])) + lower_bound[i];
             }
             if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
