@@ -1902,7 +1902,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	printf("Tensor type mismatch error.\n");
 	return;
     }
-    if (!check_tensor_size_equals(tensor, result)) {
+    if (!check_tensor_size_greater_equals(result, tensor)) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
@@ -1978,7 +1978,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	printf("Tensor type mismatch error.\n");
 	return;
     }
-    if (!check_tensor_size_equals(tensor, result)) {
+    if (!check_tensor_size_greater_equals(result, tensor)) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
@@ -2052,7 +2052,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	printf("Tensor type mismatch error.\n");
 	return;
     }
-    if (!check_tensor_size_equals(tensor, result)) {
+    if (!check_tensor_size_greater_equals(result, tensor)) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
@@ -2125,7 +2125,7 @@ void print_tensor_ct_wrapper(Tensor* tensor) {
 	printf("Tensor type mismatch error.\n");
 	return;
     }
-    if (!check_tensor_size_equals(tensor, result)) {
+    if (!check_tensor_size_greater_equals(result, tensor)) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
