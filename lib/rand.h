@@ -120,10 +120,7 @@ float* randomize_float(unsigned int* num, float* lower_bound, float* upper_bound
             close(fileopener);
         }
         if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
-            ret_val[i] = (ret_val[i] % (upper_bound[i] - lower_bound[i])) + lower_bound[i];
-            if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
-                i--;
-            }
+            i--;
         } else {
         }
     }
@@ -152,10 +149,7 @@ double* randomize_double(unsigned int* num, double* lower_bound, double* upper_b
             close(fileopener);
         }
         if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
-            ret_val[i] = (ret_val[i] % (upper_bound[i] - lower_bound[i])) + lower_bound[i];
-            if (ret_val[i] < lower_bound[0] || ret_val[i] > upper_bound[0]) {
-                i--;
-            }
+            i--;
         } else {
         }
     }
