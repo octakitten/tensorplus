@@ -3,6 +3,45 @@
 #define THREADS_PER_BLOCK 256
 #define BLOCKS_MAXIMUM 65535
 
+
+__global__
+void limit_tensor_double(unsigned int* size, double* src, double* lower_bound, double* upper_bound, double* result) {
+    extern __shared__ double tmp[];
+    unsigned int index = threadIdx.x + blockIdx.x * blockDim.x;
+    unsigned int block_index = threadIdx.x;
+    if (index < size[0]) {
+        if (src[index] > upper_bound[0] && src[index] > (upper_bound[0] + (upper_bound[0] - lower_bound[0]))) {
+            //do the normal mod thing
+            if (upper_bound[0] >= 0) {
+                tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) + lower_bound[0];
+            } else {
+                tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) - lower_bound[0];
+            }
+        } else if (src[index] > upper_bound[0] && src[index] <= (upper_bound[0] + (upper_bound[0] - lower_bound[0]))) {
+            //do a shift downwards by upperbound - lowerbound
+            tmp[block_index] = src[index] - (upper_bound[0] - lower_bound[0]);
+        }
+        if (src[index] <= upper_bound[0] && src[index] >= lower_bound[0]) {
+            tmp[block_index] = src[index];
+            //do nothing
+        } else if (src[index] < lower_bound[0] && src[index] >= (lower_bound[0] - (upper_bound[0] - lower_bound[0]))) {
+            //do a shift upwards by upperbound - lowerbound
+            tmp[block_index] = src[index] + (upper_bound[0] - lower_bound[0]);
+        } else if (src[index] < lower_bound[0] && src[index] < (lower_bound[0] - (upper_bound[0] - lower_bound[0]))) {
+            //do the normal mod thing
+            if (lower_bound[0] >= 0) {
+                tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) + lower_bound[0];
+            } else {
+                tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) - lower_bound[0];
+            }
+        } else {
+            printf("warning: unhandled double limiting operation\n");
+        }
+    }
+    __syncthreads();
+    result[index] = tmp[block_index];
+}
+
 __global__
 void vector_sort_tensor_double(unsigned int* size, double* src, double* vectors, double* result) {
     extern __shared__ double tmp40[];

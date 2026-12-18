@@ -24,7 +24,7 @@ short* randomize_block_short(unsigned int* num) {
     //printf("line 2\n");
     short* ret_val = (short*) malloc(sizeof(short) * num[0]);
     //printf("entering rejection sampling loop...\n");
-    if (read(fileopener, &ret_val, sizeof(short) * num[0]) != (sizeof(short) * num[0])) {
+    if (read(fileopener, &ret_val[0], sizeof(short) * num[0]) != (sizeof(short) * num[0])) {
         printf("Failed to get random data properly\n");
         close(fileopener);
     }
@@ -39,7 +39,7 @@ int* randomize_block_int(unsigned int* num) {
     //printf("line 2\n");
     int* ret_val = (int*) malloc(sizeof(int) * num[0]);
     //printf("entering rejection sampling loop...\n");
-    if (read(fileopener, &ret_val, sizeof(int) * num[0]) != (sizeof(int) * num[0])) {
+    if (read(fileopener, &ret_val[0], sizeof(int) * num[0]) != (sizeof(int) * num[0])) {
         printf("Failed to get random data properly\n");
         close(fileopener);
     }
@@ -54,7 +54,7 @@ float* randomize_block_float(unsigned int* num) {
     //printf("line 2\n");
     float* ret_val = (float*) malloc(sizeof(float) * num[0]);
     //printf("entering rejection sampling loop...\n");
-    if (read(fileopener, &ret_val, sizeof(float) * num[0]) != (sizeof(float) * num[0])) {
+    if (read(fileopener, &ret_val[0], sizeof(float) * num[0]) != (sizeof(float) * num[0])) {
         printf("Failed to get random data properly\n");
         close(fileopener);
     }
@@ -69,7 +69,7 @@ double* randomize_block_double(unsigned int* num) {
     //printf("line 2\n");
     double* ret_val = (double*) malloc(sizeof(double) * num[0]);
     //printf("entering rejection sampling loop...\n");
-    if (read(fileopener, &ret_val, sizeof(double) * num[0]) != (sizeof(double) * num[0])) {
+    if (read(fileopener, &ret_val[0], sizeof(double) * num[0]) != (sizeof(double) * num[0])) {
         printf("Failed to get random data properly\n");
         close(fileopener);
     }
@@ -84,7 +84,7 @@ long* randomize_block_long(unsigned int* num) {
     //printf("line 2\n");
     long* ret_val = (long*) malloc(sizeof(long) * num[0]);
     //printf("entering rejection sampling loop...\n");
-    if (read(fileopener, &ret_val, sizeof(long) * num[0]) != (sizeof(long) * num[0])) {
+    if (read(fileopener, &ret_val[0], sizeof(long) * num[0]) != (sizeof(long) * num[0])) {
         printf("Failed to get random data properly\n");
         close(fileopener);
     }
