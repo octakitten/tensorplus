@@ -13,9 +13,9 @@ void limit_tensor_double(unsigned int* size, double* src, double* lower_bound, d
         if (src[index] > upper_bound[0] && src[index] > (upper_bound[0] + (upper_bound[0] - lower_bound[0]))) {
             //do the normal mod thing
             if (upper_bound[0] >= 0) {
-                tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) + lower_bound[0];
+                tmp[block_index] = (((int)src[index]) % (int)((upper_bound[0] - lower_bound[0])) + lower_bound[0]);
             } else {
-                tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) - lower_bound[0];
+                tmp[block_index] = (((int)src[index]) % (int)((upper_bound[0] - lower_bound[0])) - lower_bound[0]);
             }
         } else if (src[index] > upper_bound[0] && src[index] <= (upper_bound[0] + (upper_bound[0] - lower_bound[0]))) {
             //do a shift downwards by upperbound - lowerbound
@@ -30,9 +30,9 @@ void limit_tensor_double(unsigned int* size, double* src, double* lower_bound, d
         } else if (src[index] < lower_bound[0] && src[index] < (lower_bound[0] - (upper_bound[0] - lower_bound[0]))) {
             //do the normal mod thing
             if (lower_bound[0] >= 0) {
-                tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) + lower_bound[0];
+                tmp[block_index] = (((int)src[index]) % (int)((upper_bound[0] - lower_bound[0])) + lower_bound[0]);
             } else {
-                tmp[block_index] = (src[index] % (upper_bound[0] - lower_bound[0])) - lower_bound[0];
+                tmp[block_index] = (((int)src[index]) % (int)((upper_bound[0] - lower_bound[0])) - lower_bound[0]);
             }
         } else {
             printf("warning: unhandled double limiting operation\n");
