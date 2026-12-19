@@ -710,7 +710,7 @@ void randomize_tensor_wrapper(Tensor* tensor, Tps_number* lower_bound, Tps_numbe
 	}
 	*/
 	//copy_cpu_to_device_tensor(temp, result);
-	printf("part 1\n");
+	//printf("part 1\n");
 	short* device_lower_bound = NULL;
 	short* device_upper_bound = NULL;
 	cudaMalloc((void**) &device_lower_bound, sizeof(short));
