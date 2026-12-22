@@ -28,6 +28,7 @@ short* randomize_block_short(unsigned int* num) {
         printf("Failed to get random data properly\n");
         close(fileopener);
     }
+    close(fileopener);
     return ret_val;
 }
 
@@ -43,6 +44,7 @@ int* randomize_block_int(unsigned int* num) {
         printf("Failed to get random data properly\n");
         close(fileopener);
     }
+    close(fileopener);
     return ret_val;
 }
 
@@ -58,6 +60,7 @@ float* randomize_block_float(unsigned int* num) {
         printf("Failed to get random data properly\n");
         close(fileopener);
     }
+    close(fileopener);
     return ret_val;
 }
 
@@ -73,6 +76,7 @@ double* randomize_block_double(unsigned int* num) {
         printf("Failed to get random data properly\n");
         close(fileopener);
     }
+    close(fileopener);
     return ret_val;
 }
 
@@ -88,6 +92,7 @@ long* randomize_block_long(unsigned int* num) {
         printf("Failed to get random data properly\n");
         close(fileopener);
     }
+    close(fileopener);
     return ret_val;
 }
 
