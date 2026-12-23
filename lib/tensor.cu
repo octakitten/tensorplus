@@ -640,6 +640,23 @@ bool check_tensor_size_greater_equals(Tensor* tensor, Tensor* other) {
     return false;
 }
 
+bool check_tensor_size_greater(Tensor* tensor, Tensor* other) {
+    if (tensor->dims[0] == other->dims[0]) {
+	unsigned int size1 =  1;
+	unsigned int size2 =  1;
+	for (int i = 0; i < tensor->dims[0]; i++) {
+	    size1 *= tensor->domains[i];
+	    size2 *= other->domains[i];
+	}
+	if (size1 > size2) {
+	    return true;
+	}
+    } else {
+	return false;
+    }
+    return false;
+}
+
 bool check_tensor_dims(Tensor* tensor, Tensor* other) {
     if (tensor->dims[0] == other->dims[0]) {
 	bool check = true;
