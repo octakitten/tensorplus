@@ -997,19 +997,11 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	printf("Tensor type mismatch error.\n");
 	return;
     }
-    if (!check_tensor_type(tensor, vectors)) {
-	printf("Tensor type mismatch error.\n");
-	return;
-    }
     if (!check_tensor_size_equals(tensor, result)) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
     if (!check_tensor_size_equals(tensor, other)) {
-	printf("Tensor size mismatch error.\n");
-	return;
-    }
-    if (!check_tensor_size_equals(tensor, vectors)) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
@@ -1080,19 +1072,11 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	printf("Tensor type mismatch error.\n");
 	return;
     }
-    if (!check_tensor_type(tensor, vectors)) {
-	printf("Tensor type mismatch error.\n");
-	return;
-    }
     if (!check_tensor_size_equals(tensor, result)) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
     if (!check_tensor_size_equals(tensor, other)) {
-	printf("Tensor size mismatch error.\n");
-	return;
-    }
-    if (!check_tensor_size_equals(tensor, vectors)) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
@@ -1164,19 +1148,11 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	printf("Tensor type mismatch error.\n");
 	return;
     }
-    if (!check_tensor_type(tensor, vectors)) {
-	printf("Tensor type mismatch error.\n");
-	return;
-    }
     if (!check_tensor_size_equals(tensor, result)) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
     if (!check_tensor_size_equals(tensor, other)) {
-	printf("Tensor size mismatch error.\n");
-	return;
-    }
-    if (!check_tensor_size_equals(tensor, vectors)) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
@@ -1247,19 +1223,11 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	printf("Tensor type mismatch error.\n");
 	return;
     }
-    if (!check_tensor_type(tensor, vectors)) {
-	printf("Tensor type mismatch error.\n");
-	return;
-    }
     if (!check_tensor_size_equals(tensor, result)) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
     if (!check_tensor_size_equals(tensor, other)) {
-	printf("Tensor size mismatch error.\n");
-	return;
-    }
-    if (!check_tensor_size_equals(tensor, vectors)) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
@@ -1329,19 +1297,11 @@ void randomize_range_unique_tensor_wrapper(Tensor* tensor, Tensor* result) {
 	printf("Tensor type mismatch error.\n");
 	return;
     }
-    if (!check_tensor_type(tensor, vectors)) {
-	printf("Tensor type mismatch error.\n");
-	return;
-    }
     if (!check_tensor_size_equals(tensor, result)) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
     if (!check_tensor_size_equals(tensor, other)) {
-	printf("Tensor size mismatch error.\n");
-	return;
-    }
-    if (!check_tensor_size_equals(tensor, vectors)) {
 	printf("Tensor size mismatch error.\n");
 	return;
     }
