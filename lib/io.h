@@ -45,7 +45,7 @@ int save_tensor_to_tpss_short(unsigned int* dims, unsigned int* domains, unsigne
     */
 
     FILE *tpss_file = fopen(filepath, "wb");
-    printf("save tensor pt 4\n");
+    //printf("save tensor pt 4\n");
     if (tpss_file == NULL) {
         //error
         return -1;
