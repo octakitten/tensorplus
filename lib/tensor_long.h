@@ -151,7 +151,13 @@ void vector_gate_tensor_long(unsigned int* size, long* src, long* booleans, long
 
 __global__
 void set_tensor_long(unsigned int* size, long* src, unsigned int* index, long* value) {
-    src[index[0]] = value[0];
+    extern __shared__ long tmp50_result[];
+    unsigned int dindex = threadIdx.x + blockIdx.x * blockDim.x;
+    unsigned int block_index = threadIdx.x;
+    if (dindex == index[0]) {
+        src[index[0]] = value[0];
+    }
+    __syncthreads();
 }
  
 __global__ void get_tensor_value_long(unsigned int* size, long* src, unsigned int* index, long* result) {
