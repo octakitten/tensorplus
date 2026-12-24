@@ -831,6 +831,24 @@ def test_save_and_load():
     assert num == 0
     return
 
+def test_save_and_load_multidim():
+    print("Testing save and load multidim...")
+    tensor_dims = 3
+    tensor_domains = (4,5,6)
+    tensor_type = 5
+    filepath2 = os.getcwd() + "testfile3"
+    tensor = tp.create(tensor_domains, tensor_type)
+    test_tensor = tp.create(tensor_domains, tensor_type)
+    tp.zeros(tensor)
+    tp.ones(test_tensor)
+    tp.set(tensor, (0,0,0), 2)
+    tp.save(tensor, filepath2)
+    test_tensor = tp.load(filepath2)
+    num = -1
+    num = tp.get(test_tensor, (0,0,0))
+    assert num == 2
+    return
+
 def test_image():
     print("Testing image loading...")
     img = Image.open("testimg.png")
