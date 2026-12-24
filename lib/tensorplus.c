@@ -1050,9 +1050,9 @@ static PyObject * randomize(PyObject * self, PyObject * args) {
         free(upper_bound);
     } else if (tensor->type[0] == 5) {
         lower_bound->nlong = (long*) malloc(sizeof(long));
-        lower_bound->nlong[0] = PyLong_AsLong(lower_bound_obj);
+        lower_bound->nlong[0] = PyLong_AsInt(lower_bound_obj);
         upper_bound->nlong = (long*) malloc(sizeof(long));
-        upper_bound->nlong[0] = PyLong_AsLong(upper_bound_obj);
+        upper_bound->nlong[0] = PyLong_AsInt(upper_bound_obj);
         randomize_tensor_wrapper(tensor, lower_bound, upper_bound, result);
         free(lower_bound->nlong);
         free(lower_bound->type);
