@@ -150,10 +150,14 @@ void vector_gate_tensor_double(unsigned int* size, double* src, double* booleans
 
 __global__
 void set_tensor_double(unsigned int* size, double* src, unsigned int* index, double* value) {
-    if (index[0] < size[0]) {
+    extern __shared__ double tmp40_result[];
+    unsigned int dindex = threadIdx.x + blockIdx.x * blockDim.x;
+    unsigned int block_index = threadIdx.x;
+    if (dindex < size[0]) {
         src[index[0]] = value[0];
     }
     __syncthreads();
+    src[index[0]] = value[0];
 }
  
 __global__ void get_tensor_value_double(unsigned int* size, double* src, unsigned int* index, double* result) {

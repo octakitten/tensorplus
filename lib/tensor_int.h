@@ -150,10 +150,14 @@ void vector_gate_tensor_int(unsigned int* size, int* src, int* booleans, int* ve
 
 __global__
 void set_tensor_int(unsigned int* size, int* src, unsigned int* index, int* value) {
-    if (index[0] < size[0]) {
-        src[index[0]] = value[0];
+    extern __shared__ int tmp_result4[];
+    unsigned int dindex = threadIdx.x + blockIdx.x * blockDim.x;
+    unsigned int block_index = threadIdx.x;
+    if (index < size[0]) {
+        tmp_result4[block_index] = value[0];
     }
     __syncthreads();
+    src[index[0]] = tmp_result4[block_index];
 }
  
 __global__ void get_tensor_value_int(unsigned int* size, int* src, unsigned int* index, int* result) {
