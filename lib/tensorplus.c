@@ -268,7 +268,7 @@ static PyObject * set(PyObject * self, PyObject * args) {
         free(nset);
     } else if (tensor->type[0] == 5) {
         nset->nlong = (long*) malloc(sizeof(long));
-        nset->nlong[0] = PyLong_AsLong(value_obj);
+        nset->nlong[0] = PyLong_AsInt(value_obj);
         set_tensor_wrapper(tensor, index, nset);
         free(nset->nlong);
         free(nset->type);
