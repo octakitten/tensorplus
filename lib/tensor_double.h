@@ -153,7 +153,7 @@ void set_tensor_double(unsigned int* size, double* src, unsigned int* index, dou
     extern __shared__ double tmp40_result[];
     unsigned int dindex = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
-    if (dindex < size[0]) {
+    if (dindex == index[0]) {
         tmp40_result[0] = value[0];
     }
     __syncthreads();

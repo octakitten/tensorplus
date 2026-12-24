@@ -154,7 +154,7 @@ void set_tensor_long(unsigned int* size, long* src, unsigned int* index, long* v
     extern __shared__ long tmp50_result[];
     unsigned int dindex = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
-    if (dindex < size[0]) {
+    if (dindex == index[0]) {
         tmp50_result[0] = value[0];
     }
     __syncthreads();

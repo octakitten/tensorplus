@@ -153,7 +153,7 @@ void set_tensor_int(unsigned int* size, int* src, unsigned int* index, int* valu
     extern __shared__ int tmp_result4[];
     unsigned int dindex = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
-    if (dindex < size[0]) {
+    if (dindex == index[0]) {
         tmp_result4[0] = value[0];
     }
     __syncthreads();
