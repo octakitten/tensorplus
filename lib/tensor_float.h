@@ -154,7 +154,6 @@ void set_tensor_float(unsigned int* size, float* src, unsigned int* index, float
     unsigned int dindex = threadIdx.x + blockIdx.x * blockDim.x;
     unsigned int block_index = threadIdx.x;
     if (dindex == index[0]) {
-        tmp35_result[0] = value[0];
     }
     __syncthreads();
     src[index[0]] = value[0];
