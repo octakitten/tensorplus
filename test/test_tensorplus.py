@@ -835,7 +835,7 @@ def test_save_and_load_multidim():
     print("Testing save and load multidim...")
     tensor_dims = 3
     tensor_domains = (4,5,6)
-    tensor_type = 1
+    tensor_type = 5
     filepath2 = os.getcwd() + "testfile3"
     tensor = tp.create(tensor_domains, tensor_type)
     test_tensor = tp.create(tensor_domains, tensor_type)
